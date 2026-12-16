@@ -6,3 +6,4 @@ out/**/concat-*.txt
 .DS_Store
 .env
 out/
+data/listening/

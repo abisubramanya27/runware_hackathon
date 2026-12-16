@@ -1,34 +1,124 @@
 {
   "about": "Maps Signal Desk issue topics (social listening) to the response the growth agent should make. Content is only proposed where a verified claim answers the issue; product problems route to product/support, never to ads.",
   "topics": [
-    { "topic": "Choosing a workout app", "tone": "Discussion",
-      "response": "content", "concept": "c1-the-next-set",
-      "content": ["showcase/jefit-ugc-v2-9x16.mp4", "showcase/jefit-cinematic-v2-16x9.mp4"],
-      "claims": ["prefill-last-time", "one-tap-sets", "rest-timer-auto", "pr-auto", "free-logging"],
-      "replyAngle": "Answer the question asked first; mention Jefit only if it fits their criteria, with disclosure." },
-    { "topic": "Progress insights", "tone": "Discussion/Praise",
-      "response": "content", "concept": "c3-your-log-disagrees",
-      "content": ["showcase/jefit-data-v2-1x1.mp4"],
-      "claims": ["e1rm-every-set", "pr-auto", "1rm-chart", "summary"],
-      "replyAngle": "People who like Wrapped-style recaps: show the 1RM chart / records content." },
-    { "topic": "Training plans & progression", "tone": "Friction/Discussion",
-      "response": "content+reply", "concept": "c1-the-next-set",
-      "content": ["showcase/jefit-cinematic-v2-16x9.mp4"],
-      "claims": ["load-progression", "what-to-lift-next", "adaptive-weekly"],
+    {
+      "topic": "Choosing a workout app",
+      "tone": "Discussion",
+      "response": "content",
+      "concept": "c1-the-next-set",
+      "content": [
+        "showcase/jefit-ugc-v2-9x16.mp4",
+        "showcase/jefit-cinematic-v2-16x9.mp4"
+      ],
+      "claims": [
+        "prefill-last-time",
+        "one-tap-sets",
+        "rest-timer-auto",
+        "pr-auto",
+        "free-logging"
+      ],
+      "replyAngle": "Answer the question asked first; mention Jefit only if it fits their criteria, with disclosure.",
+      "evidence": []
+    },
+    {
+      "topic": "Progress insights",
+      "tone": "Discussion/Praise",
+      "response": "content",
+      "concept": "c3-your-log-disagrees",
+      "content": [
+        "showcase/jefit-data-v2-1x1.mp4"
+      ],
+      "claims": [
+        "e1rm-every-set",
+        "pr-auto",
+        "1rm-chart",
+        "summary"
+      ],
+      "replyAngle": "People who like Wrapped-style recaps: show the 1RM chart / records content.",
+      "evidence": []
+    },
+    {
+      "topic": "Training plans & progression",
+      "tone": "Friction/Discussion",
+      "response": "content+reply",
+      "concept": "c1-the-next-set",
+      "content": [
+        "showcase/jefit-cinematic-v2-16x9.mp4"
+      ],
+      "claims": [
+        "load-progression",
+        "what-to-lift-next",
+        "adaptive-weekly"
+      ],
       "replyAngle": "If a suggested weight is wrong, ask for the specific example (support), don't advertise. Label Elite features.",
-      "caveat": "Elite-only claims; friction here may be a real product bug." },
-    { "topic": "Consistency / motivation (r/fitness general)", "tone": "Discussion",
-      "response": "content", "concept": "c2-me-in-january",
-      "content": ["showcase/jefit-reels-v2-9x16.mp4", "showcase/poster-consistency-9x16.png"],
-      "claims": ["streaks-calendar", "pr-auto"] },
-    { "topic": "Device sync & workout tracking", "tone": "Friction",
-      "response": "support", "content": [], "claims": ["watch"],
-      "gap": "No verified claim about fixing watch sync — route to Jira/track, no ad." },
-    { "topic": "App performance", "tone": "Friction",
-      "response": "bug", "content": [],
-      "gap": "Crashes/lag are product issues. Never answer with marketing content." },
-    { "topic": "Moving workout history", "tone": "Discussion",
-      "response": "official-post", "content": [],
-      "gap": "No verified import/export claim on jefit.com — content blocked until product confirms." }
+      "caveat": "Elite-only claims; friction here may be a real product bug.",
+      "evidence": [
+        {
+          "id": "1wpaqnl",
+          "note": "Suggested weight doesn't match the dumbbells in their gym",
+          "url": "https://www.reddit.com/comments/1wpaqnl/"
+        }
+      ]
+    },
+    {
+      "topic": "Consistency / motivation (r/fitness general)",
+      "tone": "Discussion",
+      "response": "content",
+      "concept": "c2-me-in-january",
+      "content": [
+        "showcase/jefit-reels-v2-9x16.mp4",
+        "showcase/poster-consistency-9x16.png"
+      ],
+      "claims": [
+        "streaks-calendar",
+        "pr-auto"
+      ],
+      "evidence": []
+    },
+    {
+      "topic": "Device sync & workout tracking",
+      "tone": "Friction",
+      "response": "support",
+      "content": [],
+      "claims": [
+        "watch"
+      ],
+      "gap": "No verified claim about fixing watch sync \u2014 route to Jira/track, no ad.",
+      "evidence": [
+        {
+          "id": "1tdtzb7",
+          "note": "Apple Watch session interrupted / double-recorded",
+          "url": "https://www.reddit.com/comments/1tdtzb7/"
+        }
+      ]
+    },
+    {
+      "topic": "App performance",
+      "tone": "Friction",
+      "response": "bug",
+      "content": [],
+      "gap": "Crashes/lag are product issues. Never answer with marketing content.",
+      "evidence": [
+        {
+          "id": "1r8h4az",
+          "note": "App closes when opening exercise details",
+          "url": "https://www.reddit.com/comments/1r8h4az/"
+        }
+      ]
+    },
+    {
+      "topic": "Moving workout history",
+      "tone": "Discussion",
+      "response": "official-post",
+      "content": [],
+      "gap": "No verified import/export claim on jefit.com \u2014 content blocked until product confirms.",
+      "evidence": [
+        {
+          "id": "1rtdhc8",
+          "note": "Asking how to move workout history between apps",
+          "url": "https://www.reddit.com/comments/1rtdhc8/"
+        }
+      ]
+    }
   ]
 }
