@@ -1,154 +1,145 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Signal → Ad · JEFIT</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-:root{--bg:#F5F5F3;--card:#FFF;--line:#E8E8E6;--line2:#F1F1EF;--ink:#0B0B0C;--ink2:#3A3A3D;--muted:#7A7A80;--green:#1A7F55;--greenbg:#EAF6EF;--red:#C2362B;--redbg:#FDEDEB;--amber:#B26A00;--amberbg:#FFF5E1;--blue:#3179FF;--bluebg:#EEF3FF;--violet:#6941C6;--violetbg:#F4F0FF}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:13px/1.45 Inter,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-.shell{height:100vh;display:flex;flex-direction:column;padding:14px;gap:12px}
-/* top bar */
-.top{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px;white-space:nowrap}.logo i{width:26px;height:26px;background:var(--ink);border-radius:7px;display:grid;place-items:center;color:#fff;font:700 12px Inter;font-style:normal}
-.logo small{font-weight:500;color:var(--muted);font-size:12px}
-.kp{display:flex;gap:6px;margin-left:8px}.kp div{border-left:1px solid var(--line);padding:0 14px}.kp b{font-size:16px;font-weight:600;display:block;line-height:1.1}.kp span{font-size:11px;color:var(--muted)}
-.sp{flex:1}
-.snap{font-size:12px;color:var(--muted);white-space:nowrap}
-.b{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:12.5px;font-weight:500;background:#fff;white-space:nowrap}.b:hover{border-color:#CFCFCC}
-.b.dk{background:var(--ink);color:#fff;border-color:var(--ink)}.b.gr{background:var(--green);border-color:var(--green);color:#fff}.b.bl{background:var(--blue);border-color:var(--blue);color:#fff}.b[disabled]{opacity:.5;pointer-events:none}
-/* body */
-.body{flex:1;min-height:0;display:grid;grid-template-columns:380px 1fr;gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:0;display:flex;flex-direction:column}
-.ph{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}.ph h2{font-size:13.5px;margin:0;font-weight:600}.ph .sub{color:var(--muted);font-size:12px}
-.live{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--green);font-weight:500}.live:before{content:"";width:6px;height:6px;border-radius:50%;background:#2BA36E;box-shadow:0 0 0 3px #2BA36E33}
-.search{margin:10px 12px 0;display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--muted)}.search input{all:unset;flex:1;color:var(--ink)}
-.seg{display:flex;gap:4px;padding:8px 12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.seg button{all:unset;cursor:pointer;padding:3px 9px;border-radius:999px;font-size:11.5px;color:var(--ink2);border:1px solid var(--line)}.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.list{overflow:auto;flex:1}
-.m{padding:11px 14px;border-bottom:1px solid var(--line2);cursor:pointer;border-left:3px solid transparent}.m:hover{background:#FAFAF9}.m.on{background:#F3F7FF;border-left-color:var(--blue)}
-.m .h{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}.m .h b{color:var(--ink);font-weight:600}.m .h .tm{margin-left:auto}
-.m p{margin:4px 0 7px;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.m p b{color:var(--ink);font-weight:500}
-.pl{width:18px;height:18px;border-radius:4px;display:inline-grid;place-items:center;color:#fff;font:700 9.5px Inter;flex:none}
-.tag{display:inline-block;font-size:11px;font-weight:500;padding:2px 7px;border-radius:5px;margin:1px 3px 1px 0;white-space:nowrap}
-.AD{background:var(--bluebg);color:#1D4ED8}.REPLY{background:var(--violetbg);color:var(--violet)}.POST{background:#E8F6FB;color:#0E6C8C}.JIRA{background:var(--amberbg);color:var(--amber)}.NONE{background:#F1F1EF;color:var(--muted)}
-.st{display:inline-flex;align-items:center;gap:5px;font-size:12px;white-space:nowrap}.st:before{content:"";width:7px;height:7px;border-radius:2px;background:currentColor}.st.fr{color:var(--red)}.st.di{color:var(--ink2)}.st.pr{color:var(--green)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--bg:#FAFAF9;--card:#FFF;--line:#ECECEA;--ink:#111113;--ink2:#47474C;--muted:#8E8E94;--green:#16794C;--red:#C2362B;--amber:#B26A00;--blue:#3179FF;--r:14px;--gap:16px}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:13.5px/1.55 Inter,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.shell{height:100vh;display:grid;grid-template-columns:340px 1fr;grid-template-rows:56px 1fr}
+.top{grid-column:1/3;display:flex;align-items:center;gap:16px;padding:0 24px;border-bottom:1px solid var(--line);background:#fff}
+.logo{font-weight:600;font-size:14px;display:flex;align-items:center;gap:9px}.logo i{width:22px;height:22px;background:var(--ink);border-radius:6px;display:grid;place-items:center;color:#fff;font:600 11px Inter;font-style:normal}.logo span{color:var(--muted);font-weight:400}
+.status{margin-left:auto;color:var(--muted);font-size:12.5px}.status b{color:var(--ink);font-weight:500}
+.b{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;border-radius:8px;padding:0 13px;font-size:12.5px;font-weight:500;white-space:nowrap;color:var(--ink2)}
+.b:hover{background:#F2F2F0}.b.pri{background:var(--ink);color:#fff}.b.pri:hover{background:#2A2A2E}.b.go{background:var(--green);color:#fff}.b.go:hover{filter:brightness(1.08)}.b.ghost{box-shadow:inset 0 0 0 1px var(--line)}.b[disabled]{opacity:.45;pointer-events:none}
+/* list */
+.left{border-right:1px solid var(--line);background:#fff;display:flex;flex-direction:column;min-height:0}
+.tabs{display:flex;gap:2px;padding:14px 16px 10px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{all:unset;cursor:pointer;white-space:nowrap;flex:none;padding:5px 9px;border-radius:7px;font-size:12.5px;color:var(--muted)}.tabs button:hover{color:var(--ink)}.tabs button.on{background:#F2F2F0;color:var(--ink);font-weight:500}
+.tabs em{font-style:normal;color:var(--muted);font-size:11.5px;margin-left:4px}
+.search{margin:0 16px 8px;display:flex;align-items:center;gap:8px;background:#F5F5F3;border-radius:8px;padding:7px 11px;color:var(--muted)}.search input{all:unset;flex:1;color:var(--ink)}
+.list{overflow:auto;flex:1;padding:4px 8px 16px}
+.m{padding:11px 12px;border-radius:10px;cursor:pointer;margin-bottom:2px}.m:hover{background:#F7F7F5}.m.on{background:#EFF3FF}
+.m .h{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}.m .h b{color:var(--ink2);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}.m .h .tm{margin-left:auto}
+.m p{margin:3px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px}
+.dots{display:flex;gap:4px}.dot{width:7px;height:7px;border-radius:50%}
+.pl{width:16px;height:16px;border-radius:4px;display:inline-grid;place-items:center;color:#fff;font:600 9px Inter;flex:none}
+.legend{display:flex;gap:12px;padding:10px 20px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}.legend span{display:flex;align-items:center;gap:5px}
 /* detail */
-.detail{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto}
-.post{padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:6px 18px}
-.post h1{font-size:17px;margin:0;font-weight:600;letter-spacing:-.01em;grid-column:1}.post .who{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;grid-column:1}
-.post .body2{grid-column:1;color:var(--ink2);white-space:pre-wrap;max-height:96px;overflow:auto}
-.post .aside{grid-column:2;grid-row:1/4;display:flex;flex-direction:column;gap:8px;align-items:flex-end;justify-content:flex-start}
-.pipe{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted)}.pipe span{padding:3px 8px;border-radius:6px;background:#F1F1EF}.pipe span.on{background:var(--ink);color:#fff}
-.detail>*{flex:none}
-.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 14px}.dgrid .logic:last-child,.dgrid .fact:last-child{margin-bottom:0}
-.none{padding:26px 18px;color:var(--muted);text-align:center;font-size:12.5px}.none b{display:block;color:var(--ink2);margin-bottom:4px;font-weight:600}
-.three{display:grid;grid-template-columns:minmax(260px,1fr) minmax(460px,1.45fr) minmax(260px,1fr);gap:12px;align-items:start}
-.three .card{min-height:300px}
-.three .vid{grid-template-columns:180px 1fr}.three .vid video{width:180px}
-.cb{padding:12px 14px}
-.lab{font-size:10.5px;color:var(--muted);font-weight:600;margin:0 0 6px;text-transform:uppercase;letter-spacing:.06em}
-.verd{display:flex;gap:6px;margin-bottom:12px}.verd span{flex:1;text-align:center;border:1px solid var(--line);border-radius:7px;padding:7px;font-weight:500;color:var(--muted)}.verd span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.fact{border-radius:9px;padding:10px 12px;margin-bottom:8px;font-size:12.5px}.fact.bad{background:var(--redbg);border:1px solid #F6CFCA}.fact.good{background:var(--greenbg);border:1px solid #C6E8D4}
-.fact h4{margin:0 0 4px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}.fact.bad h4{color:var(--red)}.fact.good h4{color:var(--green)}.fact ul{margin:0;padding-left:16px}.fact li{margin-bottom:3px}.fact a{color:inherit}
-.logic{border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-bottom:8px}.logic b{display:block;margin:5px 0 3px}.logic small{color:var(--muted)}
-.cr{padding:14px;border-bottom:1px solid var(--line)}.cr:last-child{border:0}.cr h3{font-size:13.5px;margin:6px 0 10px;font-weight:600}
-.vid{display:grid;grid-template-columns:200px 1fr;gap:14px}.vid video{width:200px;border-radius:10px;background:#000;display:block}
-.sl{font-size:10.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}.vid input{width:100%;font:inherit;border:1px solid var(--line);border-radius:7px;padding:6px 9px;margin:3px 0 8px}
-textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:150px;resize:vertical}
-.meta{color:var(--muted);font-size:11.5px;margin:4px 0 10px}.meta b{color:var(--ink)}
-.btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.logbox{font:11px/1.5 "JetBrains Mono",monospace;color:var(--muted);background:#F5F5F3;border-radius:7px;padding:8px 10px;margin-top:8px;white-space:pre-wrap}
+.right{overflow:auto;min-height:0}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 32px 56px}
+.meta{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12.5px}.meta b{color:var(--ink2);font-weight:500}.meta a{margin-left:auto;text-decoration:none;color:var(--ink2)}.meta a:hover{color:var(--blue)}
+h1{font-size:21px;line-height:1.35;font-weight:600;letter-spacing:-.015em;margin:10px 0 6px;max-width:880px}
+.excerpt{color:var(--ink2);max-width:880px;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.decision{margin:24px 0 var(--gap);padding:16px 18px;border-radius:var(--r);background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:64px 1fr;gap:6px 14px;align-items:start}
+.verdict{grid-row:1/3;text-align:center;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:5px 0;border-radius:6px;background:var(--ink);color:#fff}.verdict.hold{background:#EFEFED;color:var(--ink2)}
+.decision .why b{font-weight:600}
+.rules{display:flex;gap:6px 18px;flex-wrap:wrap;color:var(--muted);font-size:12.5px}
+.rules span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--green)}.rules span.g:before{background:var(--red)}.rules a{text-decoration:none}.rules a:hover{color:var(--ink)}
+/* three aligned boxes */
+.boxes{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:var(--gap);align-items:stretch}
+.col{display:flex;flex-direction:column;gap:var(--gap)}
+.box{flex:1;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;min-height:360px}
+.bh{display:flex;align-items:center;gap:8px;height:24px;margin-bottom:12px}.bh h2{font-size:13.5px;font-weight:600;margin:0}.bh .s{margin-left:auto;font-size:12px}
+.s.ready{color:var(--amber)}.s.approved{color:var(--green)}.s.rejected{color:var(--red)}.s.idle,.s.generating{color:var(--muted)}
+.box.off{background:transparent;border-style:dashed}.box.off .bh h2{color:var(--muted)}.off p{color:var(--muted);margin:auto 0;text-align:center;font-size:12.5px}
+.content{flex:1;display:flex;flex-direction:column;min-height:0}
+.hint{color:var(--muted)}
+textarea{flex:1;width:100%;font:inherit;font-size:13px;color:var(--ink2);border:0;padding:0;min-height:180px;resize:none;background:transparent;outline:none}
+.acts{display:flex;gap:6px;align-items:center;padding-top:14px;margin-top:auto;border-top:1px solid var(--line)}.acts .end{margin-left:auto}
+.media{display:grid;grid-template-columns:168px 1fr;gap:18px;flex:1}.media video,.media .ph{width:168px;border-radius:10px;background:#111;display:block;aspect-ratio:9/16;object-fit:cover}
+.media .ph{display:grid;place-items:center;color:#fff}
+.hook{font-size:15px;font-weight:500;line-height:1.4;margin:0 0 10px}.lines{color:var(--muted);font-size:12.5px}.lines div{margin-bottom:4px}
+.crit{margin-top:12px;font-size:12px;color:var(--muted)}.crit b{color:var(--green);font-weight:500}.crit b.rev{color:var(--amber)}
+.edit{display:none;margin:12px 0 0}.edit.on{display:block}
+.edit label{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}.edit input{width:100%;font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:7px;padding:6px 9px;margin-bottom:8px}
 .spin{width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s .8s linear infinite;display:inline-block}@keyframes s{to{transform:rotate(360deg)}}
+.loading{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12.5px;margin-top:12px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:9px;font-size:12.5px;display:none;z-index:9;max-width:560px}
-.empty{color:var(--muted);text-align:center;padding:30px}
-@media (max-width:1250px){.three{grid-template-columns:1fr 1fr}.three .card:last-child{grid-column:1/3}}
+.empty{color:var(--muted);text-align:center;padding:40px}
+.held{border:1px dashed var(--line);border-radius:var(--r);padding:28px;text-align:center;color:var(--muted)}.held b{display:block;color:var(--ink2);font-weight:500;margin-bottom:4px}
+@media(max-width:1320px){.boxes{grid-template-columns:1fr 1fr}.boxes .col.media-col{grid-column:1/3;order:-1}.box{min-height:300px}}
 </style>
 <div class="shell">
   <header class="top">
-    <div class="logo"><i>S</i>Signal → Ad <small>· JEFIT</small></div>
-    <div class="kp" id="kp"></div><span class="sp"></span>
-    <span class="snap" id="snap"></span>
-    <button class="b dk" id="refresh"><span>↻</span><span id="rlabel">Refresh feed</span></button>
+    <div class="logo"><i>S</i>Signal → Ad <span>/ JEFIT</span></div>
+    <div class="status" id="status"></div>
+    <button class="b pri" id="refresh"><span id="rlabel">↻ Refresh feed</span></button>
   </header>
-  <div class="body">
-    <section class="card">
-      <div class="ph"><h2>Live posts</h2><span class="live">Monitoring Reddit + X</span><span class="sub" style="margin-left:auto" id="lcount"></span></div>
-      <label class="search">⌕<input id="q" placeholder="Search posts, topics…"></label>
-      <div class="seg" id="seg"></div>
-      <div class="list" id="list"></div>
-    </section>
-    <section class="detail" id="detail"></section>
-  </div>
+  <aside class="left">
+    <div class="tabs" id="tabs"></div>
+    <label class="search">⌕<input id="q" placeholder="Search posts"></label>
+    <div class="list" id="list"></div>
+    <div class="legend"><span><i class="dot" style="background:#7C5CFF"></i>Reply</span><span><i class="dot" style="background:#3179FF"></i>Media</span><span><i class="dot" style="background:#E39A1B"></i>Ticket</span></div>
+  </aside>
+  <main class="right"><div class="wrap" id="detail"></div></main>
 </div>
 <div class="toast" id="toast"></div>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const T={GENERATE_AD:'AD',REPLY:'REPLY',POST:'POST',CREATE_JIRA:'JIRA'},TL={GENERATE_AD:'Ad',REPLY:'Reply',POST:'Official post',CREATE_JIRA:'Jira ticket'};
-let D,sel=null,filter='all',q='',polling=null;
+const TL={GENERATE_AD:'ad',REPLY:'reply',POST:'official post',CREATE_JIRA:'Jira ticket'};
+const DOT={GENERATE_AD:'#3179FF',REPLY:'#7C5CFF',POST:'#7C5CFF',CREATE_JIRA:'#E39A1B'};
+let D,sel=new URLSearchParams(location.search).get('p'),filter='all',q='',polling=null;
 const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',4500)};
 const api=(u,o={})=>fetch(u,{headers:{'Content-Type':'application/json'},...o,body:o.body?JSON.stringify(o.body):undefined}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.statusText);return j});
-const plat=p=>p.platform==='x'?['X','#000']:['r','#FF4500'];
-const ago=ts=>{const d=(Date.now()/1000-ts)/86400;return d<1?'today':d<2?'1d':d<30?Math.floor(d)+'d':new Date(ts*1000).toLocaleDateString('en',{month:'short',day:'numeric'})};
+const plat=p=>p.platform==='x'?['X','#111']:['r','#FF4500'];
+const ago=ts=>{const d=(Date.now()/1000-ts)/86400;return d<1?'today':d<30?Math.max(1,Math.floor(d))+'d':new Date(ts*1000).toLocaleDateString('en',{month:'short',day:'numeric'})};
 const opsOf=p=>p.actions.map(a=>D.ops[a]).filter(Boolean);
-const F={all:['All',()=>true],ad:['Ads',p=>opsOf(p).some(o=>o.type==='GENERATE_AD')],reply:['Replies & posts',p=>opsOf(p).some(o=>o.type==='REPLY'||o.type==='POST')],jira:['Tickets',p=>opsOf(p).some(o=>o.type==='CREATE_JIRA')],approval:['Needs approval',p=>opsOf(p).some(o=>o.artifact?.status==='ready')],none:['Held',p=>!p.actions.length]};
+const has=(p,...t)=>opsOf(p).some(o=>t.includes(o.type));
+const F={all:['All',()=>true],approval:['Pending',p=>opsOf(p).some(o=>o.artifact?.status==='ready')],ad:['Media',p=>has(p,'GENERATE_AD')],reply:['Replies',p=>has(p,'REPLY','POST')],jira:['Tickets',p=>has(p,'CREATE_JIRA')]};
 async function load(){D=await api(window.STATIC?'/api/desk.json':'/api/desk');if(!sel)sel=(D.posts.find(p=>opsOf(p).some(o=>o.type==='GENERATE_AD'&&o.artifact?.video))||D.posts[0])?.pid;render()}
 function render(){
-  const ps=D.posts,ops=Object.values(D.ops);
-  $('#kp').innerHTML=[[ps.length,'posts'],[ps.filter(p=>p.tone==='Friction').length,'friction'],[ops.length,'decisions'],[ops.filter(o=>o.type==='GENERATE_AD'&&o.artifact?.video).length,'ads made'],[ops.filter(o=>o.artifact?.status==='ready').length,'need approval'],[ops.filter(o=>o.artifact?.status==='approved').length,'approved']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
-  $('#snap').textContent=(window.STATIC?'Hosted snapshot · ':'')+'Feed '+(D.captured||'');
-  $('#seg').innerHTML=Object.entries(F).map(([k,[l,f]])=>`<button data-f="${k}" class="${filter===k?'on':''}">${l} ${ps.filter(f).length}</button>`).join('');
-  document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
+  const ps=D.posts,ops=Object.values(D.ops),pend=ops.filter(o=>o.artifact?.status==='ready').length;
+  $('#status').innerHTML=`<b>${ps.length}</b> posts · <b>${pend}</b> to approve${window.STATIC?' · read-only snapshot':''}`;
+  $('#tabs').innerHTML=Object.entries(F).map(([k,[l,f]])=>`<button data-f="${k}" class="${filter===k?'on':''}">${l}${k==='approval'?`<em>${ps.filter(f).length}</em>`:''}</button>`).join('');
+  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
   const vis=ps.filter(p=>F[filter][1](p)&&(!q||(p.title+' '+p.body+' '+p.topic+' '+p.author).toLowerCase().includes(q)));
-  $('#lcount').textContent=vis.length;
-  $('#list').innerHTML=vis.map(p=>{const [l,c]=plat(p),os=opsOf(p);return `<div class="m ${p.pid===sel?'on':''}" data-p="${esc(p.pid)}"><div class="h"><span class="pl" style="background:${c}">${l}</span><b>${esc(p.author||'')}</b>${p.platform==='x'?'':'r/'+esc(p.sub)}<span class="tm">${ago(p.date)}</span></div>
-    <p><b>${esc(p.title)}</b>${p.body&&p.body!==p.title?' — '+esc(p.body.slice(0,160)):''}</p>
-    <div><span class="st ${p.tone==='Friction'?'fr':p.tone==='Praise'?'pr':'di'}" style="margin-right:8px">${esc(p.tone)}</span>${os.map(o=>`<span class="tag ${T[o.type]}">${TL[o.type]}</span>`).join('')||'<span class="tag NONE">Held</span>'}</div></div>`}).join('')||'<div class="empty">No posts</div>';
-  document.querySelectorAll('.m').forEach(e=>e.onclick=()=>{sel=e.dataset.p;render()});
+  $('#list').innerHTML=vis.map(p=>{const [l,c]=plat(p);return `<div class="m ${p.pid===sel?'on':''}" data-p="${esc(p.pid)}"><div class="h"><span class="pl" style="background:${c}">${l}</span><b>${esc(p.author||'')}</b><span class="dots">${[...new Set(opsOf(p).map(o=>DOT[o.type]))].map(c=>`<span class="dot" style="background:${c}"></span>`).join('')}</span><span class="tm">${ago(p.date)}</span></div><p>${esc(p.title)}</p></div>`}).join('')||'<div class="empty">No posts</div>';
+  document.querySelectorAll('.m').forEach(e=>e.onclick=()=>{sel=e.dataset.p;history.replaceState(null,'','?p='+encodeURIComponent(sel));render();$('.right').scrollTop=0});
   detail();
 }
 function detail(){
-  const p=D.posts.find(x=>x.pid===sel);if(!p){$('#detail').innerHTML='<div class="card"><div class="empty">Select a post</div></div>';return}
+  const p=D.posts.find(x=>x.pid===sel);if(!p){$('#detail').innerHTML='<div class="empty">Select a post</div>';return}
   const os=opsOf(p),[l,c]=plat(p),ids=[...new Set(os.flatMap(o=>o.claim_ids||[]))],claims=D.claims.filter(x=>ids.includes(x.id));
-  const made=os.some(o=>o.artifact),appr=os.length&&os.every(o=>o.artifact?.status==='approved');
-  const post=`<div class="card post"><h1>${esc(p.title)}</h1>
-    <div class="who"><span class="pl" style="background:${c}">${l}</span><b style="color:var(--ink)">${esc(p.author||'')}</b>${p.platform==='x'?'X':'r/'+esc(p.sub)} · ${new Date(p.date*1000).toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'})} · ${esc(p.topic)} · <span class="st ${p.tone==='Friction'?'fr':p.tone==='Praise'?'pr':'di'}">${esc(p.tone)}</span></div>
-    ${p.body&&p.body!==p.title?`<div class="body2">${esc(p.body)}</div>`:'<div></div>'}
-    <div class="aside"><div class="pipe"><span class="on">Listened</span>→<span class="on">Decided</span>→<span class="${made?'on':''}">Created</span>→<span class="${appr?'on':''}">Approved</span></div><a class="b" href="${esc(p.url)}" target="_blank">Open on ${p.platform==='x'?'X':'Reddit'} ↗</a></div></div>`;
-  const dec=`<div class="card"><div class="ph"><h2>Decision agent</h2><span class="tag ${os.length?'AD':'NONE'}" style="margin-left:6px">${os.length?'Act':'Hold'}</span><span class="sub" style="margin-left:auto">${esc(D.decisionSource||'')} · fact-checked vs official JEFIT docs</span></div>
-    <div class="dgrid"><div>${os.map(o=>`<div class="logic"><span class="tag ${T[o.type]}">${TL[o.type]}</span><span class="tag NONE">${esc(o.action_id)}</span>${o.deferred?'<span class="tag NONE">deferred</span>':''}<b>${esc(o.title)}</b><small>${esc(o.reason)}</small></div>`).join('')||`<div class="logic"><b>No action</b><small>${esc(p.noActionReason||'The decision layer held this post.')}</small></div>`}</div>
-    <div>${[...new Set(os.filter(o=>o.gap).map(o=>o.gap))].map(g=>`<div class="fact bad"><h4>Guardrail</h4>${esc(g)}</div>`).join('')}${p.noActionReason&&os.length?`<div class="fact bad"><h4>Not actionable</h4>${esc(p.noActionReason)}</div>`:''}
-    ${claims.length?`<div class="fact good"><h4>Verified claims allowed</h4><ul>${claims.map(x=>`<li>${esc(x.text)} <a href="${esc(x.url)}" target="_blank">source ↗</a></li>`).join('')}</ul></div>`:`<div class="logic"><small>No product claim may be used — respond without promoting features.</small></div>`}</div></div></div>`;
-  const box=(title,sub,types,why)=>{const mine=os.filter(o=>types.includes(o.type));
-    return `<div class="card"><div class="ph"><h2>${title}</h2><span class="sub" style="margin-left:auto">${sub}</span></div>${mine.length?mine.map(creative).join(''):`<div class="none"><b>Not selected</b>${why}</div>`}</div>`};
-  const tools=box('Reply','Reply or official post',['REPLY','POST'],'The decision agent chose not to reply publicly to this post.')
-    +box('Media','Ad · Runware video',['GENERATE_AD'],os.some(o=>o.type==='CREATE_JIRA')&&!os.some(o=>o.type==='GENERATE_AD')?'This is a product issue — ads are never used to answer complaints.':'No ad opportunity: no verified claim fits this post.')
-    +box('Jira ticket','Product / support',['CREATE_JIRA'],'No product issue or feature request found in this post.');
-  $('#detail').innerHTML=post+dec+`<div class="three">${tools}</div>`;
-  bindActs($('#detail'));
+  const reasons=[...new Set(os.map(o=>o.reason))],gaps=[...new Set(os.filter(o=>o.gap).map(o=>o.gap))],body=p.body&&p.body!==p.title?p.body:'';
+  const acts=[...new Set(os.map(o=>TL[o.type]))].join(' + ');
+  const dec=`<div class="decision"><span class="verdict ${os.length?'':'hold'}">${os.length?'Act':'Hold'}</span>
+    <div class="why">${os.length?`<b>${esc(acts.replace(/^./,x=>x.toUpperCase()))}.</b> ${esc(reasons[0])}`:esc(p.noActionReason||'The decision agent held this post. Nothing to create.')}</div>
+    ${os.length&&(claims.length||gaps.length)?`<div class="rules">${claims.map(x=>`<span><a href="${esc(x.url)}" target="_blank" title="Verified on jefit.com">${esc(x.text.replace(/\.$/,''))}</a></span>`).join('')}${gaps.map(g=>`<span class="g">${esc(g.split('. ')[0].replace(/\.$/,''))}</span>`).join('')}</div>`:''}</div>`;
+  const col=(title,types,off,cls='')=>{const mine=os.filter(o=>types.includes(o.type));return `<div class="col ${cls}">${mine.length?mine.map(o=>creative(o,title)).join(''):`<div class="box off"><div class="bh"><h2>${title}</h2></div><p>${off}</p></div>`}</div>`};
+  $('#detail').innerHTML=`<div class="meta"><span class="pl" style="background:${c}">${l}</span><b>${esc(p.author||'')}</b>${p.platform==='x'?'on X':'in r/'+esc(p.sub)} · ${new Date(p.date*1000).toLocaleDateString('en',{month:'short',day:'numeric'})} · ${esc(p.topic)}<a href="${esc(p.url)}" target="_blank">Open original ↗</a></div>
+    <h1>${esc(p.title)}</h1>${body?`<p class="excerpt">${esc(body)}</p>`:''}${dec}
+    ${!os.length?`<div class="held"><b>Nothing to create</b>No reply, media or ticket for held posts. The decision is logged so the agent learns from it.</div>`:''}<div class="boxes" ${os.length?'':'hidden'}>${col('Reply',['REPLY','POST'],'No public reply for this post.')}${col('Media',['GENERATE_AD'],has(p,'CREATE_JIRA')?'Product issue. Never answered with an ad.':'No ad fits this post.','media-col')}${col('Jira ticket',['CREATE_JIRA'],'No product issue here.')}</div>`;
+  bind();
   if(os.some(o=>o.artifact?.status==='generating')&&!polling)polling=setInterval(async()=>{await load();if(!Object.values(D.ops).some(o=>o.artifact?.status==='generating')){clearInterval(polling);polling=null}},2500);
 }
-function creative(o){const a=o.artifact,busy=a?.status==='generating',st=a?.status==='approved'?'<span class="st pr">Approved</span>':a?.status==='rejected'?'<span class="st fr">Rejected</span>':a?.status==='ready'?'<span class="st" style="color:var(--amber)">Needs approval</span>':'';
-  const head=`<div style="display:flex;gap:6px;align-items:center"><span class="tag ${T[o.type]}">${TL[o.type]}</span><span class="tag NONE">${esc(o.action_id)}</span><span style="margin-left:auto">${st}</span></div><h3>${esc(o.title)}</h3>`;
+const STAT={ready:'Needs approval',approved:'Approved',rejected:'Rejected',generating:'Working…'};
+function creative(o,title){
+  const a=o.artifact,busy=a?.status==='generating',st=`<span class="s ${a?.status||'idle'}">${a?STAT[a.status]||'':'Not created'}</span>`;
+  const label=o.type==='POST'?'Official post':title,head=`<div class="bh"><h2>${label}</h2>${st}</div>`;
   if(o.type==='GENERATE_AD'){
-    if(!a||(!a.video&&!busy))return `<div class="cr">${head}<p class="meta">Writes a script from this decision, voices it with Runware TTS, cuts real JEFIT screens over Runware footage, then runs the independent critic.</p>${a?.error?`<div class="fact bad">${esc(a.error)}</div>`:''}<button class="b bl" data-gen="${o.action_id}">✦ Generate ad</button></div>`;
-    const s=a.script;return `<div class="cr">${head}<div class="vid">${a.video?`<video src="${esc(a.video.split("?")[0])}#t=2.5" controls playsinline preload="metadata"></video>`:'<div style="width:200px;aspect-ratio:9/16;border-radius:10px;background:#0B0B0C;display:grid;place-items:center;color:#fff"><span class="spin"></span></div>'}
-      <div>${s?`<span class="sl">Hook</span><input data-k="hook" value="${esc(s.hook)}">${s.beats.map((b,i)=>`<span class="sl">${esc(b.claim_id)}</span><input data-k="beat" data-i="${i}" value="${esc(b.line)}">`).join('')}<span class="sl">End</span><input data-k="end" value="${esc(s.end)}">`:''}
-      <p class="meta">${esc(a.by||'')}${a.critique?` · critic <b>${esc(a.critique.verdict)}</b>`:''}</p>
-      ${a.critique?.issues?.length?`<div class="logic"><small>${a.critique.issues.slice(0,3).map(i=>esc(i.severity+': '+i.finding)).join('<br>')}</small></div>`:''}</div></div>
-      ${busy?`<div class="logbox">${esc((a.log||[]).slice(-5).join('\n'))}</div>`:''}
-      <div class="btns" style="margin-top:10px"><button class="b gr" data-ok="${o.action_id}" ${busy?'disabled':''}>✓ Approve &amp; launch</button><button class="b" data-edit="${o.action_id}" ${busy?'disabled':''}>✎ Re-render edited lines</button><button class="b" data-no="${o.action_id}" ${busy?'disabled':''}>Reject</button></div></div>`}
-  if(!a)return `<div class="cr">${head}<button class="b bl" data-gen="${o.action_id}">✦ Draft ${o.type==='CREATE_JIRA'?'ticket':o.type==='POST'?'post':'reply'}</button></div>`;
-  return `<div class="cr">${head}${busy?'<span class="spin"></span>':`<textarea data-txt="${o.action_id}">${esc(a.text)}</textarea><p class="meta">${esc(a.by||'')}</p>
-    <div class="btns"><button class="b gr" data-ok="${o.action_id}">✓ ${o.type==='CREATE_JIRA'?'Create ticket':'Approve &amp; post'}</button><button class="b" data-gen="${o.action_id}">↻ Redraft</button><button class="b" data-no="${o.action_id}">Reject</button></div>`}</div>`}
-function bindActs(root){
-  root.querySelectorAll('[data-gen]').forEach(b=>b.onclick=async()=>{if(window.STATIC)return ro();b.disabled=true;b.innerHTML='<span class="spin"></span> Working…';try{await api(`/api/actions/${b.dataset.gen}/generate`,{method:'POST'})}catch(e){toast(e.message)}load()});
-  root.querySelectorAll('[data-ok],[data-no]').forEach(b=>b.onclick=async()=>{if(window.STATIC)return ro();const id=b.dataset.ok||b.dataset.no;try{const t=document.querySelector(`[data-txt="${id}"]`);if(t)await api(`/api/actions/${id}/text`,{method:'PUT',body:{text:t.value}});await api(`/api/actions/${id}/${b.dataset.ok?'approve':'reject'}`,{method:'POST',body:{}});toast(b.dataset.ok?'Approved — logged to the learning ledger':'Rejected — logged as feedback')}catch(e){toast(e.message)}load()});
-  root.querySelectorAll('[data-edit]').forEach(b=>b.onclick=async()=>{if(window.STATIC)return ro();const card=b.closest('.cr'),o=D.ops[b.dataset.edit],s=o.artifact.script;const body={hook:card.querySelector('[data-k=hook]').value,end:card.querySelector('[data-k=end]').value,beats:s.beats.map((x,i)=>({...x,line:card.querySelector(`[data-k=beat][data-i="${i}"]`).value}))};try{await api(`/api/actions/${o.action_id}/script`,{method:'PUT',body})}catch(e){toast(e.message)}load()});
+    if(!a||(!a.video&&!busy))return `<div class="box">${head}<div class="content"><p class="hint" style="margin:0">${esc(o.title)}.</p><p class="hint">Script from the decision, Runware voice, real JEFIT screens, then a critic check.</p>${a?.error?`<p style="color:var(--red);font-size:12px">${esc(a.error)}</p>`:''}</div><div class="acts"><button class="b pri" data-gen="${o.action_id}">Generate ad</button></div></div>`;
+    const s=a.script,v=a.critique?.verdict;
+    return `<div class="box">${head}<div class="content"><div class="media">${a.video?`<video src="${esc(a.video.split('?')[0])}#t=2.5" controls playsinline preload="metadata"></video>`:'<div class="ph"><span class="spin"></span></div>'}
+      <div><p class="hook">“${esc(s?.hook||'')}”</p><div class="lines">${(s?.beats||[]).map(b=>`<div>${esc(b.line)}</div>`).join('')}<div>${esc(s?.end||'')}</div></div>
+      ${v?`<div class="crit">Critic <b class="${v==='pass'?'':'rev'}">${esc(v)}</b></div>`:''}
+      ${busy?`<div class="loading"><span class="spin"></span>${esc(((a.log||[]).slice(-1)[0]||'Working…').slice(0,60))}</div>`:''}</div></div>
+      <div class="edit" id="ed-${o.action_id}">${s?`<label>Hook</label><input data-k="hook" value="${esc(s.hook)}">${s.beats.map((b,i)=>`<label>${esc(b.claim_id)}</label><input data-k="beat" data-i="${i}" value="${esc(b.line)}">`).join('')}<label>End</label><input data-k="end" value="${esc(s.end)}">`:''}<button class="b ghost" data-edit="${o.action_id}">Re-render with edits</button></div></div>
+      <div class="acts"><button class="b go" data-ok="${o.action_id}" ${busy?'disabled':''}>Approve &amp; launch</button><button class="b" data-tog="${o.action_id}">Edit script</button><button class="b end" data-no="${o.action_id}" ${busy?'disabled':''}>Reject</button></div></div>`}
+  if(!a)return `<div class="box">${head}<div class="content"><p class="hint" style="margin:0">${esc(o.title)}.</p></div><div class="acts"><button class="b pri" data-gen="${o.action_id}">Draft ${o.type==='CREATE_JIRA'?'ticket':o.type==='POST'?'post':'reply'}</button></div></div>`;
+  return `<div class="box">${head}<div class="content">${busy?'<div class="loading"><span class="spin"></span>Drafting…</div>':`<textarea data-txt="${o.action_id}">${esc(a.text)}</textarea>`}</div>
+    <div class="acts"><button class="b go" data-ok="${o.action_id}" ${busy?'disabled':''}>${o.type==='CREATE_JIRA'?'Create ticket':'Approve &amp; post'}</button><button class="b" data-gen="${o.action_id}" ${busy?'disabled':''}>Redraft</button><button class="b end" data-no="${o.action_id}" ${busy?'disabled':''}>Reject</button></div></div>`}
+const ro=()=>toast('Read-only snapshot. Generation, approvals and refresh run on the local server (npx tsx src/server.ts).');
+function bind(){const R=$('#detail');
+  R.querySelectorAll('[data-tog]').forEach(b=>b.onclick=()=>document.getElementById('ed-'+b.dataset.tog).classList.toggle('on'));
+  R.querySelectorAll('[data-gen]').forEach(b=>b.onclick=async()=>{if(window.STATIC)return ro();b.disabled=true;b.innerHTML='<span class="spin"></span> Working…';try{await api(`/api/actions/${b.dataset.gen}/generate`,{method:'POST'})}catch(e){toast(e.message)}load()});
+  R.querySelectorAll('[data-ok],[data-no]').forEach(b=>b.onclick=async()=>{if(window.STATIC)return ro();const id=b.dataset.ok||b.dataset.no;try{const t=R.querySelector(`[data-txt="${id}"]`);if(t)await api(`/api/actions/${id}/text`,{method:'PUT',body:{text:t.value}});await api(`/api/actions/${id}/${b.dataset.ok?'approve':'reject'}`,{method:'POST',body:{}});toast(b.dataset.ok?'Approved. Logged to the learning ledger.':'Rejected. Logged as feedback.')}catch(e){toast(e.message)}load()});
+  R.querySelectorAll('[data-edit]').forEach(b=>b.onclick=async()=>{if(window.STATIC)return ro();const ed=document.getElementById('ed-'+b.dataset.edit),o=D.ops[b.dataset.edit],s=o.artifact.script;const body={hook:ed.querySelector('[data-k=hook]').value,end:ed.querySelector('[data-k=end]').value,beats:s.beats.map((x,i)=>({...x,line:ed.querySelector(`[data-k=beat][data-i="${i}"]`).value}))};try{await api(`/api/actions/${o.action_id}/script`,{method:'PUT',body})}catch(e){toast(e.message)}load()});
 }
-const ro=()=>toast('Hosted snapshot is read-only. Live refresh, generation and approvals run on the local server (npx tsx src/server.ts).');
 $('#q').oninput=e=>{q=e.target.value.toLowerCase();render()};
-$('#refresh').onclick=async()=>{if(window.STATIC)return ro();const b=$('#refresh'),lab=$('#rlabel');b.disabled=true;lab.innerHTML='<span class="spin"></span> Refreshing…';
+$('#refresh').onclick=async()=>{if(window.STATIC)return ro();const b=$('#refresh'),lab=$('#rlabel');b.disabled=true;lab.innerHTML='<span class="spin"></span> Refreshing';
   try{await api('/api/refresh',{method:'POST',body:{query:'JEFIT',decideOnly:!D.glasser}})}catch(e){toast(e.message)}
-  const t=setInterval(async()=>{const r=await api('/api/refresh');const last=r.lines[r.lines.length-1];if(last)lab.textContent=last.stage+'…';
-    if(!r.running){clearInterval(t);b.disabled=false;lab.textContent='Refresh feed';const err=r.lines.find(l=>l.stage==='error'||l.error);const m=r.lines.find(l=>l.stage==='merge');
-      toast(err?(err.message||err.error):(D.glasser?`Glasser: ${m?.fetched??0} fetched, ${m?.new??0} new · decisions updated`:'Decisions re-run on the current feed. Sign in to Glasser to pull new posts.'));load()}},1500)};
-load();if(!window.STATIC)setInterval(()=>{if(!polling)load()},20000);
+  const t=setInterval(async()=>{const r=await api('/api/refresh');const last=r.lines[r.lines.length-1];if(last)lab.innerHTML=`<span class="spin"></span> ${esc(last.stage)}`;
+    if(!r.running){clearInterval(t);b.disabled=false;lab.textContent='↻ Refresh feed';const err=r.lines.find(l=>l.stage==='error'||l.error);const m=r.lines.find(l=>l.stage==='merge');
+      toast(err?(err.message||err.error):(D.glasser?`Glasser: ${m?.fetched??0} fetched, ${m?.new??0} new. Decisions updated.`:'Decisions re-run on the current feed. Sign in to Glasser to pull new posts.'));load()}},1500)};
+load();if(!window.STATIC)setInterval(()=>{if(!polling&&!document.activeElement.matches('textarea,input'))load()},20000);
 </script></html>
