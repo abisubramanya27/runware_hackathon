@@ -1,0 +1,346 @@
+{
+  "id": "jefit-reels",
+  "version": 2,
+  "brand": "jefit",
+  "conceptId": "c2-me-in-january",
+  "title": "Me in January \u2014 Reels consistency ad",
+  "fps": 30,
+  "formats": [
+    "9:16",
+    "1:1"
+  ],
+  "theme": {
+    "bg": "#F7F9FD",
+    "fg": "#111318",
+    "accent": "#3179FF",
+    "muted": "#6B7280",
+    "success": "#31CC37",
+    "headingFont": "Barlow",
+    "bodyFont": "Inter",
+    "textMotion": "typeOn"
+  },
+  "audio": {
+    "src": "generated:reels",
+    "volume": 0.9,
+    "bpm": 120,
+    "license": "original procedural score (synth.ts)"
+  },
+  "disclaimer": "Calendar and streak numbers are illustrative demo data.",
+  "scenes": [
+    {
+      "id": "r1-january",
+      "type": "kinetic",
+      "durationSec": 2.5,
+      "beat": "Hook: the January promise, slammed in on beat. Viewer recognises themself in <1s.",
+      "align": "left",
+      "animation": "slam",
+      "lines": [
+        {
+          "text": "Me in January:",
+          "font": "Barlow Condensed",
+          "weight": 800,
+          "upper": true,
+          "size": 1.15,
+          "at": 0
+        },
+        {
+          "text": "gym 6 days a week.",
+          "weight": 600,
+          "at": 0.5,
+          "size": 0.8,
+          "accent": [
+            "6",
+            "days"
+          ]
+        }
+      ],
+      "notes": [
+        "critic-v1 auto-fix: 8 words in 2s (last line at 0.5s) \u2014 readers need \u22482.5s. \u2192 Extend to 2.50s (on beat) or cut copy.",
+        "reviewer (Claude Code session, not the user): copy is the viewer speaking about themselves; numbers are narrative, not product claims."
+      ],
+      "copyRole": "viewer-voice"
+    },
+    {
+      "id": "r2-week3",
+      "type": "kinetic",
+      "durationSec": 2.5,
+      "bg": "#121212",
+      "beat": "Hard cut to black. The week-3 reality. Self-aware humour, not shame.",
+      "align": "left",
+      "animation": "slam",
+      "transitionIn": {
+        "type": "cut"
+      },
+      "lines": [
+        {
+          "text": "Me by week 3:",
+          "font": "Barlow Condensed",
+          "weight": 800,
+          "upper": true,
+          "size": 1.15,
+          "at": 0
+        },
+        {
+          "text": "\u201cit\u2019s been a while.\u201d",
+          "weight": 600,
+          "at": 0.5,
+          "size": 0.8,
+          "italic": true
+        }
+      ],
+      "notes": [
+        "critic-v1 auto-fix: 8 words in 2s (last line at 0.5s) \u2014 readers need \u22482.5s. \u2192 Extend to 2.50s (on beat) or cut copy.",
+        "reviewer (Claude Code session, not the user): copy is the viewer speaking about themselves; numbers are narrative, not product claims."
+      ],
+      "copyRole": "viewer-voice"
+    },
+    {
+      "id": "r3-turn",
+      "type": "kinetic",
+      "durationSec": 2,
+      "bg": "#3179FF",
+      "beat": "Blue wipes up: the turn. Motivation is the problem, a visible record is the fix.",
+      "align": "left",
+      "animation": "typeOn",
+      "transitionIn": {
+        "type": "wipe",
+        "from": "#121212",
+        "direction": "up"
+      },
+      "lines": [
+        {
+          "text": "Motivation fades.",
+          "weight": 700,
+          "at": 0.05
+        },
+        {
+          "text": "A streak doesn\u2019t.",
+          "weight": 700,
+          "at": 0.5
+        }
+      ],
+      "claims": [
+        "streaks-calendar"
+      ]
+    },
+    {
+      "id": "r4-calendar",
+      "type": "calendar",
+      "durationSec": 4,
+      "beat": "Jefit-style calendar fills session by session, the counter climbs. Satisfying, not perfect: gaps stay visible.",
+      "demoData": true,
+      "claims": [
+        "streaks-calendar"
+      ],
+      "transitionIn": {
+        "type": "wipe",
+        "from": "#3179FF",
+        "direction": "up"
+      },
+      "month": "March",
+      "startWeekday": 0,
+      "days": 31,
+      "filled": [
+        2,
+        4,
+        6,
+        9,
+        11,
+        13,
+        16,
+        18,
+        19,
+        23,
+        25,
+        27,
+        30
+      ],
+      "headline": [
+        {
+          "text": "Log it.",
+          "weight": 700,
+          "at": 0.1
+        },
+        {
+          "text": "Watch it add up.",
+          "weight": 700,
+          "at": 0.45,
+          "accent": [
+            "add",
+            "up."
+          ]
+        }
+      ],
+      "counter": {
+        "label": "Sessions logged",
+        "from": 0,
+        "to": 13
+      }
+    },
+    {
+      "id": "r5-streak",
+      "type": "uiFocus",
+      "durationSec": 3,
+      "bg": "#121212",
+      "beat": "Real Jefit progress screen; camera pushes to the streak line, ring draws around it.",
+      "demoData": true,
+      "claims": [
+        "streaks-calendar"
+      ],
+      "asset": "brands/jefit/home_page__training-overview.png",
+      "assetSize": {
+        "w": 541,
+        "h": 800
+      },
+      "camera": [
+        {
+          "t": 0,
+          "focus": {
+            "x": 10,
+            "y": 420,
+            "w": 290,
+            "h": 300
+          }
+        },
+        {
+          "t": 2.2,
+          "focus": {
+            "x": 15,
+            "y": 600,
+            "w": 280,
+            "h": 130
+          }
+        },
+        {
+          "t": 3,
+          "focus": {
+            "x": 20,
+            "y": 610,
+            "w": 270,
+            "h": 115
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "ring",
+          "at": 1.6,
+          "rect": {
+            "x": 150,
+            "y": 668,
+            "w": 125,
+            "h": 44
+          }
+        }
+      ],
+      "caption": [
+        {
+          "text": "Not perfect.",
+          "weight": 700,
+          "at": 0.1
+        },
+        {
+          "text": "Just consistent.",
+          "weight": 700,
+          "at": 0.5,
+          "accent": [
+            "consistent."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r6-payoff",
+      "type": "uiFocus",
+      "durationSec": 3,
+      "bg": "#121212",
+      "beat": "Payoff: the 1RM record notification lifts off the phone. The milestone you earned.",
+      "claims": [
+        "pr-auto"
+      ],
+      "asset": "brands/jefit/home_page__feature6.png",
+      "assetSize": {
+        "w": 772,
+        "h": 800
+      },
+      "camera": [
+        {
+          "t": 0,
+          "focus": {
+            "x": 300,
+            "y": 110,
+            "w": 472,
+            "h": 330
+          }
+        },
+        {
+          "t": 3,
+          "focus": {
+            "x": 400,
+            "y": 175,
+            "w": 380,
+            "h": 130
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "pop",
+          "at": 0.6,
+          "rect": {
+            "x": 419,
+            "y": 196,
+            "w": 350,
+            "h": 84
+          }
+        }
+      ],
+      "caption": [
+        {
+          "text": "Then one day,",
+          "weight": 700,
+          "at": 0.1
+        },
+        {
+          "text": "this shows up.",
+          "weight": 700,
+          "at": 0.45,
+          "accent": [
+            "this"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r7-end",
+      "type": "endCard",
+      "durationSec": 4,
+      "bg": "#3179FF",
+      "beat": "Jefit's own line as the sign-off.",
+      "claims": [
+        "free-logging"
+      ],
+      "transitionIn": {
+        "type": "wipe",
+        "from": "#121212",
+        "direction": "up"
+      },
+      "tagline": [
+        {
+          "text": "This is what",
+          "weight": 700
+        },
+        {
+          "text": "consistency looks like.",
+          "weight": 700
+        }
+      ],
+      "cta": "Try Jefit for free",
+      "subline": "Free to log \u00b7 iPhone \u00b7 Android",
+      "logoColor": "#FFFFFF",
+      "notes": [
+        "critic-v1 auto-fix: 17 words in 3.5s (last line at 0s) \u2014 readers need \u22483.8s. \u2192 Extend to 4.00s (on beat) or cut copy."
+      ]
+    }
+  ]
+}

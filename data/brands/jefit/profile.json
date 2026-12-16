@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "brand": "JEFIT",
+  "slug": "jefit",
+  "site": "https://www.jefit.com",
+  "crawledAt": "2026-12-16",
+  "curation": {
+    "method": "discovery agent crawl (discovery.raw.json) + analyst curation; every claim below is verified verbatim against crawled page text",
+    "curatedBy": "analyst (Claude Code session, no LLM API key configured at runtime)",
+    "rule": "Ads may only state claims listed here. Elite-only features must be labelled as Elite."
+  },
+  "identity": {
+    "logo": {
+      "wordmarkSvg": "assets/original/inline_header_logo.svg",
+      "wordmarkSource": "https://www.jefit.com/ (header inline <svg>, viewBox 0 0 292 77)",
+      "altWordmark": "https://www.jefit.com/icons/logo/nameIcon.svg",
+      "appIcon": "assets/original/icons__favicons__android-chrome-512x512.png",
+      "notes": "Wordmark is a single path set in brand blue (#3179ff) on light, white on dark. No official brand guidelines / clear-space rules found publicly — FLAGGED."
+    },
+    "colors": {
+      "primary": { "hex": "#3179FF", "token": "--color-brand-primary / jefit-blue-500", "evidence": "CSS token; most frequent hex in site CSS; primary buttons" },
+      "primaryScale": { "100": "#D6E4FF", "200": "#ADC9FF", "300": "#83AFFF", "400": "#5A94FF", "500": "#3179FF", "600": "#2B6EE6", "700": "#245FCC", "800": "#1D50B3", "900": "#163F99" },
+      "navy": { "hex": "#1F2E78", "evidence": "announcement strip background" },
+      "darkBg": { "hex": "#121212", "token": "--color-bg-primary (dark mode)" },
+      "lightBg": { "hex": "#F7F9FD", "token": "--color-bg-secondary (light mode)" },
+      "textDark": { "hex": "#303030", "token": "--color-text-primary (light)" },
+      "textLight": { "hex": "#F6F6F6", "token": "--color-text-primary (dark)" },
+      "success": { "hex": "#31CC37", "evidence": "check marks / positive deltas in CSS + UI" },
+      "accents": { "yellow": "#FFB72F", "coral": "#FD8678", "teal": "#4ECEC3", "indigo": "#7A68FF", "purple": "#CA5FFF", "blue": "#43C3F5" },
+      "periodizationPhases": { "onRamp": "#31CC37", "accumulation": "#FFB72F", "intensification": "#FF7A3D", "deload": "#43C3F5", "evidence": "adaptive_plan.png phase legend (sampled visually, approximate)" }
+    },
+    "typography": {
+      "heading": { "family": "Barlow", "token": "--font-heading", "variants": ["Barlow", "Barlow Semi Condensed", "Barlow Condensed"] },
+      "body": { "family": "Inter", "token": "--font-sans" },
+      "mono": { "family": "JetBrains Mono", "usage": "numbers / data on site" },
+      "uiInScreenshots": "Inter-like grotesk (iOS app UI)"
+    },
+    "visualIdentity": [
+      "Clean, white, utilitarian app UI with a single saturated blue for actions and data",
+      "Dark mode exists (#121212) — product feels at home on black",
+      "Data viz: blue bars, green positive deltas, calendar with filled blue circles",
+      "Adaptive Plan marketing uses a purple glow + sparkles (we deliberately do NOT carry this into ads: reads as generic-AI)"
+    ]
+  },
+  "product": {
+    "oneLiner": { "text": "Jefit is an all-in-one gym workout tracker with the deepest training analysis of any app. Log your workouts and Jefit turns them into smarter training.", "source": "https://www.jefit.com/" },
+    "platforms": { "text": "iPhone and Android, Apple Watch and Wear OS watches, and the web", "source": "https://www.jefit.com/support/faq" },
+    "pricing": { "free": "Workout logging & history, supersets & rest timers, 1,400+ exercise library are free", "elite": "$12.99/month or $69.99/year", "source": "https://www.jefit.com/elite" }
+  },
+  "claims": [
+    { "id": "members-13m", "text": "13M+ members", "quote": "13 million lifters", "source": "https://www.jefit.com/", "tier": "brand" },
+    { "id": "downloads-20m", "text": "20M+ downloads", "quote": "20M+ downloads", "source": "https://www.jefit.com/support/faq", "tier": "brand" },
+    { "id": "rating-appstore", "text": "4.8★ App Store", "quote": "4.8 ★ 46,921 App Store ratings", "source": "https://www.jefit.com/", "tier": "brand", "volatile": true },
+    { "id": "rating-play", "text": "4.4★ Google Play", "quote": "4.4 ★ Google Play", "source": "https://www.jefit.com/", "tier": "brand", "volatile": true },
+    { "id": "exercises-1400", "text": "1,400+ exercises with HD video", "quote": "1,400+ exercises with HD video", "source": "https://www.jefit.com/", "tier": "free" },
+    { "id": "prefill-last-time", "text": "Last session's weight and reps pre-fill on every set", "quote": "Last session's weight and reps pre-fill on every set", "source": "https://www.jefit.com/features/log-track", "tier": "free" },
+    { "id": "rest-timer-auto", "text": "The rest timer starts itself", "quote": "the rest timer starts itself", "source": "https://www.jefit.com/features/log-track", "tier": "free" },
+    { "id": "one-tap-sets", "text": "Most sets take a single tap to confirm", "quote": "most sets take a single tap to confirm", "source": "https://www.jefit.com/features/log-track", "tier": "free" },
+    { "id": "e1rm-every-set", "text": "Estimated 1RM on every set", "quote": "An estimated 1RM on every set, calculated as you log", "source": "https://www.jefit.com/features/one-rep-max", "tier": "free" },
+    { "id": "pr-auto", "text": "Personal records detected automatically", "quote": "Personal records detected automatically, on the spot", "source": "https://www.jefit.com/features/one-rep-max", "tier": "free" },
+    { "id": "1rm-chart", "text": "1RM chart from 14 days to lifetime", "quote": "A 1RM chart from 14 days to lifetime", "source": "https://www.jefit.com/features/one-rep-max", "tier": "free-14d / elite-lifetime", "caveat": "Free: 14-day progress stats history; lifetime requires Elite (elite comparison table)" },
+    { "id": "summary", "text": "Workout summary: duration, volume, new records, muscles trained", "quote": "A workout summary: duration, volume, new records, muscles trained", "source": "https://www.jefit.com/features/log-track", "tier": "free" },
+    { "id": "streaks-calendar", "text": "Streaks and a calendar heatmap", "quote": "streaks and a calendar heatmap", "source": "https://www.jefit.com/features/performance-tracking", "tier": "free" },
+    { "id": "load-progression", "text": "Suggests your next weight and reps", "quote": "Elite's Load Progression suggests your next weight, reps and target reps", "source": "https://www.jefit.com/features/progressive-overload", "tier": "elite" },
+    { "id": "what-to-lift-next", "text": "It tells you exactly what to lift next", "quote": "It tells you exactly what to lift next", "source": "https://www.jefit.com/", "tier": "elite" },
+    { "id": "adaptive-weekly", "text": "A plan that rewrites itself every week", "quote": "A plan that rewrites itself every week", "source": "https://www.jefit.com/", "tier": "elite" },
+    { "id": "plans-700", "text": "700+ plans built by Jefit", "quote": "700+ plans built by JEFIT", "source": "https://www.jefit.com/features/log-track", "tier": "free" },
+    { "id": "free-logging", "text": "Logging is free", "quote": "Do I need to pay to log my workouts? No.", "source": "https://www.jefit.com/", "tier": "free" },
+    { "id": "watch", "text": "Log from your phone or your wrist", "quote": "logged from your phone or your wrist", "source": "https://www.jefit.com/", "tier": "free-limited", "caveat": "Free: 3 lifetime Apple Watch workouts; unlimited with Elite" }
+  ],
+  "brandLines": [
+    { "text": "Log Workouts. Train Smarter.", "source": "https://www.jefit.com/", "role": "tagline / hero" },
+    { "text": "You can't beat last time if you don't know what last time was.", "source": "https://www.jefit.com/features/progressive-overload" },
+    { "text": "This is what consistency looks like", "source": "https://www.jefit.com/" },
+    { "text": "Every set, in a tap", "source": "https://www.jefit.com/" },
+    { "text": "See your progress, set by set", "source": "https://www.jefit.com/" },
+    { "text": "Your next workout, already planned.", "source": "https://www.jefit.com/elite" },
+    { "text": "You train; Jefit does the programming.", "source": "https://www.jefit.com/" }
+  ],
+  "audiences": [
+    { "id": "data-lifter", "name": "The data-minded lifter", "evidence": "Press quote on homepage: 'If you love data and closely tracking your progress, JEFIT is the strength app for you.'", "painPoints": ["Can't tell if they're actually progressing", "Plateaus with no diagnosis"], "source": "https://www.jefit.com/" },
+    { "id": "beginner", "name": "Gym beginner who feels lost", "evidence": "Review: 'taken me from awkward gym novice to confident gym gal'; FAQ 'Is JEFIT good for beginners?'", "painPoints": ["Doesn't know what to do next", "Intimidation", "Inconsistent attendance"], "source": "https://www.jefit.com/reviews" },
+    { "id": "consistency-seeker", "name": "Restarter / consistency seeker", "evidence": "Homepage section 'This is what consistency looks like'; performance-tracking 'Stay consistent'", "painPoints": ["Starts strong, drifts by week 3", "No visible record of effort"], "source": "https://www.jefit.com/features/performance-tracking" },
+    { "id": "intermediate-plateau", "name": "Intermediate lifter on a plateau", "evidence": "'helping you break plateaus and build strength session after session'", "painPoints": ["Guessing weights", "Random jumps", "Programming fatigue"], "source": "https://www.jefit.com/" }
+  ],
+  "personality": {
+    "traits": ["practical", "confident", "lifter-to-lifter", "precise / data-respecting", "unpretentious"],
+    "voice": "Short declarative sentences. Concrete nouns (sets, reps, weight). Second person. Light wit, no hype.",
+    "doSay": ["every set", "last time", "what to lift next", "progress", "consistency", "log"],
+    "avoid": ["transform your body", "unlock", "revolutionary", "AI-powered magic", "no excuses", "beast mode", "fitness journey"],
+    "evidence": "Headlines across homepage + feature pages, e.g. 'Every set, in a tap', 'It tells you exactly what to lift next'"
+  },
+  "existingMarketing": [
+    { "type": "Wrapped-style recap", "text": "Your 2026 gym is open, built from every set you logged.", "source": "https://www.jefit.com/2026gym", "note": "Jefit already runs a year-in-review campaign → validates the data/Wrapped direction" },
+    { "type": "Member stories", "source": "https://www.jefit.com/ (Member stories, @jefitapp)", "note": "UGC progress photos" },
+    { "type": "Press quotes", "source": "https://www.jefit.com/", "note": "Forbes, PCMag, USA Today, Parade, Digital Trends logos" },
+    { "type": "Feature releases", "text": "What's New in August 2026: Periodization Feature", "source": "https://www.jefit.com/blog" }
+  ],
+  "flags": [
+    { "severity": "high", "issue": "No official brand guidelines (logo clear-space, min size, colour rules) published. Ads infer rules from site usage." },
+    { "severity": "high", "issue": "No licensed lifestyle video / b-roll of people training was found. Member story photos are user-generated; they need written consent from each member before use in paid ads. They are excluded from milestone ads." },
+    { "severity": "medium", "issue": "Press logos (Forbes, PCMag, etc.) are third-party trademarks — usage in ads requires checking original article context. Excluded." },
+    { "severity": "medium", "issue": "Ratings (4.8★ / 4.4★) and member counts change over time; re-verify before publishing." },
+    { "severity": "medium", "issue": "Screenshots are marketing mockups (2025 dates in UI). Re-capture from the current app build if UI has changed." },
+    { "severity": "low", "issue": "No high-res exercise demo video assets downloaded (library thumbnails only 160–200px)." },
+    { "severity": "info", "issue": "Any numbers in progress charts (e.g. 1RM going from 135 to 165 lb) are DEMO DATA and are labelled on screen." }
+  ]
+}

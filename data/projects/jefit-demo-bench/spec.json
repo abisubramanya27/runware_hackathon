@@ -1,0 +1,166 @@
+{
+  "id": "jefit-demo-bench",
+  "version": 2,
+  "brand": "jefit",
+  "conceptId": "c1-the-next-set",
+  "title": "Between sets \u2014 footage + real UI demo",
+  "fps": 30,
+  "formats": [
+    "16:9",
+    "9:16"
+  ],
+  "theme": {
+    "bg": "#000000",
+    "fg": "#FFFFFF",
+    "accent": "#3179FF",
+    "muted": "#9AA0AA",
+    "success": "#31CC37",
+    "headingFont": "Barlow",
+    "bodyFont": "Inter",
+    "textMotion": "wipe"
+  },
+  "audio": {
+    "src": "generated:cinematic",
+    "volume": 0.9,
+    "bpm": 90,
+    "license": "original procedural score (synth.ts)"
+  },
+  "scenes": [
+    {
+      "id": "b1-between-sets",
+      "type": "footage",
+      "durationSec": 8.0,
+      "beat": "Lifter rests, checks phone; Jefit's real rest timer floats beside her counting down. She looks up; Jefit's real record toast appears.",
+      "claims": [
+        "rest-timer-auto",
+        "pr-auto"
+      ],
+      "demoData": false,
+      "media": "generated/vid-b48c9bf79ee201.mp4",
+      "mediaByFormat": {
+        "9:16": "generated/vid-06ee8ea7f43908.mp4"
+      },
+      "mediaKind": "video",
+      "zoom": [
+        1.0,
+        1.05
+      ],
+      "focus": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "headlinePos": {
+        "default": "left",
+        "9:16": "top"
+      },
+      "headlineAnimation": "swap",
+      "headline": [
+        {
+          "text": "The rest timer starts itself.",
+          "weight": 600,
+          "at": 0.3,
+          "out": 3.7,
+          "accent": [
+            "itself."
+          ]
+        },
+        {
+          "text": "New records, caught on the spot.",
+          "weight": 600,
+          "at": 4.1,
+          "accent": [
+            "spot."
+          ]
+        }
+      ],
+      "wordmark": {
+        "at": 6.2,
+        "color": "#FFFFFF",
+        "under": true
+      },
+      "uiPops": [
+        {
+          "at": 0.9,
+          "out": 3.8,
+          "asset": "brands/jefit/home_page__feature6.png",
+          "assetSize": {
+            "w": 772,
+            "h": 800
+          },
+          "crop": {
+            "x": 262,
+            "y": 558,
+            "w": 290,
+            "h": 160
+          },
+          "radius": 26,
+          "width": {
+            "16:9": 520,
+            "9:16": 640
+          },
+          "anchor": {
+            "16:9": {
+              "x": 0.8,
+              "y": 0.6
+            },
+            "9:16": {
+              "x": 0.5,
+              "y": 0.6
+            }
+          },
+          "overlays": [
+            {
+              "kind": "countdown",
+              "at": 0,
+              "rect": {
+                "x": 358,
+                "y": 616,
+                "w": 104,
+                "h": 46
+              },
+              "color": "#FFFFFF",
+              "from": 90,
+              "size": 36
+            }
+          ]
+        },
+        {
+          "at": 4.3,
+          "asset": "brands/jefit/home_page__feature6.png",
+          "assetSize": {
+            "w": 772,
+            "h": 800
+          },
+          "crop": {
+            "x": 419,
+            "y": 196,
+            "w": 350,
+            "h": 84
+          },
+          "radius": 16,
+          "width": {
+            "16:9": 620,
+            "9:16": 860
+          },
+          "anchor": {
+            "16:9": {
+              "x": 0.79,
+              "y": 0.62
+            },
+            "9:16": {
+              "x": 0.5,
+              "y": 0.6
+            }
+          }
+        }
+      ],
+      "corners": [
+        "Jefit",
+        "Workout tracker",
+        "iOS \u00b7 Android \u00b7 Web",
+        "Try it free"
+      ],
+      "aiCredit": "Footage AI-generated (Runware \u00b7 Veo 3.1). UI: real Jefit app."
+    }
+  ]
+}

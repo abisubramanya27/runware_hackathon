@@ -1,0 +1,17 @@
+{
+  "file": "/Users/abishek_programming/Library/Application Support/Claude/scratch-workspaces/ee67a030-0b24-412f-9593-f2be7c0a9a85/8e0e7410-d7b5-40ae-baf6-625aca6b6b4a/scratch-2026-12-16-085d7c/runware_hackathon/public/generated/vid-963bce1c58acd3.mp4",
+  "publicPath": "generated/vid-963bce1c58acd3.mp4",
+  "kind": "video",
+  "model": "google:veo@3.1-lite",
+  "prompt": "The athlete performs one slow, controlled deadlift: grips the barbell, stands up tall, pauses at the top, then lowers it back to the ground. Camera locked off. Warm low sun, gentle breeze. Real-time natural motion. Film grain.",
+  "width": 2736,
+  "height": 1536,
+  "seed": 11,
+  "durationSec": 8,
+  "firstFrame": "generated/img-185192007808ed.jpg",
+  "taskUUID": "15aa9457-03b4-421d-b518-6342963c23c0",
+  "costUSD": 0.4,
+  "createdAt": "2026-12-16T02:42:06.021Z",
+  "aiGenerated": true,
+  "provider": "runware"
+}

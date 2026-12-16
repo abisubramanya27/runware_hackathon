@@ -1,0 +1,8 @@
+node_modules/
+out/cache/
+out/**/frames-*/
+out/**/*.wav
+out/**/concat-*.txt
+.DS_Store
+.env
+out/

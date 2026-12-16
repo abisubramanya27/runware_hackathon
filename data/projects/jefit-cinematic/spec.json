@@ -1,0 +1,404 @@
+{
+  "id": "jefit-cinematic",
+  "version": 2,
+  "brand": "jefit",
+  "conceptId": "c1-the-next-set",
+  "title": "The Next Set \u2014 premium product film",
+  "fps": 30,
+  "formats": [
+    "16:9",
+    "1:1",
+    "9:16"
+  ],
+  "theme": {
+    "bg": "#121212",
+    "fg": "#F6F6F6",
+    "accent": "#3179FF",
+    "muted": "#8A8A8F",
+    "success": "#31CC37",
+    "headingFont": "Barlow",
+    "bodyFont": "Inter",
+    "textMotion": "blurIn"
+  },
+  "audio": {
+    "src": "generated:cinematic",
+    "volume": 0.9,
+    "bpm": 90,
+    "license": "original procedural score (synth.ts)"
+  },
+  "disclaimer": "Load Progression requires Jefit Elite. Workout logging is free on iOS, Android and web.",
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "type": "kinetic",
+      "durationSec": 4.667,
+      "beat": "Cold open on black. Jefit's own line lands in two beats \u2014 the tension every lifter knows.",
+      "align": "left",
+      "lines": [
+        {
+          "text": "You can't beat last time",
+          "weight": 600,
+          "at": 0.1
+        },
+        {
+          "text": "if you don't know what it was.",
+          "weight": 600,
+          "at": 1.25,
+          "color": "#8A8A8F",
+          "size": 0.78
+        }
+      ],
+      "notes": [
+        "critic-v1 auto-fix: 12 words in 3.333s (last line at 1.25s) \u2014 readers need \u22484.0s. \u2192 Extend to 4.67s (on beat) or cut copy."
+      ]
+    },
+    {
+      "id": "s2-prefill",
+      "type": "uiFocus",
+      "durationSec": 4,
+      "beat": "Macro on the logged set rows, camera pulls back to reveal phone + watch. Answer to the hook: last time is already there.",
+      "claims": [
+        "prefill-last-time"
+      ],
+      "asset": "brands/jefit/home_page__appdemo.png",
+      "assetSize": {
+        "w": 638,
+        "h": 900
+      },
+      "shadow": false,
+      "camera": [
+        {
+          "t": 0,
+          "focus": {
+            "x": 30,
+            "y": 340,
+            "w": 380,
+            "h": 110
+          },
+          "rotateY": -6
+        },
+        {
+          "t": 2.4,
+          "focus": {
+            "x": -30,
+            "y": -10,
+            "w": 700,
+            "h": 920
+          },
+          "rotateY": -14,
+          "rotateX": 4
+        },
+        {
+          "t": 4,
+          "focus": {
+            "x": -40,
+            "y": -20,
+            "w": 720,
+            "h": 940
+          },
+          "rotateY": -18,
+          "rotateX": 5
+        }
+      ],
+      "caption": [
+        {
+          "text": "Last time,",
+          "weight": 600,
+          "at": 0.5
+        },
+        {
+          "text": "already filled in.",
+          "weight": 600,
+          "at": 0.8,
+          "accent": [
+            "already",
+            "filled",
+            "in."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3-tap",
+      "type": "uiFocus",
+      "durationSec": 2.667,
+      "beat": "Close on the set list. A tap on Log Set, the next row checks off. Rhythm of a real session.",
+      "claims": [
+        "one-tap-sets"
+      ],
+      "asset": "brands/jefit/home_page__workout-recommendation.png",
+      "assetSize": {
+        "w": 545,
+        "h": 962
+      },
+      "camera": [
+        {
+          "t": 0,
+          "focus": {
+            "x": 100,
+            "y": 340,
+            "w": 350,
+            "h": 480
+          }
+        },
+        {
+          "t": 2.667,
+          "focus": {
+            "x": 160,
+            "y": 420,
+            "w": 290,
+            "h": 400
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "tap",
+          "at": 0.7,
+          "x": 327,
+          "y": 791
+        },
+        {
+          "kind": "check",
+          "at": 0.95,
+          "x": 421,
+          "y": 452
+        }
+      ],
+      "caption": [
+        {
+          "text": "Every set,",
+          "weight": 600,
+          "at": 0.1
+        },
+        {
+          "text": "in a tap.",
+          "weight": 600,
+          "at": 0.35,
+          "accent": [
+            "tap."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4-rest",
+      "type": "uiFocus",
+      "durationSec": 2.667,
+      "beat": "Push into the rest timer as it counts down on its own.",
+      "claims": [
+        "rest-timer-auto"
+      ],
+      "asset": "brands/jefit/home_page__feature6.png",
+      "assetSize": {
+        "w": 772,
+        "h": 800
+      },
+      "camera": [
+        {
+          "t": 0,
+          "focus": {
+            "x": 250,
+            "y": 490,
+            "w": 320,
+            "h": 270
+          }
+        },
+        {
+          "t": 2.667,
+          "focus": {
+            "x": 300,
+            "y": 545,
+            "w": 220,
+            "h": 190
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "countdown",
+          "at": 0,
+          "rect": {
+            "x": 358,
+            "y": 616,
+            "w": 104,
+            "h": 46
+          },
+          "color": "#FFFFFF",
+          "from": 90,
+          "size": 36
+        }
+      ],
+      "caption": [
+        {
+          "text": "The rest timer",
+          "weight": 600,
+          "at": 0.1
+        },
+        {
+          "text": "starts itself.",
+          "weight": 600,
+          "at": 0.35,
+          "accent": [
+            "itself."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5-pr",
+      "type": "uiFocus",
+      "durationSec": 2.667,
+      "beat": "The 1RM record notification lifts off the screen toward camera.",
+      "claims": [
+        "pr-auto",
+        "e1rm-every-set"
+      ],
+      "asset": "brands/jefit/home_page__feature6.png",
+      "assetSize": {
+        "w": 772,
+        "h": 800
+      },
+      "camera": [
+        {
+          "t": 0,
+          "focus": {
+            "x": 330,
+            "y": 150,
+            "w": 440,
+            "h": 180
+          }
+        },
+        {
+          "t": 2.667,
+          "focus": {
+            "x": 380,
+            "y": 170,
+            "w": 390,
+            "h": 140
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "pop",
+          "at": 0.35,
+          "rect": {
+            "x": 419,
+            "y": 196,
+            "w": 350,
+            "h": 84
+          }
+        }
+      ],
+      "caption": [
+        {
+          "text": "New records,",
+          "weight": 600,
+          "at": 0.1
+        },
+        {
+          "text": "caught on the spot.",
+          "weight": 600,
+          "at": 0.35,
+          "accent": [
+            "spot."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6-next",
+      "type": "kinetic",
+      "durationSec": 4,
+      "beat": "Type-only beat. The Elite promise, labelled honestly.",
+      "claims": [
+        "what-to-lift-next"
+      ],
+      "align": "left",
+      "eyebrow": "LOAD PROGRESSION \u00b7 JEFIT ELITE",
+      "lines": [
+        {
+          "text": "Then it tells you",
+          "weight": 600,
+          "at": 0.05
+        },
+        {
+          "text": "what to lift next.",
+          "weight": 600,
+          "at": 0.4,
+          "accent": [
+            "next."
+          ]
+        }
+      ],
+      "notes": [
+        "critic-v1 auto-fix: 13 words in 2.667s (last line at 0.4s) \u2014 readers need \u22483.4s. \u2192 Extend to 4.00s (on beat) or cut copy."
+      ]
+    },
+    {
+      "id": "s7-hero",
+      "type": "uiFocus",
+      "durationSec": 2,
+      "beat": "Hero: full phone turns slowly in space. No copy. Let the product breathe.",
+      "asset": "brands/jefit/home_page__workout-recommendation.png",
+      "assetSize": {
+        "w": 545,
+        "h": 962
+      },
+      "shadow": true,
+      "camera": [
+        {
+          "t": 0,
+          "focus": {
+            "x": 60,
+            "y": 30,
+            "w": 425,
+            "h": 520
+          },
+          "rotateY": 14,
+          "rotateX": 4
+        },
+        {
+          "t": 2,
+          "focus": {
+            "x": 50,
+            "y": 10,
+            "w": 445,
+            "h": 560
+          },
+          "rotateY": 3,
+          "rotateX": 0
+        }
+      ]
+    },
+    {
+      "id": "s8-end",
+      "type": "endCard",
+      "durationSec": 4,
+      "beat": "Blue wipes up. Wordmark, tagline, CTA.",
+      "bg": "#3179FF",
+      "claims": [
+        "free-logging"
+      ],
+      "transitionIn": {
+        "type": "wipe",
+        "from": "#121212",
+        "direction": "up"
+      },
+      "tagline": [
+        {
+          "text": "Log workouts.",
+          "weight": 600
+        },
+        {
+          "text": "Train smarter.",
+          "weight": 600
+        }
+      ],
+      "cta": "Try Jefit for free",
+      "subline": "iPhone \u00b7 Android \u00b7 Web",
+      "logoColor": "#FFFFFF"
+    }
+  ]
+}
