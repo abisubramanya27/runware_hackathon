@@ -20,7 +20,7 @@ def request_json(url, key, payload=None, extra_headers=None):
         headers.pop("Authorization", None)
     req = Request(url, data=json.dumps(payload).encode() if payload is not None else None, headers=headers)
     try:
-        with urlopen(req, timeout=55) as response:
+        with urlopen(req, timeout=300) as response:
             return json.load(response)
     except HTTPError as exc:
         # Provider bodies can contain request data. Keep errors and credentials out of the UI/logs.
@@ -40,7 +40,8 @@ class Runware:
     def agent(self, system, data):
         if not self.key:
             raise ProviderError("Set RUNWARE_API_KEY in .env to use the live agents.")
-        messages = [{"role": "system", "content": system}, {"role": "user", "content": json.dumps(data)}]
+        # minimax on Runware ignores the system role, so the instructions travel in the user turn.
+        messages = [{"role": "user", "content": system + "\n\nINPUT:\n" + json.dumps(data) + "\n\nReturn only the JSON object."}]
         # One bounded retry for malformed JSON, never an unbounded agent loop.
         for attempt in range(2):
             self.calls += 1

@@ -1,0 +1,8 @@
+{
+  "text": "See your last workout's numbers and your exercise history.",
+  "voice": "Abby",
+  "model": "inworld:tts@2",
+  "cost": 0.00203,
+  "aiGenerated": true,
+  "provider": "runware"
+}

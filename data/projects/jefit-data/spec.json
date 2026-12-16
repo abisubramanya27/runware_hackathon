@@ -1,0 +1,236 @@
+{
+  "id": "jefit-data",
+  "version": 2,
+  "brand": "jefit",
+  "conceptId": "c3-your-log-disagrees",
+  "title": "Your log disagrees \u2014 data-driven progress ad",
+  "fps": 30,
+  "formats": [
+    "1:1",
+    "9:16",
+    "16:9"
+  ],
+  "theme": {
+    "bg": "#121212",
+    "fg": "#F6F6F6",
+    "accent": "#3179FF",
+    "muted": "#8A8A8F",
+    "success": "#31CC37",
+    "headingFont": "Barlow",
+    "bodyFont": "Inter",
+    "textMotion": "scramble"
+  },
+  "audio": {
+    "src": "generated:data",
+    "volume": 0.9,
+    "bpm": 100,
+    "license": "original procedural score (synth.ts)"
+  },
+  "disclaimer": "Chart and stats are illustrative demo data. Lifetime history requires Jefit Elite.",
+  "scenes": [
+    {
+      "id": "d1-hook",
+      "type": "kinetic",
+      "durationSec": 3.6,
+      "beat": "Name the feeling: the plateau that isn't one.",
+      "align": "left",
+      "lines": [
+        {
+          "text": "Feels like you\u2019re stuck.",
+          "weight": 600,
+          "at": 0.05
+        },
+        {
+          "text": "Your log disagrees.",
+          "weight": 700,
+          "at": 1.4,
+          "accent": [
+            "disagrees."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d2-chart",
+      "type": "chart",
+      "durationSec": 6.6,
+      "beat": "Estimated 1RM draws across 12 weeks. Week to week it's flat; zoomed out it climbs. PRs pop as the line reaches them.",
+      "demoData": true,
+      "claims": [
+        "e1rm-every-set",
+        "pr-auto"
+      ],
+      "title": "Barbell Bench Press \u00b7 Est. 1RM",
+      "unit": "lb",
+      "points": [
+        155,
+        155,
+        157,
+        156,
+        160,
+        160,
+        162,
+        165,
+        164,
+        168,
+        170,
+        175
+      ],
+      "prIndices": [
+        4,
+        7,
+        9,
+        11
+      ],
+      "xLabels": [
+        "W1",
+        "",
+        "",
+        "W4",
+        "",
+        "",
+        "",
+        "W8",
+        "",
+        "",
+        "",
+        "W12"
+      ],
+      "headline": [
+        {
+          "text": "Week to week: flat.",
+          "weight": 600,
+          "at": 0.1,
+          "out": 3.3,
+          "color": "#8A8A8F"
+        },
+        {
+          "text": "12 weeks: stronger.",
+          "weight": 700,
+          "at": 3.55,
+          "accent": [
+            "stronger."
+          ]
+        }
+      ],
+      "notes": [
+        "critic-v1 auto-fix: 13 words in 6s (last line at 3.55s) \u2014 readers need \u22486.5s. \u2192 Extend to 6.60s (on beat) or cut copy."
+      ]
+    },
+    {
+      "id": "d3-stats",
+      "type": "stats",
+      "durationSec": 5.4,
+      "bg": "#3179FF",
+      "mode": "sequence",
+      "beat": "Wrapped-style: one number per beat-pair, blue full-bleed.",
+      "demoData": true,
+      "claims": [
+        "pr-auto",
+        "e1rm-every-set"
+      ],
+      "transitionIn": {
+        "type": "wipe",
+        "from": "#121212",
+        "direction": "up"
+      },
+      "stats": [
+        {
+          "value": 36,
+          "label": "sessions logged"
+        },
+        {
+          "value": 4,
+          "label": "PRs, flagged automatically"
+        },
+        {
+          "value": 13,
+          "prefix": "+",
+          "suffix": "%",
+          "label": "estimated 1RM"
+        }
+      ]
+    },
+    {
+      "id": "d4-proof",
+      "type": "uiFocus",
+      "durationSec": 3.6,
+      "beat": "Real Jefit analysis screen: push into the workout-time bars.",
+      "demoData": true,
+      "claims": [
+        "summary",
+        "1rm-chart"
+      ],
+      "transitionIn": {
+        "type": "wipe",
+        "from": "#3179FF",
+        "direction": "up"
+      },
+      "asset": "brands/jefit/home_page__training-overview.png",
+      "assetSize": {
+        "w": 541,
+        "h": 800
+      },
+      "camera": [
+        {
+          "t": 0,
+          "focus": {
+            "x": 250,
+            "y": 0,
+            "w": 290,
+            "h": 560
+          },
+          "rotateY": -8
+        },
+        {
+          "t": 3.6,
+          "focus": {
+            "x": 270,
+            "y": 60,
+            "w": 250,
+            "h": 330
+          },
+          "rotateY": 0
+        }
+      ],
+      "caption": [
+        {
+          "text": "See your progress,",
+          "weight": 600,
+          "at": 0.1
+        },
+        {
+          "text": "set by set.",
+          "weight": 600,
+          "at": 0.4,
+          "accent": [
+            "set",
+            "by",
+            "set."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d5-end",
+      "type": "endCard",
+      "durationSec": 4.2,
+      "beat": "Dark end card, blue wordmark.",
+      "claims": [
+        "free-logging"
+      ],
+      "tagline": [
+        {
+          "text": "Log workouts.",
+          "weight": 600
+        },
+        {
+          "text": "Train smarter.",
+          "weight": 600
+        }
+      ],
+      "cta": "Try Jefit for free",
+      "subline": "iPhone \u00b7 Android \u00b7 Web"
+    }
+  ]
+}

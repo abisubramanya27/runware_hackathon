@@ -1,0 +1,269 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Let it grow · JEFIT</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--g:#0B4A30;--g2:#08391F;--lime:#D9F26B;--ink:#0F1A14;--ink2:#4A4A4F;--muted:#8B8B90;--line:rgba(0,0,0,.07);--panel:rgba(255,255,255,.6);--green:#1F8A5B;--red:#C2412D}
+html,body{margin:0;height:100%;color:var(--ink);font:13.5px/1.5 Inter,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;background:#E7EAE7}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 70% 0%,#F7F7F5,transparent 70%),radial-gradient(50% 60% at 0% 100%,#F1F1EF,transparent 70%)}
+h1,h2,.hook{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spacing:-.025em}
+button{font:inherit;color:inherit}
+.shell{display:grid;grid-template-columns:300px 1fr;gap:14px;height:100vh;padding:14px}
+.panel{background:var(--panel);border:1px solid rgba(255,255,255,.85);border-radius:22px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 1px 2px rgba(0,0,0,.03)}
+/* left */
+.left{display:flex;flex-direction:column;min-height:0;padding:16px 12px 10px}
+.brandrow{display:flex;align-items:center;padding:2px 6px 14px}.brandrow a{font:700 19px "Inter Tight";letter-spacing:-.03em;color:var(--g);text-decoration:none}.brandrow span{margin-left:auto;font-size:12px;color:var(--muted)}
+.search{display:flex;align-items:center;gap:8px;padding:9px 12px;margin:0 2px 12px;border-radius:12px;color:var(--muted)}.search input{all:unset;flex:1;color:var(--ink)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 4px 9px;border-radius:14px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);font-size:11.5px;color:var(--ink2);text-align:center}
+.tabs button:hover{background:#fff}.tabs button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.tabs svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.list{flex:1;overflow:auto;margin:0 -4px;padding:0 4px}
+.m{display:flex;gap:10px;padding:11px 8px;border-radius:14px;cursor:pointer;border-bottom:1px solid var(--line)}
+.m:hover{background:rgba(255,255,255,.5)}.m.on{background:#fff;border-color:transparent;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.av{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 11px Inter}.av.sm{width:18px;height:18px;font-size:9px}
+.mb{min-width:0;flex:1}.m .h{display:flex;align-items:center;gap:6px;font-size:12px}.m .h b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.m .tm{margin-left:auto;color:var(--muted);font-size:11px}
+.m p{margin:2px 0 3px;font-size:12.5px;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.att{display:flex;gap:10px;font-size:11px;color:var(--muted)}.hot{color:var(--ink);font-weight:500}
+.dots{display:flex;gap:3px}.dot{width:6px;height:6px;border-radius:50%;display:inline-block}
+.legend{display:flex;gap:12px;padding:10px 8px 2px;font-size:11px;color:var(--muted)}.legend span{display:flex;align-items:center;gap:5px}
+/* main */
+.main{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:14px;padding-right:2px}
+.hello{display:flex;align-items:center;gap:12px;padding:4px 6px 0}
+.hello h1{font-size:30px;margin:0;line-height:1.1}.hello p{margin:2px 0 0;color:var(--muted);font-family:'Inter Tight',serif;font-size:15px}
+.status{margin-left:auto;color:var(--muted);font-size:12.5px}.status b{color:var(--ink);font-weight:500}
+.rbtn{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:5px 16px 5px 5px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid #fff;font-weight:500}
+.rbtn i{width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-style:normal;font-size:15px}.rbtn[disabled]{opacity:.6}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);padding:16px 4px}
+.kpi{display:flex;align-items:flex-end;gap:10px;padding:0 18px;border-right:1px solid var(--line)}.kpi:last-child{border:0}
+.kpi small{display:block;color:var(--muted);font-size:12px}.kpi b{font-size:26px;line-height:1.2;margin-right:6px}
+.up{font-size:11px;color:var(--green)}.sp{flex:1;height:34px;color:#3A3A3E;min-width:60px}.sp svg{width:100%;height:100%}
+.sample{font-size:11px;color:var(--muted);padding:0 22px 10px;margin-top:-6px}
+.thread{padding:14px 20px 16px}
+.tmeta{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}.tmeta b{color:var(--ink);font-weight:500}.tmeta a{margin-left:auto;color:var(--ink2);text-decoration:none}
+.thread h1{font-size:18px;line-height:1.25;margin:6px 0 8px}
+.why{display:flex;gap:10px;align-items:baseline;font-size:13px;color:var(--ink2)}.why b{color:var(--ink);font-weight:500}
+.vd{flex:none;font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--g);color:#fff}.vd.hold{background:#DADAD7;color:var(--ink2)}.vd.new{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #CFCFCC}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:14px;flex:1;min-height:560px}
+.stackcol{display:grid;grid-template-rows:1fr auto;gap:14px;min-height:0}
+.ph{margin-bottom:10px}.ph small{color:var(--muted);font-size:12px}.ph h2{font-size:20px;margin:2px 0 0;line-height:1.25}.ph.row{display:flex;align-items:flex-start;gap:12px}.ph.row>div:first-child{flex:1;min-width:0}
+.st{font-size:12px;color:var(--muted)}.st.ready{color:#A0620A}.st.approved{color:var(--green)}.st.rejected{color:var(--red)}
+/* media */
+.mediap{padding:18px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
+.mediap .ph{align-self:stretch}
+.stack{position:relative;width:100%;height:330px;margin:6px 0 12px;perspective:1100px}
+.fc,.sc{position:absolute;left:50%;top:0;height:100%;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#121214;transform-origin:center}
+.fc{transform:translateX(-50%);z-index:5;box-shadow:0 30px 60px -24px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.7);cursor:pointer}
+.fc video,.sc video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.fc .pb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.88);display:grid;place-items:center;color:#111;font-size:16px;padding-left:3px}
+.fc.empty{background:rgba(255,255,255,.75);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;cursor:default;color:var(--ink2)}.fc.empty p{margin:0;font-family:'Inter Tight',serif;font-size:17px}
+.sc{cursor:pointer;opacity:.8;transition:.3s;filter:saturate(.6)}.sc:hover{opacity:1;filter:none}
+.sc.s0{transform:translateX(calc(-50% - 120px)) scale(.86) rotateY(16deg);z-index:4}.sc.s1{transform:translateX(calc(-50% + 120px)) scale(.86) rotateY(-16deg);z-index:4}
+.sc.s2{transform:translateX(calc(-50% - 205px)) scale(.72) rotateY(22deg);z-index:3;opacity:.55}.sc.s3{transform:translateX(calc(-50% + 205px)) scale(.72) rotateY(-22deg);z-index:3;opacity:.55}
+.stack.dim .sc{opacity:.45}
+.mediap .dots{gap:8px;margin-bottom:12px}.mediap .dots button{all:unset;cursor:pointer;width:26px;height:26px;border-radius:50%;overflow:hidden;background:#222;box-shadow:0 0 0 2px #fff;opacity:.6}.mediap .dots button.on{opacity:1;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--g)}.mediap .dots video{width:100%;height:100%;object-fit:cover}
+.hook{font-size:15.5px;margin:0 0 4px;max-width:440px}.sub{margin:0 0 12px;color:var(--muted);font-size:12px;max-width:440px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.acts{display:flex;align-items:center;justify-content:center;gap:10px}.acts.start{justify-content:flex-start;margin-top:12px}
+.pill{all:unset;cursor:pointer;padding:11px 24px;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),inset 0 0 0 1px rgba(0,0,0,.04);font-weight:500;text-align:center}.pill:hover{box-shadow:0 2px 6px rgba(0,0,0,.08),inset 0 0 0 1px rgba(0,0,0,.08)}
+.pill.dark{background:var(--g);color:#fff}.pill.ghost{background:transparent;box-shadow:none;color:var(--ink2)}.pill[disabled]{opacity:.45;pointer-events:none}
+.circ{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);font-size:15px}.circ:hover{background:#fff}.circ[disabled]{opacity:.4;pointer-events:none}
+.link{all:unset;cursor:pointer;color:var(--muted);font-size:12px;margin-top:8px}.link:hover{color:var(--ink)}
+.edit{display:none;position:absolute;inset:0;z-index:20;background:rgba(246,246,244,.97);border-radius:22px;padding:20px;text-align:left;overflow:auto}.edit.on{display:block}
+.edit label{display:block;font-size:11px;color:var(--muted);margin:10px 0 3px}.edit input{all:unset;display:block;width:100%;box-sizing:border-box;background:#fff;border-radius:10px;padding:9px 12px;box-shadow:inset 0 0 0 1px var(--line)}
+.er{display:flex;gap:14px;align-items:center;margin-top:16px}
+/* text + guide */
+.textp,.guide{padding:18px 20px;min-height:0;display:flex;flex-direction:column}
+.seg{display:flex;background:rgba(0,0,0,.05);border-radius:999px;padding:3px;flex:none}.seg button{all:unset;cursor:pointer;padding:5px 12px;border-radius:999px;font-size:12px;color:var(--ink2)}.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.textp textarea{flex:1;min-height:120px;width:100%;resize:none;border:0;border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.75);font:13px/1.6 Inter;color:var(--ink);outline:none}
+.textp textarea:focus{background:#fff}
+.muted{color:var(--muted);margin:0 0 12px}
+.brand{display:flex;align-items:center;gap:5px}.brand span{width:14px;height:14px;border-radius:50%}.brand em{font-style:normal;font-size:11.5px;color:var(--muted);margin-left:4px}
+.rules{list-style:none;margin:0;padding:0}.rules li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:12.5px}
+.rules i{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:9px;font-weight:700;margin-top:1px}
+.rules .ok i{background:rgba(31,138,91,.12);color:var(--green)}.rules .no i{background:rgba(194,65,45,.12);color:var(--red)}
+.rules a{color:var(--ink2);text-decoration:none}.rules a:hover{color:var(--ink);text-decoration:underline}
+details{margin-top:8px}summary{cursor:pointer;color:var(--muted);font-size:12px;list-style:none;padding:4px 0}summary::-webkit-details-marker{display:none}summary:before{content:"+ "}details[open] summary:before{content:"− "}
+.empty{padding:60px;text-align:center;color:var(--muted)}
+/* generation */
+.gen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:#fff;text-align:left;background:linear-gradient(#1A1A1D,#0E0E10)}
+.gen:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.07) 50%,transparent 70%);animation:sh 1.6s infinite}@keyframes sh{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.gen .pct{font:400 38px 'Inter Tight',serif}.gen .lbl{font-size:11.5px;color:#A7A7AE;margin-bottom:10px}
+.gen .bar{position:absolute;left:0;bottom:0;height:3px;background:#fff;transition:width .6s}
+.steps{list-style:none;margin:0;padding:0}.steps li{display:flex;gap:8px;align-items:center;padding:3px 0;font-size:12px;color:#77777E}.steps li i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px #55555B;display:grid;place-items:center;font-style:normal;font-size:8px}
+.steps li.done{color:#D7D7DB}.steps li.done i{background:#fff;color:#111;box-shadow:none}.steps li.now{color:#fff}.steps li.now i{box-shadow:inset 0 0 0 1px #fff;animation:pu 1s infinite alternate}@keyframes pu{from{opacity:.3}to{opacity:1}}
+/* player + toast */
+.player{position:fixed;inset:0;z-index:50;background:rgba(20,20,22,.6);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;gap:28px}.player.on{display:flex}
+.player video{height:min(86vh,820px);aspect-ratio:9/16;border-radius:22px;background:#000}
+.player .side{width:320px;color:#fff}.player h3{font:400 22px 'Inter Tight',serif;margin:0 0 4px}.player .k{color:#BDBDC2;font-size:12px;margin-bottom:12px}.player .ln{padding:8px 0;border-top:1px solid rgba(255,255,255,.14);font-size:13px}.player .ln small{display:block;color:#9D9DA3;font-size:11px}
+.player .x{position:absolute;top:18px;right:22px;color:#fff;cursor:pointer;font-size:13px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;display:none;z-index:60}
+
+.brandrow a b{color:#7DBA3A}
+.vd{background:var(--lime)!important;color:var(--g2)!important}.vd.hold{background:#DADAD7!important;color:var(--ink2)!important}.vd.new{background:#fff!important}
+.pill[data-ok]{background:var(--g);color:#fff;box-shadow:none}.pill[data-ok]:hover{background:var(--g2)}
+.st.approved{color:var(--g)}.rules .ok i{background:var(--lime);color:var(--g2)}
+.mediap .dots button.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--g)}
+.tabs button.on{background:var(--g);border-color:var(--g)}
+.seg button.on{color:var(--g)}
+.gen .bar{background:var(--lime)}.steps li.done i{background:var(--lime);color:var(--g2)}
+/* topics */
+.tp{position:relative;margin:0 4px 14px;padding-bottom:calc(var(--k)*5px)}
+.tp:before,.tp:after{content:"";position:absolute;left:10px;right:10px;height:14px;bottom:0;border-radius:0 0 14px 14px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);border-top:0;z-index:0}
+.tp:after{left:20px;right:20px;bottom:-5px;background:rgba(255,255,255,.35)}
+.tp[style*="--k:0"]:before,.tp[style*="--k:0"]:after,.tp[style*="--k:1"]:after,.tp.open:before,.tp.open:after{display:none}
+.tc{position:relative;z-index:1;cursor:pointer;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95);border-radius:16px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.tc:hover{background:#fff}.tp.open .tc{background:#fff;box-shadow:inset 0 0 0 1.5px var(--g);border-color:transparent}.tp.open .tc .h b{color:var(--g)}
+.tc .h{display:flex;align-items:center;gap:7px}.tc .h b{font:600 14px "Inter Tight";letter-spacing:-.01em}.tc .h:after{content:"▾";font-size:11px;color:var(--muted);transition:transform .2s;transform:rotate(-90deg)}.tp.open .tc .h:after{transform:none;color:var(--g)}.tc .n{margin-left:auto;font-size:11px;font-weight:600;background:rgba(0,0,0,.06);border-radius:999px;padding:1px 8px}
+.tp.open .tc .n{background:var(--lime);color:var(--g2)}
+.tc p{margin:4px 0;font-size:12px;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tc .att .new{color:var(--g);font-weight:600}
+.posts{position:relative;margin:6px 0 0 12px;padding-left:10px;border-left:2px solid var(--lime)}
+.posts .m{border:0;padding:8px;gap:8px}.posts .m p{margin:0 0 2px;color:var(--ink)}.posts .m.on{background:#fff}
+.topicbar{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12.5px}.topicbar b{font:600 14px "Inter Tight"}
+.tlabel{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;background:var(--lime);color:var(--g2);padding:2px 8px;border-radius:999px}
+.muted2{color:var(--muted)}
+.sibs{margin-left:auto;display:flex;gap:4px}.sibs button{all:unset;cursor:pointer;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:rgba(0,0,0,.05)}.sibs button.on{background:var(--g);color:#fff}
+@media(max-width:1200px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr);row-gap:14px}}
+</style>
+<div class="shell">
+  <aside class="panel left">
+    <div class="brandrow"><a href="/">let it gr<b>o</b>w</a><span>JEFIT</span></div>
+    <label class="search panel">⌕<input id="q" placeholder="Search threads…"></label>
+    <div class="tabs" id="tabs"></div>
+    <div class="list" id="list"></div>
+    <div class="legend"><span><i class="dot" style="background:#7C5CFF"></i>Reply</span><span><i class="dot" style="background:#3179FF"></i>Media</span><span><i class="dot" style="background:#E39A1B"></i>Ticket</span></div>
+  </aside>
+  <main class="main">
+    <div class="hello"><div class="status" id="status"></div><button class="rbtn" id="refresh"><i>↻</i><span id="rlabel">Refresh feed</span></button></div>
+    <div id="detail" style="display:flex;flex-direction:column;gap:14px"></div>
+  </main>
+</div>
+<div class="player" id="player"><span class="x" id="px">Close ✕ (Esc)</span><video id="pv" controls playsinline></video><div class="side" id="ps"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TL={GENERATE_AD:'ad',REPLY:'reply',POST:'official post',CREATE_JIRA:'Jira ticket'};
+const DOT={GENERATE_AD:'#3179FF',REPLY:'#7C5CFF',POST:'#7C5CFF',CREATE_JIRA:'#E39A1B'};
+let D,sel=new URLSearchParams(location.search).get('p'),filter='all',q='',polling=null;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',4500)};
+const api=(u,o={})=>fetch(u,{headers:{'Content-Type':'application/json'},...o,body:o.body?JSON.stringify(o.body):undefined}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.statusText);return j});
+const plat=p=>p.platform==='x'?['X','#111']:['r','#FF4500'];
+const ago=ts=>{const d=(Date.now()/1000-ts)/86400;return d<1?'today':d<30?Math.max(1,Math.floor(d))+'d':new Date(ts*1000).toLocaleDateString('en',{month:'short',day:'numeric'})};
+const att=p=>Math.round(2*(+p.replies||0)+(+p.score||0)+(+p.likes||0)+2*(+p.reposts||0)+(+p.views||0)/100);
+const eng=p=>p.platform==='x'?`${+p.likes||0} likes · ${+p.replies||0} replies${p.views?` · ${p.views} views`:''}`:`${+p.score||0} upvotes · ${+p.replies||0} comments`;
+const opsOf=p=>p.actions.map(a=>D.ops[a]).filter(Boolean);
+const has=(p,...t)=>opsOf(p).some(o=>t.includes(o.type));
+const F={all:['All',()=>true],top:['Top',()=>true],approval:['Pending',p=>opsOf(p).some(o=>o.artifact?.status==='ready')],ad:['Media',p=>has(p,'GENERATE_AD')],reply:['Replies',p=>has(p,'REPLY','POST')],jira:['Tickets',p=>has(p,'CREATE_JIRA')]};
+async function load(){D=await api(window.STATIC?'/api/desk.json':'/api/desk');if(!sel)sel=(D.posts.find(p=>opsOf(p).some(o=>o.type==='GENERATE_AD'&&o.artifact?.video))||D.posts[0])?.pid;render()}
+function render(){
+  const ps=D.posts,ops=Object.values(D.ops),pend=ops.filter(o=>o.artifact?.status==='ready').length;
+  $('#status').innerHTML=`<b>${ps.length}</b> posts · <b>${pend}</b> to approve${window.STATIC?' · read-only snapshot':''}`;
+  $('#tabs').innerHTML=Object.entries(F).map(([k,[l,f]])=>`<button data-f="${k}" class="${filter===k?'on':''}">${ICON[k]}<span>${l}${k==='approval'?` ${ps.filter(f).length}`:''}</span></button>`).join('');
+  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
+  const vis=ps.filter(p=>F[filter][1](p)&&(!q||(p.title+' '+p.body+' '+p.topic+' '+p.author).toLowerCase().includes(q)));
+  if(filter==='top')vis.sort((a,b)=>att(b)-att(a));
+  const hot=new Set([...ps].sort((a,b)=>att(b)-att(a)).slice(0,3).map(p=>p.pid));
+  const G={};vis.forEach(p=>(G[p.topic||'Other']??=[]).push(p));
+  const T=Object.entries(G).map(([t,a])=>({t,ps:a.sort((x,y)=>att(y)-att(x)),att:a.reduce((n,p)=>n+att(p),0)})).sort((a,b)=>b.att-a.att);
+  const cur=D.posts.find(p=>p.pid===sel)?.topic;if(openT===undefined)openT=cur;
+  $('#list').innerHTML=T.map(g=>{const ds=[...new Set(g.ps.flatMap(p=>opsOf(p).map(o=>DOT[o.type])))],open=g.t===openT,k=Math.min(g.ps.length-1,2);
+    return `<div class="tp ${open?'open':''}" style="--k:${k}"><div class="tc" data-t="${esc(g.t)}"><div class="h"><b>${esc(g.t)}</b><span class="dots">${ds.map(c=>`<span class="dot" style="background:${c}"></span>`).join('')}</span><span class="n">${g.ps.length}</span></div>
+      <p>${esc(g.ps[0].title)}</p><div class="att"><span>▲ ${g.att}</span><span>${g.ps.length} thread${g.ps.length>1?'s':''}</span>${g.ps.some(p=>p.outcome==='pending')?'<span class="new">new</span>':''}</div></div>
+      ${open?`<div class="posts">${g.ps.map(p=>{const [l,c]=plat(p);return `<div class="m ${p.pid===sel?'on':''}" data-p="${esc(p.pid)}"><span class="av sm" style="background:${c}">${l}</span><div class="mb"><p>${esc(p.title)}</p><div class="att"><span>${esc(p.author||'')}</span><span>▲ ${att(p)}</span><span class="dots">${[...new Set(opsOf(p).map(o=>DOT[o.type]))].map(c=>`<span class="dot" style="background:${c}"></span>`).join('')}</span></div></div></div>`}).join('')}</div>`:''}</div>`}).join('')||'<div class="empty">No threads</div>';
+  document.querySelectorAll('.tc').forEach(e=>e.onclick=()=>{const g=T.find(x=>x.t===e.dataset.t);if(g.t===openT){openT=null;return render()}openT=g.t;if(g.t!==cur){sel=g.ps[0].pid;history.replaceState(null,'','?p='+encodeURIComponent(sel))}render()});
+  document.querySelectorAll('.m').forEach(e=>e.onclick=()=>{sel=e.dataset.p;history.replaceState(null,'','?p='+encodeURIComponent(sel));render();$('.main').scrollTop=0});
+  detail();
+}
+
+const ICON={all:'<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',top:'<svg viewBox="0 0 24 24"><path d="M5 19V11M12 19V5M19 19v-6"/></svg>',approval:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8.5 12.2l2.3 2.3 4.7-5"/></svg>',ad:'<svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 9.5v5l4-2.5z"/></svg>',reply:'<svg viewBox="0 0 24 24"><path d="M5 6h14v9H10l-5 4z"/></svg>',jira:'<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>'};
+const tcTab={};let openT;
+/* sample ad-performance series: there is no ad account connected yet */
+function spark(seed,up){let x=seed,v=50,pts=[];for(let i=0;i<28;i++){x=(x*9301+49297)%233280;v+=(x/233280-.5)*14+(up?.55:-.4);v=Math.max(8,Math.min(92,v));pts.push(v)}
+  return `<svg viewBox="0 0 112 40" preserveAspectRatio="none"><polyline fill="none" stroke="currentColor" stroke-width="1.2" points="${pts.map((y,i)=>`${i*4},${40-y*.4}`).join(' ')}"/></svg>`}
+function metrics(){const M=[['Ad impressions','48.2K','12.4',1],['Installs','1,284','8.1',2],['Activated','61.3%','2.2',3,'logged a first workout'],['Ad revenue','$3,940','6.7',4,'attributed subscriptions']];
+  return M.map(([k,v,d,s,h])=>`<div class="kpi"><div><small>${k}</small><b>${v}</b><span class="up">▲ ${d}%</span></div><div class="sp">${spark(s*77,1)}</div></div>`).join('')}
+function detail(){
+  const p=D.posts.find(x=>x.pid===sel);if(!p){$('#detail').innerHTML='<div class="empty">Select a thread</div>';return}
+  const os=opsOf(p),[l,c]=plat(p),ids=[...new Set(os.flatMap(o=>o.claim_ids||[]))],claims=D.claims.filter(x=>ids.includes(x.id));
+  const reasons=[...new Set(os.map(o=>o.reason))],gaps=[...new Set(os.filter(o=>o.gap&&o.type!=='CREATE_JIRA').map(o=>o.gap.split('. ')[0].replace(/\.$/,'')))];
+  const acts=[...new Set(os.map(o=>TL[o.type]))].join(' + ');
+  const verdict=os.length?'Act':p.outcome==='pending'?'New':'Hold';
+  const why=os.length?`<b>${esc(acts.replace(/^./,x=>x.toUpperCase()))}.</b> ${esc(reasons[0])}`:esc(p.outcome==='pending'?'Just pulled in by Glasser. The decision agent picks it up on the next run.':(p.noActionReason||'The decision agent held this post.'));
+  const sib=D.posts.filter(x=>x.topic===p.topic).sort((a,b)=>att(b)-att(a));
+  $('#detail').innerHTML=`<section class="panel thread"><div class="topicbar"><span class="tlabel">Topic</span><b>${esc(p.topic||'Other')}</b><span class="muted2">${sib.length} thread${sib.length>1?'s':''}</span>${sib.length>1?`<span class="sibs">${sib.map((x,i)=>`<button class="${x.pid===sel?'on':''}" data-goto="${esc(x.pid)}" title="${esc(x.title)}">${i+1}</button>`).join('')}</span>`:''}</div><div class="tmeta"><span class="av sm" style="background:${c}">${l}</span><b>${esc(p.author||'')}</b>${p.platform==='x'?'on X':'in r/'+esc(p.sub)} · ${new Date(p.date*1000).toLocaleDateString('en',{month:'short',day:'numeric'})} · ${eng(p)} · attention ${att(p)}<a href="${esc(p.url)}" target="_blank">Open original ↗</a></div>
+    <h1>${esc(p.title)}</h1><div class="why"><span class="vd ${verdict.toLowerCase()}">${verdict}</span><span>${why}</span></div></section>
+    <div class="grid"><section class="panel mediap">${mediaCard(p,os)}</section>
+    <div class="stackcol"><section class="panel textp">${textCard(p,os)}</section><section class="panel guide">${guide(claims,gaps,os)}</section></div></div>`;
+  bind();
+  if(os.some(o=>o.artifact?.status==='generating')&&!polling)polling=setInterval(async()=>{await load();if(!Object.values(D.ops).some(o=>o.artifact?.status==='generating')){clearInterval(polling);polling=null}},2500);
+}
+const STAT={ready:'Needs approval',approved:'Approved',rejected:'Rejected',generating:'Generating'};
+const vsrc=a=>esc(a.video.split('?')[0]);
+function mediaCard(p,os){
+  const ad=os.find(o=>o.type==='GENERATE_AD'),lib=Object.values(D.ops).filter(o=>o.type==='GENERATE_AD'&&o.artifact?.video&&o!==ad);
+  const a=ad?.artifact,busy=a?.status==='generating',s=a?.script,v=a?.critique?.verdict;
+  const side=lib.slice(0,4).map((o,i)=>`<div class="sc s${i}" data-goto="${esc(o.post_ids[0])}" title="${esc(o.title)}"><video src="${vsrc(o.artifact)}#t=3" muted playsinline preload="metadata"></video></div>`).join('');
+  let front;
+  if(!ad)front=`<div class="fc empty"><p>${has(p,'CREATE_JIRA')?'Product issue.<br>Never answered with an ad.':'No ad for this thread.'}</p></div>`;
+  else if(busy)front=`<div class="fc">${genView(a)}</div>`;
+  else if(a?.video)front=`<div class="fc" data-play="${ad.action_id}"><video src="${vsrc(a)}#t=2.5" muted playsinline preload="metadata"></video><span class="pb">▶</span></div>`;
+  else front=`<div class="fc empty"><p>${esc(ad.title)}</p><button class="pill dark" data-gen="${ad.action_id}">Generate ad</button>${a?.error?`<small class="err">${esc(a.error)}</small>`:''}</div>`;
+  const all=[...(ad&&a?.video?[ad]:[]),...lib];
+  return `<div class="ph"><small>Media${ad?` · ${esc(ad.action_id)}`:''}</small><h2>${ad?esc(ad.title):'Ad library'}</h2>${ad?`<span class="st ${a?.status||'idle'}">${a?STAT[a.status]||'':'Not created'}${v?` · critic ${esc(v)}`:''}</span>`:''}</div>
+    <div class="stack ${ad?'':'dim'}">${side}${front}</div>
+    <div class="dots">${all.slice(0,6).map(o=>`<button class="${o===ad?'on':''}" data-goto="${esc(o.post_ids[0])}" title="${esc(o.title)}"><video src="${vsrc(o.artifact)}#t=3" muted preload="metadata"></video></button>`).join('')}</div>
+    ${ad&&s&&!busy?`<p class="hook">“${esc(s.hook)}”</p><p class="sub">${esc([...(s.beats||[]).map(b=>b.line),s.end].join(' '))}</p>`:'<p class="sub">Tap a card to open the thread it was made for.</p>'}
+    ${ad&&a?.video?`<div class="acts"><button class="circ" data-regen="${ad.action_id}" title="Regenerate">↻</button><button class="pill" data-ok="${ad.action_id}" ${busy?'disabled':''}>Approve &amp; launch</button><button class="circ" data-no="${ad.action_id}" title="Reject" ${busy?'disabled':''}>✕</button></div><button class="link" data-tog="${ad.action_id}">Edit script</button>
+    <div class="edit" id="ed-${ad.action_id}">${s?`<label>Hook</label><input data-k="hook" value="${esc(s.hook)}">${s.beats.map((b,i)=>`<label>${esc(b.claim_id)}</label><input data-k="beat" data-i="${i}" value="${esc(b.line)}">`).join('')}<label>End</label><input data-k="end" value="${esc(s.end)}">`:''}<div class="er"><button class="pill dark" data-edit="${ad.action_id}">Re-render changed scenes</button><button class="link" data-tog="${ad.action_id}">Cancel</button></div></div>`:''}`}
+function textCard(p,os){
+  const t=os.find(o=>o.type==='CREATE_JIRA'),r=os.find(o=>o.type==='REPLY'||o.type==='POST');
+  const tab=tcTab[p.pid]||(t?'t':'r'),o=tab==='t'?t:r;
+  const seg=`<div class="seg"><button data-tc="t" class="${tab==='t'?'on':''}">Jira ticket</button><button data-tc="r" class="${tab==='r'?'on':''}">${r?.type==='POST'?'Official post':'Reply'}</button></div>`;
+  if(!o)return `<div class="ph row"><div><small>${tab==='t'?'Jira':'Reply'}</small><h2>${tab==='t'?'No ticket':'No reply'}</h2></div>${seg}</div><p class="muted">${tab==='t'?'No product issue in this thread.':'The agent chose not to reply publicly here.'}</p>`;
+  const a=o.artifact,busy=a?.status==='generating',isT=o.type==='CREATE_JIRA';
+  const body=!a?`<p class="muted">${esc(o.title)}.</p><button class="pill dark" data-gen="${o.action_id}">Draft ${isT?'ticket':'reply'}</button>`:busy?'<p class="muted">Drafting…</p>':`<textarea data-txt="${o.action_id}">${esc(a.text)}</textarea>`;
+  return `<div class="ph row"><div><small>${esc(o.action_id)} · <span class="st ${a?.status||'idle'}">${a?STAT[a.status]:'Not drafted'}</span></small><h2>${esc(o.title)}</h2></div>${seg}</div>${body}
+    ${a&&!busy?`<div class="acts start"><button class="pill" data-ok="${o.action_id}">${isT?'Create ticket':'Approve &amp; post'}</button><button class="pill ghost" data-gen="${o.action_id}">Redraft</button><button class="circ" data-no="${o.action_id}" title="Reject">✕</button></div>`:''}`}
+function guide(claims,gaps,os){
+  const rest=D.claims.filter(c=>!claims.includes(c));
+  return `<div class="ph row"><div><small>Verified on jefit.com</small><h2>Brand guidelines</h2></div><div class="brand"><span style="background:#3179FF"></span><span style="background:#1F2E78"></span><span style="background:#121212"></span><em>Barlow · Inter</em></div></div>
+    ${os.length?`<ul class="rules">${claims.map(c=>`<li class="ok"><i>✓</i><a href="${esc(c.url)}" target="_blank">${esc(c.text.replace(/\.$/,''))}</a></li>`).join('')}${gaps.map(g=>`<li class="no"><i>✕</i><span>${esc(g)}</span></li>`).join('')}</ul>`:''}
+    <details><summary>${os.length?`${rest.length} more verified claims`:`${D.claims.length} verified claims`}</summary><ul class="rules">${(os.length?rest:D.claims).map(c=>`<li class="ok"><i>✓</i><a href="${esc(c.url)}" target="_blank">${esc(c.text.replace(/\.$/,''))}</a></li>`).join('')}</ul></details>`}
+
+const STAGES=[['Script','Runware LLM writes hook + lines from the decision, inside the guardrails',/writing script/i],['Voice','Runware TTS voices each line, captions timed to speech',/voicing/i],['Scenes','Real JEFIT screens over Runware footage, rendered scene by scene',/rendering|scene/i],['Critic','Independent critic checks claims, pacing, contrast, safe zones',/done|critic/i]];
+function genView(a){const log=(a.log||[]).join('\n');let idx=0;STAGES.forEach(([, ,re],i)=>{if(re.test(log))idx=i});
+  const scenes=(a.log||[]).filter(l=>/scene /.test(l)).length,done=/done/i.test(log);
+  const pct=done?100:Math.min(96,Math.round([8,28,45,92][idx]+(idx===2?Math.min(scenes,5)*9:0)));
+  return `<div class="gen"><div class="ph"><span class="pct">${pct}%</span><span class="lbl">${esc(STAGES[idx][0])} · ${idx===2&&scenes?scenes+' scenes rendered':'working'}</span><span class="bar" style="width:${pct}%"></span></div>
+    <div><p class="hook" style="margin-bottom:4px">Generating ad</p><p class="hint" style="margin:0 0 10px">From decision → finished, critic-checked video. Unchanged scenes come from cache.</p>
+    <ol class="steps">${STAGES.map(([n,d],i)=>`<li class="${done||i<idx?'done':i===idx?'now':''}"><i>${done||i<idx?'✓':''}</i><div><b>${n}</b><small>${d}</small></div></li>`).join('')}</ol>
+    <div class="tagline">${esc(((a.log||[]).slice(-1)[0]||'').replace(/^.*\/out\//,'').slice(0,90))}</div></div></div>`}
+/* replay of the real pipeline for the hosted snapshot (no server there) */
+function replay(id){const o=D.ops[id],orig=JSON.parse(JSON.stringify(o.artifact)),steps=['Writing script from decision context…','Voicing lines (Runware TTS) + building scenes…','Rendering v2 (only changed scenes re-render)…','render scene hook via remotion','render scene beat-1 via remotion','render scene beat-2 via remotion','render scene end via remotion','Done — critic: '+(orig.critique?.verdict||'pass')];
+  o.artifact={...orig,status:'generating',log:[]};detail();let k=0;
+  const tick=()=>{if(k<steps.length){o.artifact.log.push(steps[k++]);detail();setTimeout(tick,k<3?1500:900)}else{o.artifact=orig;detail();toast('Replay of the real pipeline. Run locally for a live render.')}};setTimeout(tick,300)}
+const ro=()=>toast('Read-only snapshot. Generation, approvals and refresh run on the local server (npx tsx src/server.ts).');
+function openPlayer(id){const o=D.ops[id],a=o.artifact,s=a.script||{};$('#pv').src=a.video.split('?')[0];
+  $('#ps').innerHTML=`<h3>${esc(o.title)}</h3><div class="k">${esc(o.action_id)} · critic ${esc(a.critique?.verdict||'—')} · ${esc(a.by||'')}</div>`+[['Hook',s.hook],...(s.beats||[]).map(b=>[b.claim_id,b.line]),['End',s.end]].map(([k,v])=>`<div class="ln"><small>${esc(k)}</small>${esc(v)}</div>`).join('');
+  $('#player').classList.add('on');$('#pv').play().catch(()=>{})}
+const closePlayer=()=>{$('#pv').pause();$('#player').classList.remove('on')};
+$('#px').onclick=closePlayer;$('#player').onclick=e=>{if(e.target.id==='player')closePlayer()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closePlayer()});
+function bind(){const R=$('#detail');
+  R.querySelectorAll('[data-goto]').forEach(e=>e.onclick=()=>{sel=e.dataset.goto;openT=D.posts.find(p=>p.pid===sel)?.topic;history.replaceState(null,'','?p='+encodeURIComponent(sel));render()});
+  R.querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{tcTab[sel]=b.dataset.tc;detail()});
+  R.querySelectorAll('[data-play]').forEach(t=>t.onclick=()=>openPlayer(t.dataset.play));
+  R.querySelectorAll('[data-regen]').forEach(b=>b.onclick=async()=>{if(window.STATIC)return replay(b.dataset.regen);b.disabled=true;try{await api(`/api/actions/${b.dataset.regen}/generate`,{method:'POST'})}catch(e){toast(e.message)}load()});
+  R.querySelectorAll('[data-tog]').forEach(b=>b.onclick=()=>document.getElementById('ed-'+b.dataset.tog).classList.toggle('on'));
+  R.querySelectorAll('[data-gen]').forEach(b=>b.onclick=async()=>{if(window.STATIC)return ro();b.disabled=true;b.innerHTML='<span class="spin"></span> Working…';try{await api(`/api/actions/${b.dataset.gen}/generate`,{method:'POST'})}catch(e){toast(e.message)}load()});
+  R.querySelectorAll('[data-ok],[data-no]').forEach(b=>b.onclick=async()=>{if(window.STATIC)return ro();const id=b.dataset.ok||b.dataset.no;try{const t=R.querySelector(`[data-txt="${id}"]`);if(t)await api(`/api/actions/${id}/text`,{method:'PUT',body:{text:t.value}});await api(`/api/actions/${id}/${b.dataset.ok?'approve':'reject'}`,{method:'POST',body:{}});toast(b.dataset.ok?'Approved. Logged to the learning ledger.':'Rejected. Logged as feedback.')}catch(e){toast(e.message)}load()});
+  R.querySelectorAll('[data-edit]').forEach(b=>b.onclick=async()=>{if(window.STATIC)return ro();const ed=document.getElementById('ed-'+b.dataset.edit),o=D.ops[b.dataset.edit],s=o.artifact.script;const body={hook:ed.querySelector('[data-k=hook]').value,end:ed.querySelector('[data-k=end]').value,beats:s.beats.map((x,i)=>({...x,line:ed.querySelector(`[data-k=beat][data-i="${i}"]`).value}))};try{await api(`/api/actions/${o.action_id}/script`,{method:'PUT',body})}catch(e){toast(e.message)}load()});
+}
+$('#q').oninput=e=>{q=e.target.value.toLowerCase();render()};
+$('#refresh').onclick=async()=>{if(window.STATIC)return ro();const b=$('#refresh'),lab=$('#rlabel');b.disabled=true;lab.innerHTML='Refreshing…';
+  try{await api('/api/refresh',{method:'POST',body:{query:'JEFIT',decideOnly:!D.glasser}})}catch(e){toast(e.message)}
+  const t=setInterval(async()=>{const r=await api('/api/refresh');const last=r.lines[r.lines.length-1];if(last)lab.innerHTML=`${esc(last.stage)}…`;
+    if(!r.running){clearInterval(t);b.disabled=false;lab.textContent='Refresh feed';const err=r.lines.find(l=>l.stage==='error'||l.error);const m=r.lines.find(l=>l.stage==='merge');
+      toast(err?(err.message||err.error):(D.glasser?`Glasser: ${m?.fetched??0} fetched, ${m?.new??0} new. Decisions updated.`:'Decisions re-run on the current feed. Sign in to Glasser to pull new posts.'));load()}},1500)};
+
+load();if(!window.STATIC)setInterval(()=>{if(!polling&&!document.activeElement.matches('textarea,input'))load()},20000);
+</script></html>

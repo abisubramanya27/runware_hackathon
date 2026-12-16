@@ -1,0 +1,8 @@
+{
+  "text": "Log it in one tap, and the rest timer starts on its own.",
+  "voice": "Abby",
+  "model": "inworld:tts@2",
+  "cost": 0.00196,
+  "aiGenerated": true,
+  "provider": "runware"
+}

@@ -1,0 +1,131 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jefit Growth Studio</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0E0F12;--panel:#16181D;--line:#262A33;--ink:#F2F4F8;--muted:#8B93A3;--blue:#3179FF;--green:#31CC37;--amber:#F5A524;--red:#F05252}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,sans-serif}
+aside{position:fixed;inset:0 auto 0 0;width:220px;border-right:1px solid var(--line);padding:24px 14px;display:flex;flex-direction:column;gap:4px}
+.logo{font-weight:800;letter-spacing:-.02em;font-size:17px;padding:0 10px 22px}.logo b{color:var(--blue)}
+.nav{all:unset;cursor:pointer;padding:8px 10px;border-radius:8px;color:var(--muted)}.nav:hover{color:var(--ink)}.nav.on{background:var(--panel);color:var(--ink)}
+.nav small{float:right;color:var(--muted)}
+.foot{margin-top:auto;color:var(--muted);font-size:12px;padding:0 10px}
+main{margin-left:220px;padding:32px 40px;max-width:1400px}
+h1{font-size:26px;letter-spacing:-.02em;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 24px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.kpi b{font-size:24px;display:block}.kpi span{color:var(--muted);font-size:12px}
+.issue{display:grid;grid-template-columns:320px 1fr;gap:24px;border-top:1px solid var(--line);padding:22px 0}
+.issue h3{margin:0 0 6px;font-size:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.chip{font:600 11px/1 "JetBrains Mono",ui-monospace,monospace;padding:5px 7px;border-radius:6px;background:#20232B;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.chip.content{background:rgba(49,121,255,.15);color:#83AFFF}.chip.bug,.chip.support{background:rgba(240,82,82,.13);color:#FF8A8A}.chip.official-post{background:rgba(245,165,36,.13);color:#FFC46B}
+.angle{color:var(--muted);font-size:13px;margin:8px 0}
+.ev a{color:var(--ink);text-decoration:none;font-size:13px;display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-top:6px}.ev a:hover{border-color:var(--blue)}
+.ev a span{color:var(--muted);display:block;font-size:11px}
+.tiles{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}
+.tile{flex:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;width:220px}
+.tile.w169{width:380px}.tile.w11{width:260px}
+.tile video,.tile img{display:block;width:100%;background:#000}
+.tile .cap{padding:10px 12px;font-size:12px}.tile .cap b{display:block;font-size:13px}.tile .cap span{color:var(--muted)}
+.tile .acts{display:flex;gap:6px;padding:0 12px 12px}
+button{font:inherit;color:var(--ink);background:#20232B;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}button:hover{border-color:var(--blue)}
+button.primary{background:var(--blue);border-color:var(--blue)}
+.blocked{border:1px dashed var(--line);border-radius:12px;padding:18px;color:var(--muted);max-width:520px}
+.blocked b{color:var(--ink);display:block;margin-bottom:4px}
+.claims{font-size:12px;color:var(--muted)}.claims i{font-style:normal;color:var(--ink)}
+.hide{display:none}
+.sig{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+textarea,input{width:100%;font:inherit;color:var(--ink);background:#0E0F12;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+textarea{min-height:110px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.status{font-size:12px;color:var(--muted)}
+.proj{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.led{font:12px/1.6 "JetBrains Mono",ui-monospace,monospace;color:var(--muted);white-space:pre-wrap}
+</style>
+<aside>
+  <div class="logo">Jefit <b>Growth Studio</b></div>
+  <button class="nav on" data-v="map">Issues → Content</button>
+  <button class="nav" data-v="listen">Listening queue <small id="nsig"></small></button>
+  <button class="nav" data-v="studio">Studio</button>
+  <button class="nav" data-v="brand">Brand facts</button>
+  <a class="nav" href="http://127.0.0.1:8766" target="_blank">Signal Desk ↗</a>
+  <div class="foot">Every post needs a human approval. Ads only cite claims verified on jefit.com.</div>
+</aside>
+<main>
+<section id="v-map">
+  <h1>Issues → Content</h1>
+  <p class="sub">Each topic Signal Desk found in Reddit &amp; X conversations, and what the agent produced (or refused to produce) for it.</p>
+  <div class="kpis" id="kpis"></div>
+  <div id="issues"></div>
+</section>
+
+<section id="v-listen" class="hide">
+  <h1>Listening queue</h1>
+  <p class="sub">New posts → matched issue → mapped content + drafted reply → you approve.</p>
+  <div class="sig" style="grid-template-columns:1fr">
+    <div class="row"><b>Watch r/</b><input id="sub" value="fitness" style="width:140px"><button class="primary" id="poll">Check for new posts</button><span class="status" id="livest"></span></div>
+    <details><summary class="status">…or simulate a post (offline demo)</summary>
+      <div style="display:grid;gap:8px;margin-top:10px">
+        <input id="pt" value="How do you guys keep track of what weight you used last week?">
+        <textarea id="pb">I keep forgetting what I lifted last session so I just guess every time and I feel like I'm not progressing. Notes app is a mess. What do you use?</textarea>
+        <div><button id="paste">Ingest post</button></div>
+      </div></details>
+  </div>
+  <div id="sigs"></div>
+</section>
+
+<section id="v-studio" class="hide"><h1>Studio</h1><p class="sub">Every video is an editable spec. Re-render runs the independent critic; approval is blocked if it rejects.</p><div class="proj" id="projs"></div></section>
+<section id="v-brand" class="hide"><h1>Brand facts</h1><p class="sub">The only claims any ad or reply may use — each with its source.</p><div id="claims"></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.querySelectorAll('.nav[data-v]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('main>section').forEach(s=>s.classList.add('hide'));$('#v-'+b.dataset.v).classList.remove('hide');if(b.dataset.v==='listen')loadSigs();if(b.dataset.v==='studio')loadProjects();if(b.dataset.v==='brand')loadBrand()});
+const LABEL={'jefit-ugc-v2-9x16.mp4':['POV: forgot last time','UGC voiceover · 9:16 · 28s'],'jefit-cinematic-v2-16x9.mp4':['The Next Set','Cinematic product film · 16:9'],'jefit-data-v2-1x1.mp4':['Your Log Disagrees','Data story · 1:1'],'jefit-reels-v2-9x16.mp4':['Me in January','Reels humour · 9:16'],'poster-consistency-9x16.png':['Consistency poster','Story · 9:16'],'jefit-demo-bench-v2-9x16.mp4':['Bench demo','Footage + real UI · 9:16']};
+const NOTE={content:'Ad + post content',['content+reply']:'Reply first, then content',bug:'Bug ticket — no ad',support:'Support — no ad',['official-post']:'Official post — content blocked'};
+let profile;
+function tile(f){const n=f.split('/').pop(),[t,d]=LABEL[n]||[n,''],w=/16x9/.test(n)?'w169':/1x1/.test(n)?'w11':'';
+  const media=/\.mp4$/.test(n)?`<video src="/${f}#t=2.5" controls muted playsinline preload="metadata"></video>`:`<img src="/${f}">`;
+  return `<div class="tile ${w}">${media}<div class="cap"><b>${esc(t)}</b><span>${esc(d)}</span></div><div class="acts"><a href="/${f}" download><button>Download</button></a></div></div>`}
+async function loadMap(){
+  const [m,b]=await Promise.all([fetch('/api/mapping').then(r=>r.json()),fetch('/api/brand/jefit').then(r=>r.json())]);profile=b.profile;
+  const claimText=id=>(profile.claims.find(c=>c.id===id)||{}).text||id;
+  const withC=m.topics.filter(t=>t.content.length),files=new Set(m.topics.flatMap(t=>t.content));
+  $('#kpis').innerHTML=[[m.topics.length,'issue topics'],[withC.length,'answered with content'],[m.topics.length-withC.length,'routed to product/support'],[files.size,'videos & posters mapped']].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('#issues').innerHTML=m.topics.map(t=>`<div class="issue"><div>
+    <h3>${esc(t.topic)}</h3>
+    <div class="chips"><span class="chip">${esc(t.tone)}</span><span class="chip ${esc(t.response.replace('+reply',''))}">${esc(NOTE[t.response]||t.response)}</span></div>
+    ${t.replyAngle?`<div class="angle">${esc(t.replyAngle)}</div>`:''}${t.caveat?`<div class="angle">⚠ ${esc(t.caveat)}</div>`:''}
+    <div class="ev">${(t.evidence||[]).map(e=>`<a href="${esc(e.url)}" target="_blank"><span>Source conversation ↗</span>${esc(e.note)}</a>`).join('')}</div>
+  </div><div>
+    ${t.content.length?`<div class="tiles">${t.content.map(tile).join('')}</div><div class="claims" style="margin-top:10px">Proof used: ${(t.claims||[]).map(c=>`<i>${esc(claimText(c))}</i>`).join(' · ')}</div>`
+      :`<div class="blocked"><b>No marketing content generated</b>${esc(t.gap)}</div>`}
+  </div></div>`).join('');
+}
+async function loadSigs(){
+  const d=await fetch('/api/listen/signals').then(r=>r.json());
+  $('#livest').textContent=d.live?'Live Reddit connected':'Reddit API keys not set — use simulate below';
+  $('#nsig').textContent=d.signals.filter(s=>s.status==='new').length||'';
+  $('#sigs').innerHTML=d.signals.map(s=>`<div class="sig"><div>
+      <div class="status">r/${esc(s.sub)} · ${esc(s.author)} · ${new Date(s.created*1000).toLocaleString()} ${s.url?`· <a href="${esc(s.url)}" target="_blank" style="color:#83AFFF">open ↗</a>`:''}</div>
+      <h3 style="margin:6px 0">${esc(s.title)}</h3><div class="angle">${esc(s.body.slice(0,400))}</div>
+      <div class="chips"><span class="chip">${esc(s.topic||'no match')}</span>${s.match?`<span class="chip ${esc((s.match.response||'').replace('+reply',''))}">${esc(NOTE[s.match.response]||'')}</span>`:''}</div>
+      ${s.match&&s.match.content&&s.match.content.length?`<div class="tiles">${s.match.content.map(tile).join('')}</div>`:''}
+    </div><div>
+      <div class="status">Draft reply (${esc(s.draftBy||'—')}) · status: <b>${esc(s.status)}</b>${s.postedUrl?` · <a href="${esc(s.postedUrl)}" target="_blank" style="color:#83AFFF">posted ↗</a>`:''}</div>
+      <textarea data-id="${esc(s.id)}">${esc(s.draft||'')}</textarea>
+      <div class="row" style="margin-top:8px"><button class="primary" data-act="post" data-id="${esc(s.id)}">Approve &amp; post</button><button data-act="approve" data-id="${esc(s.id)}">Approve only</button><button data-act="reject" data-id="${esc(s.id)}">Reject</button></div>
+      ${s.postError?`<div class="status" style="color:#FF8A8A">${esc(s.postError)}</div>`:''}
+    </div></div>`).join('')||'<p class="sub">No posts yet.</p>';
+  document.querySelectorAll('#sigs button[data-act]').forEach(b=>b.onclick=async()=>{b.disabled=true;await fetch(`/api/listen/${b.dataset.id}/decision`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:b.dataset.act,draft:document.querySelector(`textarea[data-id="${b.dataset.id}"]`).value})});loadSigs()});
+}
+$('#poll').onclick=async()=>{$('#livest').textContent='Checking…';const r=await fetch('/api/listen/poll',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:$('#sub').value,limit:15})}).then(r=>r.json());$('#livest').textContent=r.ok?`${r.count} posts checked`:r.error;loadSigs()};
+$('#paste').onclick=async()=>{$('#paste').textContent='Matching + drafting…';await fetch('/api/listen/paste',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:$('#sub').value,title:$('#pt').value,body:$('#pb').value})});$('#paste').textContent='Ingest post';loadSigs()};
+async function loadProjects(){
+  const ps=await fetch('/api/projects').then(r=>r.json());
+  $('#projs').innerHTML=ps.map(p=>`<div class="tile" style="width:auto">${p.latest?`<video src="${esc(p.latest.file)}#t=2.5" controls muted preload="metadata"></video>`:''}<div class="cap"><b>${esc(p.title)}</b><span>v${p.version} · ${p.scenes} scenes · ${p.duration}s · critic: ${esc(p.latest?.critique?.verdict||'—')}${p.approved?' · ✅ approved':''}</span></div>
+   <div class="acts"><a href="/api/projects/${esc(p.id)}/dataset"><button>Ledger export</button></a></div></div>`).join('');
+}
+async function loadBrand(){
+  $('#claims').innerHTML=profile.claims.map(c=>`<div class="ev"><a href="${esc(c.source)}" target="_blank"><span>${esc(c.id)}${c.tier?' · '+esc(c.tier):''} · source ↗</span>${esc(c.text)}<span>“${esc(c.quote)}”</span></a></div>`).join('');
+}
+loadMap();loadSigs();
+</script></html>

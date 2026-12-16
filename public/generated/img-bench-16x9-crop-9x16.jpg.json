@@ -1,0 +1,17 @@
+{
+  "file": "/Users/abishek_programming/Library/Application Support/Claude/scratch-workspaces/ee67a030-0b24-412f-9593-f2be7c0a9a85/8e0e7410-d7b5-40ae-baf6-625aca6b6b4a/scratch-2026-12-16-085d7c/runware_hackathon/public/generated/img-bench-16x9-crop-9x16.jpg",
+  "publicPath": "generated/img-bench-16x9-crop-9x16.jpg",
+  "kind": "image",
+  "model": "krea:krea@3",
+  "prompt": "Film still, quiet strength gym just after sunrise. A lifter in a grey t-shirt sits on a flat bench between sets, forearms on knees, catching their breath, looking down at a phone in one hand. A single shaft of warm window light cuts across the dark room, dust in the air, plates and a barbell rack softly out of focus behind. Large calm empty dark area on the left third of the frame. Moody, low-key, deep shadows, warm highlights. Shot on 35mm film, Kodak Portra 400, natural fine grain, slightly soft, documentary, unposed, true-to-life colour. No text, no logos, no watermarks.",
+  "width": 1080,
+  "height": 1920,
+  "seed": 21,
+  "taskUUID": "09aaeea8-bcad-4321-8720-1e32fea15bbd-crop9x16",
+  "costUSD": 0.100195,
+  "createdAt": "2026-12-16T02:40:00.795Z",
+  "aiGenerated": true,
+  "provider": "runware",
+  "derivedFrom": "generated/img-749fc3f01ae0d4.jpg",
+  "edit": "center crop 9:16 + lanczos upscale"
+}

@@ -1,0 +1,15 @@
+{
+  "file": "/Users/abishek_programming/Library/Application Support/Claude/scratch-workspaces/ee67a030-0b24-412f-9593-f2be7c0a9a85/8e0e7410-d7b5-40ae-baf6-625aca6b6b4a/scratch-2026-12-16-085d7c/runware_hackathon/public/generated/img-8838f24571df7e.jpg",
+  "publicPath": "generated/img-8838f24571df7e.jpg",
+  "kind": "image",
+  "model": "krea:krea@3",
+  "prompt": "Close-up film photograph of two chalked hands gripping a knurled steel barbell, shallow depth of field, chalk dust floating in warm side light, dark background, tactile texture. Shot on 35mm film, Kodak Portra 400, natural fine grain, slightly soft, documentary, unposed, true-to-life colour. No text, no logos, no watermarks.",
+  "width": 1824,
+  "height": 2288,
+  "seed": 31,
+  "taskUUID": "8c5e2e32-d743-499c-9672-12ede85dafbd",
+  "costUSD": 0.0995,
+  "createdAt": "2026-12-16T02:40:07.207Z",
+  "aiGenerated": true,
+  "provider": "runware"
+}

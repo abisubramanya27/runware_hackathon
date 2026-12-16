@@ -1,0 +1,26 @@
+{
+  "roof-4x5": {
+    "file": "generated/img-5bfc3d25a68d65.jpg",
+    "cost": 0.0995
+  },
+  "bench-9x16": {
+    "file": "generated/img-1ac1c1609fa3d5.jpg",
+    "cost": 0.100195
+  },
+  "roof-9x16": {
+    "file": "generated/img-9043e3b852ff2d.jpg",
+    "cost": 0.100195
+  },
+  "bench-16x9": {
+    "file": "generated/img-749fc3f01ae0d4.jpg",
+    "cost": 0.100195
+  },
+  "roof-16x9": {
+    "file": "generated/img-185192007808ed.jpg",
+    "cost": 0.100195
+  },
+  "hands-4x5": {
+    "file": "generated/img-8838f24571df7e.jpg",
+    "cost": 0.0995
+  }
+}

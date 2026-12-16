@@ -1,0 +1,15 @@
+{
+  "file": "/Users/abishek_programming/Library/Application Support/Claude/scratch-workspaces/ee67a030-0b24-412f-9593-f2be7c0a9a85/8e0e7410-d7b5-40ae-baf6-625aca6b6b4a/scratch-2026-12-16-085d7c/runware_hackathon/public/generated/img-fcd4d4ed569e82.jpg",
+  "publicPath": "generated/img-fcd4d4ed569e82.jpg",
+  "kind": "image",
+  "model": "krea:krea@3",
+  "prompt": "Wide film photograph. A deep, saturated cobalt-blue late-afternoon sky fills the upper two thirds of the frame, completely clear and empty. Below, the flat concrete roof of an old building with a single squat rack and a loaded barbell; one athlete in a plain black t-shirt is mid-deadlift, small in the frame, lower center. Warm low sun from the left casting long shadows. Out-of-focus chain-link fence in the extreme foreground at the bottom edge. Shot on 35mm film, Kodak Portra 400, natural fine grain, slightly soft, documentary, unposed. No text, no logos.",
+  "width": 912,
+  "height": 1152,
+  "seed": 11,
+  "taskUUID": "12298e20-5879-4a77-a459-9617fd1927ed",
+  "costUSD": 0.025049,
+  "createdAt": "2026-12-16T02:39:11.427Z",
+  "aiGenerated": true,
+  "provider": "runware"
+}

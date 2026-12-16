@@ -1,0 +1,771 @@
+[
+  {
+    "id": "a000",
+    "file": "assets/original/home_page__appdemo.png",
+    "sourceUrl": "https://www.jefit.com/home_page/appdemo.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "5adc3da732adc34c85a9e4dc006e82d0f15b4608a69f07eaf427cb0ab64beff7",
+    "bytes": 404146,
+    "mime": "image/png",
+    "width": 638,
+    "height": 900,
+    "kind": "screenshot",
+    "usage": "authorized-brand-asset"
+  },
+  {
+    "id": "a001",
+    "file": "assets/original/home_page__adaptive_plan.png",
+    "sourceUrl": "https://www.jefit.com/home_page/adaptive_plan.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "0c77dff8e57be05ab6e936be06fec8c0057c81218610ca62e0e490ded4fb1253",
+    "bytes": 569793,
+    "mime": "image/png",
+    "width": 1027,
+    "height": 1027,
+    "kind": "screenshot",
+    "usage": "authorized-brand-asset"
+  },
+  {
+    "id": "a002",
+    "file": "assets/original/home_page__workout-recommendation.png",
+    "sourceUrl": "https://www.jefit.com/home_page/workout-recommendation.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "ac861534f5cb40ba2189948c576ac7d9d85dc4d71465dd5be643b9daa5d91312",
+    "bytes": 374889,
+    "mime": "image/png",
+    "width": 545,
+    "height": 962,
+    "kind": "screenshot",
+    "usage": "authorized-brand-asset"
+  },
+  {
+    "id": "a003",
+    "file": "assets/original/home_page__feature6.png",
+    "sourceUrl": "https://www.jefit.com/home_page/feature6.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "aa241ad035a2856dff0318009a76d4a2a48a43203ff512ca6fa135e243a3adda",
+    "bytes": 379381,
+    "mime": "image/png",
+    "width": 772,
+    "height": 800,
+    "kind": "screenshot",
+    "usage": "authorized-brand-asset"
+  },
+  {
+    "id": "a004",
+    "file": "assets/original/home_page__training-overview.png",
+    "sourceUrl": "https://www.jefit.com/home_page/training-overview.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "05af5ef33c40e6d6adc894516562a710cb28006028677c101bd5fdf26664419b",
+    "bytes": 211924,
+    "mime": "image/png",
+    "width": 541,
+    "height": 799,
+    "kind": "screenshot",
+    "usage": "authorized-brand-asset"
+  },
+  {
+    "id": "a005",
+    "file": "assets/original/home_page__exercises__12.png",
+    "sourceUrl": "https://www.jefit.com/home_page/exercises/12.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "8470f096bf29a4b8410c7a6170ae36b1ebcd304cf385ae4e224a6619b88b6d1e",
+    "bytes": 23398,
+    "mime": "image/png",
+    "width": 160,
+    "height": 160,
+    "kind": "photo",
+    "usage": "authorized-brand-asset"
+  },
+  {
+    "id": "a006",
+    "file": "assets/original/home_page__exercises__104.png",
+    "sourceUrl": "https://www.jefit.com/home_page/exercises/104.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "af569364ca5f010255219331900d5a9a3f5ce5162c9ae1246865595def355937",
+    "bytes": 15879,
+    "mime": "image/png",
+    "width": 160,
+    "height": 160,
+    "kind": "photo",
+    "usage": "authorized-brand-asset"
+  },
+  {
+    "id": "a007",
+    "file": "assets/original/home_page__exercises__188.png",
+    "sourceUrl": "https://www.jefit.com/home_page/exercises/188.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "e3684db0e1b32dba30d45715a08fc0eeb9e3f7ccf7d3096fbfd2fb409d32b9f6",
+    "bytes": 15808,
+    "mime": "image/png",
+    "width": 160,
+    "height": 160,
+    "kind": "photo",
+    "usage": "authorized-brand-asset"
+  },
+  {
+    "id": "a008",
+    "file": "assets/original/home_page__exercises__124.png",
+    "sourceUrl": "https://www.jefit.com/home_page/exercises/124.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "8f873bb8bf76e5f439e33412a6ab4d0b79be0b1e6c226d83f1fb45b327af6ba4",
+    "bytes": 44948,
+    "mime": "image/png",
+    "width": 200,
+    "height": 200,
+    "kind": "photo",
+    "usage": "authorized-brand-asset"
+  },
+  {
+    "id": "a009",
+    "file": "assets/original/home_page__exercises__152.png",
+    "sourceUrl": "https://www.jefit.com/home_page/exercises/152.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "142e5ab0b62031ff0528bd9855b346bcfd068c6cb6fa6ab57bdebfe92cf10f9a",
+    "bytes": 31712,
+    "mime": "image/png",
+    "width": 160,
+    "height": 160,
+    "kind": "photo",
+    "usage": "authorized-brand-asset"
+  },
+  {
+    "id": "a010",
+    "file": "assets/original/home_page__exercises__180.png",
+    "sourceUrl": "https://www.jefit.com/home_page/exercises/180.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "13459f5c6a796b3e61c2dc306b4e4f8b8d6820329a016c53ec19bac46754f312",
+    "bytes": 69890,
+    "mime": "image/png",
+    "width": 200,
+    "height": 200,
+    "kind": "photo",
+    "usage": "authorized-brand-asset"
+  },
+  {
+    "id": "a011",
+    "file": "assets/original/home_page__exercises__192.png",
+    "sourceUrl": "https://www.jefit.com/home_page/exercises/192.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "c3da39cc8725851cb770ae6bcfcda098f900b48bb423147c0584079f4659bb75",
+    "bytes": 33011,
+    "mime": "image/png",
+    "width": 200,
+    "height": 200,
+    "kind": "photo",
+    "usage": "authorized-brand-asset"
+  },
+  {
+    "id": "a012",
+    "file": "assets/original/home_page__exercises__208.png",
+    "sourceUrl": "https://www.jefit.com/home_page/exercises/208.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "8272d0322270e7ceb19b9cd1fd1ff3573b91f62c844734067055cf3319d4ca62",
+    "bytes": 23587,
+    "mime": "image/png",
+    "width": 160,
+    "height": 160,
+    "kind": "photo",
+    "usage": "authorized-brand-asset"
+  },
+  {
+    "id": "a013",
+    "file": "assets/original/home_page__exercises__332.png",
+    "sourceUrl": "https://www.jefit.com/home_page/exercises/332.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "b9059f815a7ae7cf8222b0c718072fc7fd6fcd23cc9f7a0f7d7e3f1104b7230f",
+    "bytes": 22001,
+    "mime": "image/png",
+    "width": 160,
+    "height": 160,
+    "kind": "photo",
+    "usage": "authorized-brand-asset"
+  },
+  {
+    "id": "a014",
+    "file": "assets/original/home_page__feature5.png",
+    "sourceUrl": "https://www.jefit.com/home_page/feature5.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "3495b1f99eabd96b116482935c4fc876acc34a0e169168c6c4a7b2675750d728",
+    "bytes": 243335,
+    "mime": "image/png",
+    "width": 800,
+    "height": 772,
+    "kind": "screenshot",
+    "usage": "authorized-brand-asset"
+  },
+  {
+    "id": "a015",
+    "file": "assets/original/home_page__watch__watch2.png",
+    "sourceUrl": "https://www.jefit.com/home_page/watch/watch2.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "a01afe70a0cf156b43a47b46764cfbd7ad76d81166f4d43b25c526dae33cda30",
+    "bytes": 284326,
+    "mime": "image/png",
+    "width": 1045,
+    "height": 527,
+    "kind": "screenshot",
+    "usage": "authorized-brand-asset"
+  },
+  {
+    "id": "a016",
+    "file": "assets/original/home_page__feature8.png",
+    "sourceUrl": "https://www.jefit.com/home_page/feature8.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "3fbb79f9b57b3f2ad190157c71c95d3597ed9fc7a87270a5e84c3f387dd1d864",
+    "bytes": 409333,
+    "mime": "image/png",
+    "width": 604,
+    "height": 800,
+    "kind": "screenshot",
+    "usage": "authorized-brand-asset"
+  },
+  {
+    "id": "a017",
+    "file": "assets/original/home_page__stories__story-01.jpg",
+    "sourceUrl": "https://www.jefit.com/home_page/stories/story-01.jpg",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "f25857d4f9c79a8e8ef940b69a55f82667763f2511d36f82cf28aa3a81939d42",
+    "bytes": 92421,
+    "mime": "image/jpeg",
+    "width": 800,
+    "height": 600,
+    "kind": "photo",
+    "usage": "user-generated"
+  },
+  {
+    "id": "a018",
+    "file": "assets/original/home_page__stories__story-02.jpg",
+    "sourceUrl": "https://www.jefit.com/home_page/stories/story-02.jpg",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "bd22743b745152b5fdd6a5bbfaf8227efcce52d195abce8169b6297e912d98dc",
+    "bytes": 126368,
+    "mime": "image/jpeg",
+    "width": 800,
+    "height": 797,
+    "kind": "photo",
+    "usage": "user-generated"
+  },
+  {
+    "id": "a019",
+    "file": "assets/original/home_page__stories__story-03.jpg",
+    "sourceUrl": "https://www.jefit.com/home_page/stories/story-03.jpg",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "c2ce26b9e55e04ca11283a5a5c37f627a8b7172371a35cf243d362737f0378b4",
+    "bytes": 104160,
+    "mime": "image/jpeg",
+    "width": 600,
+    "height": 800,
+    "kind": "photo",
+    "usage": "user-generated"
+  },
+  {
+    "id": "a020",
+    "file": "assets/original/home_page__stories__story-04.jpg",
+    "sourceUrl": "https://www.jefit.com/home_page/stories/story-04.jpg",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "e0407bea9f6395a2805668f6c2ed6e1c8e6afb2b7fdd2728436bbc956b07281d",
+    "bytes": 79935,
+    "mime": "image/jpeg",
+    "width": 600,
+    "height": 800,
+    "kind": "photo",
+    "usage": "user-generated"
+  },
+  {
+    "id": "a021",
+    "file": "assets/original/home_page__stories__story-05.jpg",
+    "sourceUrl": "https://www.jefit.com/home_page/stories/story-05.jpg",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "53b7259c665b350d78dc42882dd6a60269a4125d0d032902400fc49b532190a6",
+    "bytes": 133481,
+    "mime": "image/jpeg",
+    "width": 600,
+    "height": 800,
+    "kind": "photo",
+    "usage": "user-generated"
+  },
+  {
+    "id": "a022",
+    "file": "assets/original/home_page__stories__story-06.jpg",
+    "sourceUrl": "https://www.jefit.com/home_page/stories/story-06.jpg",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "6bc160cf7b77441b4ee2a2051567ebc4b9bc241b3431833f1e7108ba26d02805",
+    "bytes": 106040,
+    "mime": "image/jpeg",
+    "width": 600,
+    "height": 800,
+    "kind": "photo",
+    "usage": "user-generated"
+  },
+  {
+    "id": "a023",
+    "file": "assets/original/home_page__stories__story-07.jpg",
+    "sourceUrl": "https://www.jefit.com/home_page/stories/story-07.jpg",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "de673dccecdce997650c600a564a432485ace3ed0199a0b89e4641ba78916345",
+    "bytes": 94586,
+    "mime": "image/jpeg",
+    "width": 604,
+    "height": 800,
+    "kind": "photo",
+    "usage": "user-generated"
+  },
+  {
+    "id": "a024",
+    "file": "assets/original/home_page__stories__story-08.jpg",
+    "sourceUrl": "https://www.jefit.com/home_page/stories/story-08.jpg",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "441a6cfe20beaaca8f95c2ba4c1281d1cb22fb46c5bbcf1ffa34bc9dc1e8c53f",
+    "bytes": 101598,
+    "mime": "image/jpeg",
+    "width": 800,
+    "height": 600,
+    "kind": "photo",
+    "usage": "user-generated"
+  },
+  {
+    "id": "a025",
+    "file": "assets/original/home_page__stories__story-09.jpg",
+    "sourceUrl": "https://www.jefit.com/home_page/stories/story-09.jpg",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "ddfdbca8398a2971b5f5cd0d3a4a5df19c8aea7be681818f95aebad71a0f1ceb",
+    "bytes": 127897,
+    "mime": "image/jpeg",
+    "width": 612,
+    "height": 800,
+    "kind": "photo",
+    "usage": "user-generated"
+  },
+  {
+    "id": "a026",
+    "file": "assets/original/home_page__stories__story-10.jpg",
+    "sourceUrl": "https://www.jefit.com/home_page/stories/story-10.jpg",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "82d0d2f268264aab8db8acf1a5be8a79aec04a2d30bbe8fa88a7fdc2ce59d7a2",
+    "bytes": 111387,
+    "mime": "image/jpeg",
+    "width": 800,
+    "height": 600,
+    "kind": "photo",
+    "usage": "user-generated"
+  },
+  {
+    "id": "a027",
+    "file": "assets/original/2026gym__strip-island.webp",
+    "sourceUrl": "https://www.jefit.com/2026gym/strip-island.webp",
+    "foundOn": [
+      "https://www.jefit.com/",
+      "https://www.jefit.com/elite",
+      "https://www.jefit.com/support/faq",
+      "https://www.jefit.com/features",
+      "https://www.jefit.com/reviews",
+      "https://www.jefit.com/features/log-track",
+      "https://www.jefit.com/features/rest-timer",
+      "https://www.jefit.com/features/supersets",
+      "https://www.jefit.com/features/exercise-history",
+      "https://www.jefit.com/features/adaptive-plan",
+      "https://www.jefit.com/features/progressive-overload",
+      "https://www.jefit.com/features/custom-workouts",
+      "https://www.jefit.com/features/prebuilt-plans",
+      "https://www.jefit.com/features/instant-workout",
+      "https://www.jefit.com/features/exercise-library",
+      "https://www.jefit.com/features/custom-exercises",
+      "https://www.jefit.com/features/movement-patterns",
+      "https://www.jefit.com/features/one-rep-max",
+      "https://www.jefit.com/features/performance-tracking",
+      "https://www.jefit.com/features/muscle-recovery",
+      "https://www.jefit.com/features/bodymap",
+      "https://www.jefit.com/features/progress-index",
+      "https://www.jefit.com/features/body-tracking",
+      "https://www.jefit.com/features/community",
+      "https://www.jefit.com/features/challenges"
+    ],
+    "sha256": "e053f4de38ffaeefb03df5b0d2e07840feae23ca65aeedf0ea26af24e3f9c59d",
+    "bytes": 1320,
+    "mime": "image/webp",
+    "width": 64,
+    "height": 64,
+    "kind": "unknown",
+    "usage": "authorized-brand-asset"
+  },
+  {
+    "id": "a028",
+    "file": "assets/original/home_page__app_button.svg",
+    "sourceUrl": "https://www.jefit.com/home_page/app_button.svg",
+    "foundOn": [
+      "https://www.jefit.com/",
+      "https://www.jefit.com/elite",
+      "https://www.jefit.com/support/faq",
+      "https://www.jefit.com/features",
+      "https://www.jefit.com/reviews",
+      "https://www.jefit.com/features/log-track",
+      "https://www.jefit.com/features/rest-timer",
+      "https://www.jefit.com/features/supersets",
+      "https://www.jefit.com/features/exercise-history",
+      "https://www.jefit.com/features/adaptive-plan",
+      "https://www.jefit.com/features/progressive-overload",
+      "https://www.jefit.com/features/custom-workouts",
+      "https://www.jefit.com/features/prebuilt-plans",
+      "https://www.jefit.com/features/instant-workout",
+      "https://www.jefit.com/features/exercise-library",
+      "https://www.jefit.com/features/custom-exercises",
+      "https://www.jefit.com/features/movement-patterns",
+      "https://www.jefit.com/features/one-rep-max",
+      "https://www.jefit.com/features/performance-tracking",
+      "https://www.jefit.com/features/muscle-recovery",
+      "https://www.jefit.com/features/bodymap",
+      "https://www.jefit.com/features/progress-index",
+      "https://www.jefit.com/features/body-tracking",
+      "https://www.jefit.com/features/community",
+      "https://www.jefit.com/features/challenges"
+    ],
+    "sha256": "6435daac04ff52586179d7b3f4f9e64f2f202d10e94f17e8b6f2ccebceba0a76",
+    "bytes": 18141,
+    "mime": "image/svg+xml",
+    "kind": "icon",
+    "usage": "authorized-brand-asset"
+  },
+  {
+    "id": "a029",
+    "file": "assets/original/home_page__play_button.svg",
+    "sourceUrl": "https://www.jefit.com/home_page/play_button.svg",
+    "foundOn": [
+      "https://www.jefit.com/",
+      "https://www.jefit.com/elite",
+      "https://www.jefit.com/support/faq",
+      "https://www.jefit.com/features",
+      "https://www.jefit.com/reviews",
+      "https://www.jefit.com/features/log-track",
+      "https://www.jefit.com/features/rest-timer",
+      "https://www.jefit.com/features/supersets",
+      "https://www.jefit.com/features/exercise-history",
+      "https://www.jefit.com/features/adaptive-plan",
+      "https://www.jefit.com/features/progressive-overload",
+      "https://www.jefit.com/features/custom-workouts",
+      "https://www.jefit.com/features/prebuilt-plans",
+      "https://www.jefit.com/features/instant-workout",
+      "https://www.jefit.com/features/exercise-library",
+      "https://www.jefit.com/features/custom-exercises",
+      "https://www.jefit.com/features/movement-patterns",
+      "https://www.jefit.com/features/one-rep-max",
+      "https://www.jefit.com/features/performance-tracking",
+      "https://www.jefit.com/features/muscle-recovery",
+      "https://www.jefit.com/features/bodymap",
+      "https://www.jefit.com/features/progress-index",
+      "https://www.jefit.com/features/body-tracking",
+      "https://www.jefit.com/features/community",
+      "https://www.jefit.com/features/challenges"
+    ],
+    "sha256": "f3446b6ea9b16343706e69787bcb6f5e3f997b980313219182c5048376480fa7",
+    "bytes": 27489,
+    "mime": "image/svg+xml",
+    "kind": "icon",
+    "usage": "authorized-brand-asset"
+  },
+  {
+    "id": "a030",
+    "file": "assets/original/home_page__pcmag.png",
+    "sourceUrl": "https://www.jefit.com/home_page/pcmag.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "06c5891fa504dde2ae1d5c87b9301971dbf1ba262e91644a9de0ed324253a24a",
+    "bytes": 16163,
+    "mime": "image/png",
+    "width": 271,
+    "height": 326,
+    "kind": "press-logo",
+    "usage": "third-party-trademark"
+  },
+  {
+    "id": "a031",
+    "file": "assets/original/home_page__forbes.png",
+    "sourceUrl": "https://www.jefit.com/home_page/forbes.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "77ddb27fd652e93976a45bbb07e1be9e798c75f5becdfd97fb7f0848490c52e0",
+    "bytes": 55259,
+    "mime": "image/png",
+    "width": 486,
+    "height": 260,
+    "kind": "press-logo",
+    "usage": "third-party-trademark"
+  },
+  {
+    "id": "a032",
+    "file": "assets/original/home_page__usatoday.png",
+    "sourceUrl": "https://www.jefit.com/home_page/usatoday.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "d9a657f0f3764f67de8a00538e475c17dbf9230fc9ac4ceede21e9e4538d08a8",
+    "bytes": 9923,
+    "mime": "image/png",
+    "width": 620,
+    "height": 224,
+    "kind": "press-logo",
+    "usage": "third-party-trademark"
+  },
+  {
+    "id": "a033",
+    "file": "assets/original/home_page__usatoday-dark.png",
+    "sourceUrl": "https://www.jefit.com/home_page/usatoday-dark.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "ad3c9e0df658d5e9b74292d55545f7517e4f513af6e674b12f7ff2c6e32cfa7f",
+    "bytes": 8216,
+    "mime": "image/png",
+    "width": 620,
+    "height": 224,
+    "kind": "press-logo",
+    "usage": "third-party-trademark"
+  },
+  {
+    "id": "a034",
+    "file": "assets/original/home_page__parade.png",
+    "sourceUrl": "https://www.jefit.com/home_page/parade.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "94f35feff0dcb285f864c85635e134b4228145a1dd188f56b38a2568b6b5ccd9",
+    "bytes": 24523,
+    "mime": "image/png",
+    "width": 595,
+    "height": 195,
+    "kind": "press-logo",
+    "usage": "third-party-trademark"
+  },
+  {
+    "id": "a035",
+    "file": "assets/original/home_page__pix.png",
+    "sourceUrl": "https://www.jefit.com/home_page/pix.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "8875cbe6c0a7fe57a293b439e124f7845442f1cad30c50633aa5bd7dabbb328a",
+    "bytes": 9701,
+    "mime": "image/png",
+    "width": 422,
+    "height": 204,
+    "kind": "press-logo",
+    "usage": "third-party-trademark"
+  },
+  {
+    "id": "a036",
+    "file": "assets/original/home_page__digitaltrends.png",
+    "sourceUrl": "https://www.jefit.com/home_page/digitaltrends.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "8ad0c8228689dd7e567bf542ef711ecb47a9f36b7bb70de4a33d6fb73b845657",
+    "bytes": 29820,
+    "mime": "image/png",
+    "width": 730,
+    "height": 206,
+    "kind": "press-logo",
+    "usage": "third-party-trademark"
+  },
+  {
+    "id": "a037",
+    "file": "assets/original/home_page__digitaltrends-dark.png",
+    "sourceUrl": "https://www.jefit.com/home_page/digitaltrends-dark.png",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "cd644ca8106129f0319599d8f5f23560368efd9aac06de8e027ce69c0eb16678",
+    "bytes": 22133,
+    "mime": "image/png",
+    "width": 730,
+    "height": 206,
+    "kind": "press-logo",
+    "usage": "third-party-trademark"
+  },
+  {
+    "id": "a038",
+    "file": "assets/original/icons__favicons__apple-touch-icon.png",
+    "sourceUrl": "https://www.jefit.com/icons/favicons/apple-touch-icon.png",
+    "foundOn": [
+      "https://www.jefit.com/",
+      "https://www.jefit.com/elite",
+      "https://www.jefit.com/support/faq",
+      "https://www.jefit.com/features",
+      "https://www.jefit.com/reviews",
+      "https://www.jefit.com/features/log-track",
+      "https://www.jefit.com/features/rest-timer",
+      "https://www.jefit.com/features/supersets",
+      "https://www.jefit.com/features/exercise-history",
+      "https://www.jefit.com/features/adaptive-plan",
+      "https://www.jefit.com/features/progressive-overload",
+      "https://www.jefit.com/features/custom-workouts",
+      "https://www.jefit.com/features/prebuilt-plans",
+      "https://www.jefit.com/features/instant-workout",
+      "https://www.jefit.com/features/exercise-library",
+      "https://www.jefit.com/features/custom-exercises",
+      "https://www.jefit.com/features/movement-patterns",
+      "https://www.jefit.com/features/one-rep-max",
+      "https://www.jefit.com/features/performance-tracking",
+      "https://www.jefit.com/features/muscle-recovery",
+      "https://www.jefit.com/features/bodymap",
+      "https://www.jefit.com/features/progress-index",
+      "https://www.jefit.com/features/body-tracking",
+      "https://www.jefit.com/features/community",
+      "https://www.jefit.com/features/challenges"
+    ],
+    "sha256": "7aad8f6545ae3ae2461b33e92a28bb3a09057deb654e2ad34056edd6640d2054",
+    "bytes": 8608,
+    "mime": "image/png",
+    "width": 180,
+    "height": 180,
+    "kind": "logo",
+    "usage": "authorized-brand-asset"
+  },
+  {
+    "id": "a039",
+    "file": "assets/original/icons__favicons__android-chrome-192x192.png",
+    "sourceUrl": "https://www.jefit.com/icons/favicons/android-chrome-192x192.png",
+    "foundOn": [
+      "https://www.jefit.com/",
+      "https://www.jefit.com/elite",
+      "https://www.jefit.com/support/faq",
+      "https://www.jefit.com/features",
+      "https://www.jefit.com/reviews",
+      "https://www.jefit.com/features/log-track",
+      "https://www.jefit.com/features/rest-timer",
+      "https://www.jefit.com/features/supersets",
+      "https://www.jefit.com/features/exercise-history",
+      "https://www.jefit.com/features/adaptive-plan",
+      "https://www.jefit.com/features/progressive-overload",
+      "https://www.jefit.com/features/custom-workouts",
+      "https://www.jefit.com/features/prebuilt-plans",
+      "https://www.jefit.com/features/instant-workout",
+      "https://www.jefit.com/features/exercise-library",
+      "https://www.jefit.com/features/custom-exercises",
+      "https://www.jefit.com/features/movement-patterns",
+      "https://www.jefit.com/features/one-rep-max",
+      "https://www.jefit.com/features/performance-tracking",
+      "https://www.jefit.com/features/muscle-recovery",
+      "https://www.jefit.com/features/bodymap",
+      "https://www.jefit.com/features/progress-index",
+      "https://www.jefit.com/features/body-tracking",
+      "https://www.jefit.com/features/community",
+      "https://www.jefit.com/features/challenges"
+    ],
+    "sha256": "30a273025e6b73ca07f65d53d8241abd9b9786833bac4eda1cefbcf1b8cb73b4",
+    "bytes": 9328,
+    "mime": "image/png",
+    "width": 192,
+    "height": 192,
+    "kind": "unknown",
+    "usage": "authorized-brand-asset"
+  },
+  {
+    "id": "a040",
+    "file": "assets/original/icons__favicons__android-chrome-512x512.png",
+    "sourceUrl": "https://www.jefit.com/icons/favicons/android-chrome-512x512.png",
+    "foundOn": [
+      "https://www.jefit.com/",
+      "https://www.jefit.com/elite",
+      "https://www.jefit.com/support/faq",
+      "https://www.jefit.com/features",
+      "https://www.jefit.com/reviews",
+      "https://www.jefit.com/features/log-track",
+      "https://www.jefit.com/features/rest-timer",
+      "https://www.jefit.com/features/supersets",
+      "https://www.jefit.com/features/exercise-history",
+      "https://www.jefit.com/features/adaptive-plan",
+      "https://www.jefit.com/features/progressive-overload",
+      "https://www.jefit.com/features/custom-workouts",
+      "https://www.jefit.com/features/prebuilt-plans",
+      "https://www.jefit.com/features/instant-workout",
+      "https://www.jefit.com/features/exercise-library",
+      "https://www.jefit.com/features/custom-exercises",
+      "https://www.jefit.com/features/movement-patterns",
+      "https://www.jefit.com/features/one-rep-max",
+      "https://www.jefit.com/features/performance-tracking",
+      "https://www.jefit.com/features/muscle-recovery",
+      "https://www.jefit.com/features/bodymap",
+      "https://www.jefit.com/features/progress-index",
+      "https://www.jefit.com/features/body-tracking",
+      "https://www.jefit.com/features/community",
+      "https://www.jefit.com/features/challenges"
+    ],
+    "sha256": "e0b6ccbbfbc774bdf6846978cc3c9c9c230a0c13bead25688016845646838481",
+    "bytes": 35283,
+    "mime": "image/png",
+    "width": 512,
+    "height": 512,
+    "kind": "logo",
+    "usage": "authorized-brand-asset"
+  },
+  {
+    "id": "logo_inline",
+    "file": "assets/original/inline_header_logo.svg",
+    "sourceUrl": "https://www.jefit.com/#header-inline-svg",
+    "foundOn": [
+      "https://www.jefit.com/"
+    ],
+    "sha256": "762537955d256936528981b99f79a1a5042ab482f63d148f7fb0230256b23063",
+    "bytes": 757,
+    "mime": "image/svg+xml",
+    "kind": "logo",
+    "usage": "authorized-brand-asset",
+    "notes": "Extracted verbatim from header <svg>; currentColor resolved to link colour."
+  }
+]

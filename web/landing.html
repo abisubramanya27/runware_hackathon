@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Let it grow</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--g:#0B4A30;--g2:#08391F;--lime:#D9F26B;--ink:#0F1A14;--ink2:#3E4A43;--muted:#7D8781;--line:#E7EBE8}
+html,body{margin:0;background:#fff;color:var(--ink);font:15px/1.55 Inter,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.top{position:fixed;top:0;left:0;right:0;height:76px;display:flex;align-items:center;gap:34px;padding:0 44px;z-index:5;background:linear-gradient(#fff 70%,rgba(255,255,255,0))}
+.logo{font:700 22px "Inter Tight";letter-spacing:-.03em;color:var(--g);text-decoration:none}.logo b{color:#7DBA3A}
+.nav{display:flex;gap:26px;font-size:14px;color:var(--ink2)}
+.open{all:unset;margin-left:auto;cursor:pointer;background:var(--g);color:#fff;border-radius:999px;padding:11px 20px;font-weight:500;font-size:14px}
+.open:hover{background:var(--g2)}
+.fade{animation:fade .6s cubic-bezier(.2,.8,.2,1) both}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* hero */
+.start{position:relative;min-height:100vh;overflow:hidden;padding:130px 44px 0;display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-content:start}
+.start h1{font:600 clamp(88px,12vw,190px)/.86 "Inter Tight";letter-spacing:-.06em;margin:0;color:var(--ink)}
+.right{padding-top:20px;max-width:500px;position:relative;z-index:3}
+.right p{margin:0 0 22px;font-size:17px;color:var(--ink2);line-height:1.5}
+.field{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 6px 6px 22px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.field:focus-within{box-shadow:inset 0 0 0 1.5px var(--g)}
+.field input{all:unset;flex:1;font-size:17px;font-weight:500}.field input::placeholder{color:#AEB6B1}
+.go{all:unset;cursor:pointer;background:var(--g);color:#fff;border-radius:999px;padding:11px 20px;font-weight:500;font-size:14px}.go:hover{background:var(--g2)}
+.hint{color:var(--muted);font-size:13px;margin:10px 0 0 22px}.hint a{color:var(--g);font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.note{color:#9A6B00;font-size:13px;margin:4px 0 0 22px;min-height:18px}
+.card{margin-top:26px;background:#fff;border-radius:18px;padding:16px 18px 14px;box-shadow:0 1px 2px rgba(10,40,25,.06),0 24px 48px -24px rgba(10,40,25,.28);border:1px solid var(--line);transform:rotate(-1.2deg);max-width:470px}
+.card .h{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}.card .h span:last-child{margin-left:auto}
+.pl{width:16px;height:16px;border-radius:4px;display:inline-grid;place-items:center;color:#fff;font:600 9px Inter}
+.card b{display:block;font-weight:600;margin:8px 0 4px;font-size:15.5px}
+.card p{margin:0;font-size:13.5px;color:var(--ink2)}.card mark{background:var(--lime);padding:0 3px;border-radius:3px;color:var(--ink)}
+.chips{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.lime{background:var(--lime);color:var(--g2);font-weight:600;border-radius:999px;padding:5px 11px;font-size:12.5px}
+.word{position:absolute;left:44px;right:0;bottom:-.24em;font:700 min(38vw,560px)/1 "Inter Tight";letter-spacing:-.07em;color:var(--g);white-space:nowrap;pointer-events:none;user-select:none;display:flex;align-items:flex-end}
+.word .o{position:relative;display:inline-block;width:.56em;height:.56em;margin:0 .02em .06em;border-radius:50%;background:radial-gradient(circle at 34% 30%,#F4FFC4 0,#D9F26B 38%,#B5D642 72%,#97B92F 100%);box-shadow:0 0 0 .012em #fff,0 0 0 .02em var(--g)}
+.word .o i{position:absolute;right:6%;top:6%;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--g);display:grid;place-items:center;font:700 20px Inter;font-style:normal;color:var(--g)}
+.word .o em{position:absolute;bottom:100%;left:50%;transform:translate(-50%,-64px);font:500 15px Inter;letter-spacing:0;color:var(--ink);white-space:nowrap;font-style:normal}.word .o em b{font-weight:600;margin-right:6px}
+/* build */
+.build{min-height:100vh;display:grid;place-items:center;padding:110px 24px 40px}
+.panel{width:min(760px,94vw)}
+.panel .dom{font:500 13px "JetBrains Mono",monospace;color:var(--muted);margin-bottom:6px}
+.panel h2{font:600 44px/1 "Inter Tight";letter-spacing:-.04em;margin:0 0 28px}
+.step{display:grid;grid-template-columns:34px 1fr auto;gap:14px;padding:15px 0;border-top:1px solid var(--line);opacity:.35;transition:opacity .4s}
+.step.now,.step.done{opacity:1}
+.step i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;box-shadow:inset 0 0 0 1.5px #D3D9D5}
+.step.now i{box-shadow:inset 0 0 0 1.5px var(--g)}.step.now i:after{content:"";width:9px;height:9px;border-radius:50%;background:var(--g);animation:pu .9s infinite alternate}@keyframes pu{from{opacity:.25}to{opacity:1}}
+.step.done i{background:var(--lime);color:var(--g2);box-shadow:none}
+.step b{font-weight:600;display:block}.step small{color:var(--muted);font-size:13px}.step .by{font:500 11px "JetBrains Mono",monospace;color:var(--muted);padding-top:3px;white-space:nowrap}
+.reveal{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sw{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.chip{font-size:12.5px;color:var(--ink2);margin-right:10px}
+.ticker{height:64px;overflow:hidden;margin-top:8px;mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
+.ticker div{animation:tick 9s linear infinite}.ticker p{margin:0;height:21px;font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:640px}
+@keyframes tick{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.bar{height:6px;background:#EEF1EF;border-radius:6px;overflow:hidden;margin-top:10px}.bar span{display:block;height:100%;width:0;background:var(--g);border-radius:6px;transition:width .5s}
+/* result */
+.result{min-height:100vh;display:grid;grid-template-columns:minmax(320px,1fr) auto;gap:64px;align-items:center;max-width:1200px;margin:0 auto;padding:100px 44px 40px}
+.eyebrow{display:inline-block}
+.copy h2{font:600 64px/.95 "Inter Tight";letter-spacing:-.045em;margin:16px 0 14px}
+.src{border-left:3px solid var(--lime);padding:2px 0 2px 14px;margin:20px 0}
+.src .h{font-size:12.5px;color:var(--muted);display:flex;gap:7px;align-items:center}.src .h b{color:var(--ink2);font-weight:500}
+.src p{margin:6px 0 0;font-size:14.5px}
+.lines{color:var(--ink2);font-size:14px}.lines div{padding:7px 0;border-top:1px solid var(--line)}.lines small{display:block;font:500 10.5px "JetBrains Mono",monospace;color:var(--muted);text-transform:uppercase}
+.stats{display:flex;gap:30px;margin-top:22px}.stats div{font-size:12.5px;color:var(--muted)}.stats b{display:block;font:600 28px "Inter Tight";letter-spacing:-.03em;color:var(--g)}
+.stage{display:flex;flex-direction:column;align-items:center;gap:14px}
+.phone{position:relative;aspect-ratio:9/16;height:min(76vh,660px);border-radius:38px;overflow:hidden;background:#000;border:10px solid #0E2A1D;box-shadow:0 40px 80px -30px rgba(8,57,31,.55)}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+.unmute{all:unset;position:absolute;right:14px;bottom:14px;cursor:pointer;background:var(--lime);color:var(--g2);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600}
+.thumbs{display:flex;gap:10px}.thumbs button{all:unset;cursor:pointer;width:50px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#0E2A1D;opacity:.55;transition:.2s}.thumbs button.on{opacity:1;box-shadow:0 0 0 2px var(--g)}.thumbs button:hover{opacity:1}
+.thumbs video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+@media(max-width:1000px){.start{grid-template-columns:1fr}.result{grid-template-columns:1fr}.copy h2{font-size:44px}}
+</style>
+<header class="top"><a class="logo" href="/">let it gr<b>o</b>w</a><nav class="nav"><span>Listen</span><span>Decide</span><span>Create</span><span>Approve</span></nav><a class="open" id="open" href="/desk">Open dashboard</a></header>
+
+<section class="start" id="s1">
+  <h1 class="fade">Let it<br>grow.</h1>
+  <div class="right fade" style="animation-delay:.1s">
+    <p>Point it at a brand. It listens to what people say on Reddit and X, decides what deserves a response, and makes the ad, the reply or the bug ticket. Every claim is checked. Nothing goes out without you.</p>
+    <form class="field" id="form" autocomplete="off"><input id="url" placeholder="brand.com" spellcheck="false" autofocus><button class="go">Grow it</button></form>
+    <div class="hint">Try <a id="try">jefit.com</a></div><div class="note" id="note"></div>
+    <div class="card" id="ex" hidden></div>
+  </div>
+  <div class="word" aria-hidden="true">gr<span class="o"><em id="olbl"><b>Approved</b>first ad, critic passed</em><i>✓</i></span>w</div>
+</section>
+<section class="build" id="s2" hidden><div class="panel">
+  <div class="dom" id="dom"></div><h2 id="btitle">Growing…</h2>
+  <div id="steps"></div>
+</div></section>
+
+<section class="result" id="s3" hidden>
+  <div class="copy fade">
+    <span class="lime eyebrow">✓ Ready · passed the critic</span>
+    <h2 id="rh">Your first ad.</h2>
+    <div style="color:var(--ink2);font-size:15px" id="rsub"></div>
+    <div class="src" id="src"></div>
+    <div class="lines" id="lines"></div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="stage fade" style="animation-delay:.15s">
+    <div class="phone"><video id="vid" autoplay muted loop playsinline></video><button class="unmute" id="um">Sound off</button></div>
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+</section>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D=null;const DESK=location.hostname==='127.0.0.1'||location.hostname==='localhost'?'/desk':'/desk';
+(async()=>{for(const u of ['/api/desk.json','/api/desk']){try{const r=await fetch(u);if(r.ok){D=await r.json();break}}catch{}}})();
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+$('#form').onsubmit=e=>{e.preventDefault();let v=$('#url').value.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\/.*$/,'');
+  if(!v)return;if(v!=='jefit.com'&&v!=='jefit'){$('#note').textContent='This demo has jefit.com built. Showing JEFIT.';}
+  setTimeout(()=>run('jefit.com'),v.startsWith('jefit')?0:900)};
+async function run(dom){
+  while(!D)await sleep(100);
+  $('#s1').hidden=true;$('#open').classList.add('on');$('#s2').hidden=false;$('#dom').textContent=dom;
+  const ops=Object.values(D.ops),cnt=t=>ops.filter(o=>o.type===t).length,ads=ops.filter(o=>o.type==='GENERATE_AD'&&o.artifact?.video);
+  const pass=ads.filter(o=>o.artifact.critique?.verdict==='pass').length;
+  const titles=D.posts.map(p=>p.title).filter(Boolean).slice(0,14);
+  const S=[
+    ['Reading the brand site','Pages, colours, type, logo, real product screenshots','crawler',`<div class="reveal"><img src="/assets/jefit-logo.svg" style="height:22px;margin-right:6px">${['#3179FF','#83AFFF','#1F2E78','#121212','#F7F9FD'].map(c=>`<span class="sw" style="background:${c}"></span>`).join('')}<span class="chip">Barlow</span><span class="chip">Inter</span></div>`,1800],
+    ['Verifying what the brand can claim',`${D.claims.length} claims, each tied to an official source`,'brand facts',`<div class="reveal">${D.claims.slice(0,3).map(c=>`<span class="chip">${esc(c.text.replace(/^JEFIT /,'').slice(0,52))}</span>`).join('')}</div>`,1700],
+    ['Listening on Reddit and X',`${D.posts.length} conversations about JEFIT`,'Glasser',`<div class="ticker"><div>${[...titles,...titles].map(t=>`<p>“${esc(t)}”</p>`).join('')}</div></div>`,2300],
+    ['Deciding how to respond',`${ops.length} decisions · ${cnt('GENERATE_AD')} ads · ${cnt('REPLY')+cnt('POST')} replies & posts · ${cnt('CREATE_JIRA')} tickets`,'decision agent','',1700],
+    ['Creating the content','Script → voice → footage → real-UI scenes','Runware',`<div class="bar"><span id="pb"></span></div>`,3000],
+    ['Independent critic',`${pass} of ${ads.length} ads pass · claims, pacing, contrast, safe zones`,'critic','',1200]];
+  $('#steps').innerHTML=S.map(([t,d,by],i)=>`<div class="step" id="st${i}"><i></i><div><b>${t}</b><small>${d}</small><div class="rv"></div></div><span class="by">${by}</span></div>`).join('');
+  for(const [i,[, , ,html,ms]] of S.entries()){const el=$('#st'+i);el.classList.add('now');await sleep(350);el.querySelector('.rv').innerHTML=html;
+    if(i===4){for(let p=0;p<=100;p+=10){$('#pb').style.width=p+'%';await sleep(ms/11)}}else await sleep(ms);
+    el.classList.remove('now');el.classList.add('done');el.querySelector('i').textContent='✓'}
+  $('#btitle').textContent='Grown.';await sleep(500);show(ads,pass);
+}
+function show(ads,pass){
+  $('#s2').hidden=true;$('#s3').hidden=false;$('#open').classList.add('on');
+  const order=[...ads].sort((a,b)=>(b.artifact.critique?.verdict==='pass')-(a.artifact.critique?.verdict==='pass'));
+  const pick=o=>{const a=o.artifact,s=a.script||{},post=D.posts.find(p=>p.pid===o.post_ids[0]);
+    $('#vid').src=a.video.split('?')[0];$('#vid').play().catch(()=>{});
+    $('#rsub').textContent=`“${o.title}”, made from a real conversation, using only claims JEFIT publishes.`;
+    $('#src').innerHTML=post?`<div class="h"><span class="pl" style="background:${post.platform==='x'?'#111':'#FF4500'}">${post.platform==='x'?'X':'r'}</span><b>${esc(post.author||'')}</b>${post.platform==='x'?'on X':'in r/'+esc(post.sub)}</div><p>“${esc(post.title.slice(0,140))}”</p>`:'';
+    $('#lines').innerHTML=[['Hook',s.hook],...(s.beats||[]).map(b=>[b.claim_id.replace('CLAIM-','Claim · '),b.line]),['End',s.end]].map(([k,v])=>`<div><small>${esc(k)}</small>${esc(v)}</div>`).join('');
+    document.querySelectorAll('.thumbs button').forEach(b=>b.classList.toggle('on',b.dataset.id===o.action_id))};
+  $('#thumbs').innerHTML=order.map(o=>`<button data-id="${o.action_id}" title="${esc(o.title)}"><video src="${esc(o.artifact.video.split('?')[0])}#t=3" muted preload="metadata"></video></button>`).join('');
+  document.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>pick(D.ops[b.dataset.id]));
+  const ops=Object.values(D.ops);
+  $('#stats').innerHTML=`<div><b>${D.posts.length}</b>conversations</div><div><b>${ops.length}</b>decisions</div><div><b>${ads.length}</b>ads</div><div><b>${pass}/${ads.length}</b>pass critic</div>`;
+  pick(order[0]);
+}
+$('#try').onclick=()=>{$('#url').value='jefit.com';$('#form').requestSubmit()};
+(async()=>{while(!D)await sleep(100);const ad=Object.values(D.ops).find(o=>o.type==='GENERATE_AD'&&o.artifact?.critique?.verdict==='pass');if(!ad)return;const p=D.posts.find(x=>x.pid===ad.post_ids[0]);if(!p)return;
+  $('#ex').innerHTML=`<div class="h"><span class="pl" style="background:${p.platform==='x'?'#111':'#FF4500'}">${p.platform==='x'?'X':'r'}</span>Heard on ${p.platform==='x'?'X':'r/'+esc(p.sub)} via Glasser<span>${new Date(p.date*1000).toLocaleDateString('en',{month:'short',day:'numeric'})}</span></div><b>${esc(p.author)}: “${esc(p.title.slice(0,70))}”</b><p>Turned into a 9:16 ad: <mark>${esc(ad.title)}</mark></p><div class="chips"><span class="lime">✓ Ad made, critic passed</span>${ad.action_id} · waiting for your approval</div>`;$('#ex').hidden=false})();
+{const b=new URLSearchParams(location.search).get('brand');if(b){$('#url').value=b;run('jefit.com')}}
+$('#um').onclick=()=>{const v=$('#vid');v.muted=!v.muted;$('#um').textContent=v.muted?'Sound off':'🔊 Sound on'};
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#s3').hidden)location.href=$('#open').getAttribute('href')});
+</script></html>

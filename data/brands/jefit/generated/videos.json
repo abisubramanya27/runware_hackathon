@@ -1,0 +1,18 @@
+{
+  "roof-16x9": {
+    "file": "generated/vid-963bce1c58acd3.mp4",
+    "cost": 0.4
+  },
+  "bench-9x16": {
+    "file": "generated/vid-0fc315d4c1835a.mp4",
+    "cost": 0.4
+  },
+  "roof-9x16": {
+    "file": "generated/vid-ab4285d2d6fc04.mp4",
+    "cost": 0.4
+  },
+  "bench-16x9": {
+    "file": "generated/vid-836a75bdccd935.mp4",
+    "cost": 0.4
+  }
+}
