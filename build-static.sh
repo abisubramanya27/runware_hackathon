@@ -3,7 +3,9 @@
 set -e
 D=deploy; rm -rf $D; mkdir -p $D/api $D/showcase
 curl -sf http://127.0.0.1:8777/api/desk > $D/api/desk.json
-sed 's#<script>#<script>window.STATIC=true;#' web/desk.html > $D/index.html
+sed 's#<script>#<script>window.STATIC=true;#' web/desk.html > $D/desk.html
+cp web/landing.html $D/index.html
+mkdir -p $D/assets && cp web/assets/* $D/assets/
 cp web/dashboard.html $D/legacy.html
 cp showcase/* $D/showcase/
 cp data/mapping/jefit-issue-content.json $D/api/mapping.json

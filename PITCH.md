@@ -1,7 +1,7 @@
-# Signal → Ad: pitch script (about 3 minutes)
+# Let it grow: pitch script (about 3 minutes)
 
 **Demo:** https://jefit-growth-agent.vercel.app (hosted snapshot). For the live run, use http://127.0.0.1:8777 (`npx tsx src/server.ts`).
-**Open before you start:** the local dashboard with the catchvp post selected, so the Media card shows. Have the Vercel link in a second tab as a backup.
+**Open before you start:** the landing page (`/`). Type jefit.com, let the build run, play the ad, then click **Open dashboard** and select the catchvp post. Have the Vercel link in a second tab as a backup.
 
 ---
 

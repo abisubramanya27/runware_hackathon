@@ -21,7 +21,9 @@ app.use(express.json({ limit: "2mb" }));
 app.use("/showcase", express.static(path.join(ROOT, "showcase")));
 app.use("/out", express.static(OUT_DIR));
 app.use("/public", express.static(PUBLIC_DIR));
-app.get("/", (_q, r) => r.sendFile(path.join(ROOT, "web", "desk.html")));
+app.get("/", (_q, r) => r.sendFile(path.join(ROOT, "web", "landing.html")));
+app.get("/desk", (_q, r) => r.sendFile(path.join(ROOT, "web", "desk.html")));
+app.use("/assets", express.static(path.join(ROOT, "web", "assets")));
 app.get("/legacy", (_q, r) => r.sendFile(path.join(ROOT, "web", "dashboard.html")));
 
 const brandFile = (slug: string, f: string) => path.join(DATA_DIR, "brands", slug, f);
