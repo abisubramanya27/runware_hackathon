@@ -1,0 +1,128 @@
+{
+  "brand_name": "JEFIT",
+  "brand_domain": "jefit.com",
+  "tone": "Helpful, direct, encouraging. Disclose that replies come from the JEFIT team.",
+  "space_keywords": [
+    "workout tracker",
+    "gym log",
+    "sets and reps"
+  ],
+  "competitors": [
+    "Hevy",
+    "Strong"
+  ],
+  "documents": [
+    {
+      "document_id": "DOC-LOG",
+      "title": "JEFIT workout logging",
+      "url": "https://www.jefit.com/use-case/workout-logging-app",
+      "excerpt": "Enter sets, reps, and weights during your workout.",
+      "retrieved_at": "2026-12-16T02:40:00Z",
+      "claim_id": "CLAIM-LOG",
+      "approved_claim": "JEFIT lets you record sets, reps, and weights during your workout.",
+      "tags": [
+        "logging",
+        "tracking"
+      ]
+    },
+    {
+      "document_id": "DOC-HISTORY",
+      "title": "Previous workout values & exercise history",
+      "url": "https://www.jefit.com/features/exercise-history",
+      "excerpt": "JEFIT pre-fills what you lifted last time on every set",
+      "retrieved_at": "2026-12-16T02:40:00Z",
+      "claim_id": "CLAIM-HISTORY",
+      "approved_claim": "JEFIT shows your previous workout values and keeps your exercise history.",
+      "tags": [
+        "history",
+        "tracking",
+        "progress"
+      ]
+    },
+    {
+      "document_id": "DOC-PLAN",
+      "title": "JEFIT workout planner",
+      "url": "https://www.jefit.com/use-case/workout-planner",
+      "excerpt": "JEFIT is an app that helps you plan effective workout routines.",
+      "retrieved_at": "2026-12-16T02:40:00Z",
+      "claim_id": "CLAIM-PLAN",
+      "approved_claim": "JEFIT helps you plan workout routines.",
+      "tags": [
+        "planning",
+        "routine"
+      ]
+    },
+    {
+      "document_id": "DOC-STRAVA",
+      "claim_id": "CLAIM-STRAVA",
+      "title": "Strava activity sync",
+      "url": "https://www.jefit.com/support/faq",
+      "excerpt": "Yes, in both directions.",
+      "approved_claim": "All accounts can sync workouts to Strava and bring Strava activities into JEFIT through Connected Apps.",
+      "limitations": [
+        "Activity sync does not establish which heart-rate fields transfer."
+      ],
+      "retrieved_at": "2026-12-16T03:11:57.666872+00:00"
+    },
+    {
+      "document_id": "DOC-EXPORT",
+      "claim_id": "CLAIM-EXPORT",
+      "title": "Training data export",
+      "url": "https://www.jefit.com/support/faq",
+      "excerpt": "Data Controls",
+      "approved_claim": "Every account can download training data from the JEFIT website under Settings, Data Controls, Export Data.",
+      "limitations": [
+        "No guarantee of another app accepting the file. No claim about API access."
+      ],
+      "retrieved_at": "2026-12-16T03:11:57.667239+00:00"
+    },
+    {
+      "document_id": "DOC-WATCH",
+      "claim_id": "CLAIM-WATCH",
+      "title": "Watch session access",
+      "url": "https://www.jefit.com/support/faq",
+      "excerpt": "3 watch sessions",
+      "approved_claim": "JEFIT includes three watch sessions per account. Elite allows unlimited sessions. The watch app requires a nearby phone.",
+      "limitations": [
+        "Do not infer that concurrent workouts work or that a reported sync issue is fixed."
+      ],
+      "retrieved_at": "2026-12-16T03:11:57.667243+00:00"
+    },
+    {
+      "document_id": "DOC-LIBRARY",
+      "claim_id": "CLAIM-LIBRARY",
+      "title": "Routine library",
+      "url": "https://www.jefit.com/support/faq",
+      "excerpt": "filter by goal, muscle, equipment, days and level",
+      "approved_claim": "The Find tab lets users filter training plans by equipment, goals, training days, muscle and experience level.",
+      "limitations": [
+        "Do not claim all plans are free or guarantee specific dumbbell increments."
+      ],
+      "retrieved_at": "2026-12-16T03:11:57.667246+00:00"
+    },
+    {
+      "document_id": "DOC-ADAPTIVE",
+      "claim_id": "CLAIM-ADAPTIVE",
+      "title": "Adaptive Plan",
+      "url": "https://www.jefit.com/support/faq",
+      "excerpt": "updates every week",
+      "approved_claim": "JEFIT Elite offers a 12-week Adaptive Plan tailored to schedule, goals and equipment. It adjusts weekly based on logged workouts.",
+      "limitations": [
+        "Always state the Elite requirement. Do not promise outcomes or specific weight increments."
+      ],
+      "retrieved_at": "2026-12-16T03:11:57.667248+00:00"
+    },
+    {
+      "document_id": "DOC-SWAP",
+      "claim_id": "CLAIM-SWAP",
+      "title": "Exercise alternatives",
+      "url": "https://www.jefit.com/support/faq",
+      "excerpt": "recommended alternatives",
+      "approved_claim": "Elite users can swap an exercise for a suggested alternative during a workout.",
+      "limitations": [
+        "Requires Elite. A particular alternative is not guaranteed."
+      ],
+      "retrieved_at": "2026-12-16T03:11:57.667250+00:00"
+    }
+  ]
+}

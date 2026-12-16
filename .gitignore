@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+.DS_Store
+.test-artifacts/
+data/
+handoffs/*.json
+supabase/.temp/
+supabase/.branches/
