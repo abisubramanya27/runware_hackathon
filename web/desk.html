@@ -108,7 +108,7 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--muted);font-size:12px;
     <div class="legend"><span><i class="dot" style="background:#7C5CFF"></i>Reply</span><span><i class="dot" style="background:#3179FF"></i>Media</span><span><i class="dot" style="background:#E39A1B"></i>Ticket</span></div>
   </aside>
   <main class="main">
-    <div class="hello"><div><h1>Good morning, JEFIT</h1><p id="today"></p></div><div class="status" id="status"></div><button class="rbtn" id="refresh"><i>↻</i><span id="rlabel">Refresh feed</span></button></div>
+    <div class="hello"><div class="status" id="status"></div><button class="rbtn" id="refresh"><i>↻</i><span id="rlabel">Refresh feed</span></button></div>
     <section class="panel"><div class="kpis" id="kpis"></div><div class="sample">Sample figures. Connect an ad account to track impressions, installs, activation and revenue per ad.</div></section>
     <div id="detail" style="display:flex;flex-direction:column;gap:14px"></div>
   </main>
@@ -232,6 +232,6 @@ $('#refresh').onclick=async()=>{if(window.STATIC)return ro();const b=$('#refresh
   const t=setInterval(async()=>{const r=await api('/api/refresh');const last=r.lines[r.lines.length-1];if(last)lab.innerHTML=`${esc(last.stage)}…`;
     if(!r.running){clearInterval(t);b.disabled=false;lab.textContent='Refresh feed';const err=r.lines.find(l=>l.stage==='error'||l.error);const m=r.lines.find(l=>l.stage==='merge');
       toast(err?(err.message||err.error):(D.glasser?`Glasser: ${m?.fetched??0} fetched, ${m?.new??0} new. Decisions updated.`:'Decisions re-run on the current feed. Sign in to Glasser to pull new posts.'));load()}},1500)};
-$('#kpis').innerHTML=metrics();$('#today').textContent=new Date().toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+$('#kpis').innerHTML=metrics();
 load();if(!window.STATIC)setInterval(()=>{if(!polling&&!document.activeElement.matches('textarea,input'))load()},20000);
 </script></html>
