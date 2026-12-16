@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Signal Desk | Conversation intelligence</title>
+<style>
+*{box-sizing:border-box}html{--bg:#f4f5f8;--card:#fff;--ink:#172035;--muted:#56647b;--line:#dce1e9;--blue:#374ed2;--tint:#edf0ff;color-scheme:light}html.dark{--bg:#101622;--card:#192232;--ink:#eef2fd;--muted:#afbdd2;--line:#354259;--blue:#adb8ff;--tint:#293254;color-scheme:dark}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif}button,input,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button,select,input{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}button:hover,summary:hover{color:var(--blue)}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #8396ff}aside{position:fixed;inset:0 auto 0 0;width:206px;background:#101b30;color:#f5f6ff;padding:30px 16px;display:flex;flex-direction:column;gap:7px}.logo{font-size:21px;letter-spacing:-1px;padding:0 6px 26px}.logo i{display:inline-grid;place-items:center;background:#c5ef82;color:#142a27;width:33px;height:33px;border-radius:10px;margin-right:7px}.nav{text-align:left;border:none;background:transparent;color:#b5c1d8}.nav[aria-pressed=true]{background:#283650;color:white;box-shadow:inset 3px 0 #bee989}.nav:hover{color:white}.workspace{margin-top:auto;border-top:1px solid #344156;padding:17px 6px 0;color:#c9d3e5}.main{margin-left:206px}.bar{background:var(--card);border-bottom:1px solid var(--line);padding:12px 4vw;display:flex;justify-content:space-between;align-items:center;color:var(--muted)}main{max-width:1450px;margin:auto;padding:30px 4vw}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,3.6vw,54px);letter-spacing:-.065em;line-height:1.1}h2{font-size:22px;letter-spacing:-.045em}h3{font-size:17px;letter-spacing:-.02em}.eyebrow,small{font:11px/1.6 'IBM Plex Mono',monospace;letter-spacing:.055em;color:var(--muted)}.head,.row,.filters{display:flex;align-items:center;justify-content:space-between;gap:12px}.head{margin-bottom:24px}.primary{background:#4355d5;color:white;border:0;font-weight:650}.primary:hover{color:white;background:#3445bf}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.box,article,dialog{background:var(--card);border:1px solid var(--line);border-radius:13px}.metric{padding:17px 20px;text-align:left}.metric b{display:block;font-size:36px;letter-spacing:-.07em}.metric span{color:var(--muted)}.metric:first-child{background:#d6eeae;color:#192c1c}.metric:first-child span{color:#35472e}.overview{display:grid;grid-template-columns:3fr 2fr;gap:14px;margin:15px 0 28px}.panel,article{padding:20px}.bars{height:70px;display:flex;align-items:end;gap:4px;margin:14px 0 4px;border-bottom:1px solid var(--line)}.month{flex:1;min-width:0;height:100%;display:flex;align-items:end}.month i{width:100%;background:#8998ed;border-radius:4px 4px 0 0}.month:last-child i{background:#5269da}.stack{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:22px 0 14px}.legend{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}.filters{justify-content:start;flex-wrap:wrap;margin:12px 0}.filters input{flex:1;min-width:130px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}article .row{align-items:start}.meta,p,footer{color:var(--muted)}.meta{font-size:13px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.pill{font-size:12px;border-radius:14px;background:var(--tint);color:var(--blue);padding:3px 9px}.Friction{background:#fbe3df;color:#89392c}.Praise{background:#dbeecb;color:#36522b}.source{background:var(--bg);border-radius:8px;padding:10px;margin:8px 0}.source p{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}summary{font-weight:600}a{color:var(--blue)}footer{margin:22px 0;font-size:13px}dialog{color:var(--ink);width:min(520px,96vw);padding:22px}dialog::backdrop{background:#10192688}form label{display:block;margin-top:12px}form input{display:block;width:100%;margin-top:4px}form p{margin:16px 0}output{display:block;margin:10px 0}h3,summary{overflow-wrap:anywhere}
+@media(max-width:950px){aside{width:166px}.main{margin-left:166px}.cards{grid-template-columns:1fr}}@media(max-width:690px){aside{position:static;width:auto;padding:10px;flex-direction:row;align-items:center;flex-wrap:wrap}.logo{padding:0;font-size:16px}.workspace{display:none}.main{margin:0}main{padding:18px 14px}.overview,.metrics{grid-template-columns:repeat(2,1fr)}.overview{grid-template-columns:1fr}.head{align-items:start}.metric{padding:12px}.nav{font-size:12px;padding:6px}}
+.roomindex{padding:14px 4px;font-size:13px;color:#b5c1d8}.roomindex select{display:block;margin-top:6px;width:100%;background:#23324a;color:white}.byline{font-weight:650;font-size:13px}.byline b{color:#dc572a}.vote{display:inline-block;background:var(--card);border-radius:18px;padding:3px 9px;margin:5px 4px 5px 0}.source{border:1px solid var(--line)}.source summary{margin:6px 0}
+html{--bg:#f3f2ee;--blue:#8a430d;--tint:#fcf0df}.dark{--blue:#f4b67e!important;--tint:#47382b!important}.top{background:var(--card);border-bottom:1px solid var(--line)}.topin{max-width:1450px;margin:auto;padding:12px 4vw;display:flex;align-items:center;gap:12px}.top .logo{padding:0;letter-spacing:-1px}.top i{background:#ff9c51}.top button{margin-left:auto}.brandchip,.action,.val{font-size:12px;font-weight:700;letter-spacing:.02em;border-radius:20px;padding:4px 10px}.brandchip{border:1px solid var(--line)}.action{background:#ff9752;color:#312318;text-decoration:none;padding:10px 15px}.head{margin:4px 0 22px}.metric{position:relative;overflow:hidden}.metric:first-child,.metric{background:var(--card);color:var(--ink)}.metric:first-child span{color:var(--muted)}.metric:after{content:'';position:absolute;right:16px;bottom:20px;width:38px;height:18px;border-radius:38px 38px 0 0;border:8px solid var(--swatch,#ef904d);border-bottom:0;opacity:.7}.metric:nth-child(2){--swatch:#9c90da}.metric:nth-child(3){--swatch:#79ade0}.metric:nth-child(4){--swatch:#32a888}.overview{grid-template-columns:1.4fr 1fr}.bars{height:55px}.month i{background:#ffba81}.month:last-child i{background:#ed863b}.tabs{display:flex;gap:2px}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--card)}.val{background:#c8f1dd;color:#12563e}.rowtop{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}article h3{margin:10px 0 6px;font-size:20px;line-height:1.22}.preview{border-left:3px solid #ed9b5d;padding:4px 10px;margin:10px 0;color:var(--muted);font-size:14px}.preview small{display:block}.cards{align-items:stretch}.source{border-left:3px solid #ea8956}#pages{display:flex;gap:8px;align-items:center;justify-content:center;margin:15px}#decision-area{scroll-margin:20px}button:disabled{opacity:.5;cursor:default}@media(max-width:690px){.overview{grid-template-columns:1fr}.metric:after{display:none}.head{flex-wrap:wrap}.topin{padding:10px 14px}}
+</style><div class="top"><div class="topin"><b class="logo"><i>∿</i> Signal Desk</b><span class="brandchip">JEFIT</span><button id="theme"></button></div></div><main>
+<div class="head"><div><small id="stamp"></small><h1>Conversation desk</h1></div><a class="action" href="#decision-area">Review decisions ↓</a></div>
+<section class="metrics" id="metrics"></section>
+<section class="overview"><div class="box panel"><div class="row"><h3>Conversation activity</h3><small>POSTS BY MONTH</small></div><div class="bars" id="bars"></div><div class="row"><small id="from"></small><small id="to"></small></div></div><div class="box panel"><h3>Sentiment mix</h3><div class="stack" id="stack"></div><div id="legend" class="legend"></div></div></section>
+<div class="row"><h2 id="heading"></h2><small id="count"></small></div><div class="filters"><div class="tabs"><button id="all">All feeds</button><button id="valuable">Valuable</button><button id="review">Spam review</button></div><input id="query" type="search" placeholder="Search conversations" aria-label="Search conversations"><select id="platform" aria-label="Platform"><option value="">All platforms</option><option value="reddit">Reddit</option><option value="x">X</option></select><select id="room" aria-label="Room"><option value="">All rooms</option></select><select id="tone" aria-label="Sentiment"><option>All sentiments</option><option>Friction</option><option>Discussion</option><option>Praise</option></select></div><div class="cards" id="feed"></div><div id="pages"></div><div id="decision-area"><style>
+#decisions{margin-top:32px;color:var(--ink);min-width:0}
+#decisions .decision-top{display:flex;align-items:end;justify-content:space-between;gap:12px}
+#decisions .decision-controls{display:flex;gap:6px}
+#decisions .decision-controls button{border-radius:50%;width:34px;height:34px;padding:0}
+#decisions .decision-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 1px 12px}
+#decisions .decision-card{scroll-snap-align:start;flex:0 0 min(310px,89%);border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;padding:0}
+#decisions .decision-band{display:flex;align-items:center;gap:10px;padding:13px 16px;background:var(--wash);color:var(--hue);font-size:13px;font-weight:650}
+#decisions .decision-icon{width:27px;height:27px;border-radius:8px;background:#ffffffb5;display:grid;place-items:center;font-size:18px}
+#decisions .decision-copy{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+#decisions .decision-copy h3{font-size:18px;line-height:1.25}
+#decisions .decision-copy p{font-size:14px;line-height:1.45}
+#decisions .decision-link{font-size:13px;margin-top:auto}
+#decisions .decision-action{align-self:flex-start;font-weight:600;font-size:13px}
+#decisions .decision-action[aria-pressed=true]{background:#dfefdb;color:#234e24;border-color:#9cbf94}
+</style>
+<section id="decisions" aria-label="Sample decision queue">
+<div class="decision-top"><div><small>SAMPLE WORKFLOW</small><h2>Decision queue</h2><p>Review proposed actions. Approval saves your choice on this device.</p></div><div class="decision-controls"><button type="button" data-move="-1" aria-label="Previous decision">←</button><button type="button" data-move="1" aria-label="Next decision">→</button></div></div>
+<div class="decision-track" aria-label="Decision drafts" tabindex="0"></div><span role="status" class="decision-status"></span></section>
+<script>
+(()=>{
+ const root=document.getElementById('decisions'),track=root.querySelector('.decision-track');
+ const drafts=[
+  {type:'Targeted reply',icon:'↩',color:'#53379a',wash:'#eee9ff',id:'equipment-reply',title:'Ask about missing dumbbell increments',copy:'“Which weights are available in your gym, and which weight did JEFIT suggest? A specific example will help us understand the mismatch.”',source:'1wpaqnl'},
+  {type:'Official social post',icon:'◎',color:'#145b70',wash:'#ddf2f7',id:'export-post',title:'Address workout-history transfers',copy:'“We’ve heard questions about moving workout history between apps. Which destination and file format would make switching easier for you?”',source:'1rtdhc8'},
+  {type:'Jira bug draft',icon:'⚑',color:'#994723',wash:'#ffeadb',id:'exercise-crash',title:'Investigate crash on exercise details',copy:'A user reports that opening the exercise detail screen closes JEFIT. Capture the device, OS and app version, then test the reported navigation sequence.',source:'1r8h4az'},
+  {type:'Track for context',icon:'⌕',color:'#426521',wash:'#e7f3d4',id:'watch-tracking',title:'Track interrupted Apple Watch sessions',copy:'Gather independent reports that identify which workout started first, which app stopped, and the watchOS version. Keep duplicate-recording reports separate.',source:'1tdtzb7'}
+ ];
+ const key='jefit:sample-decisions:v1';let approved=new Set();
+ try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))approved=new Set(saved)}catch{}
+ for(const draft of drafts){
+  const card=document.createElement('article');card.className='decision-card';card.style.setProperty('--wash',draft.wash);card.style.setProperty('--hue',draft.color);
+  card.innerHTML='<div class="decision-band"><span class="decision-icon" aria-hidden="true"></span><span></span></div><div class="decision-copy"><h3></h3><p></p><a class="decision-link" target="_blank" rel="noreferrer">Source conversation ↗</a><button class="decision-action"></button></div>';
+  card.querySelector('.decision-icon').textContent=draft.icon;card.querySelector('.decision-band span:last-child').textContent=draft.type;card.querySelector('h3').textContent=draft.title;card.querySelector('p').textContent=draft.copy;card.querySelector('a').href='https://www.reddit.com/comments/'+draft.source+'/';
+  const action=card.querySelector('.decision-action');
+  function paint(){const on=approved.has(draft.id);action.setAttribute('aria-pressed',String(on));action.textContent=on?'Approved · Undo':'Approve draft'}
+  action.onclick=()=>{if(approved.has(draft.id))approved.delete(draft.id);else approved.add(draft.id);let persisted=true;try{localStorage.setItem(key,JSON.stringify([...approved]))}catch{persisted=false}paint();root.querySelector('.decision-status').textContent=draft.title+' — '+(approved.has(draft.id)?'approved':'approval removed')+(persisted?'.':' for this session.')};
+  paint();track.append(card)
+ }
+ const arrows=[...root.querySelectorAll('[data-move]')];
+ function update(){arrows[0].disabled=track.scrollLeft<2;arrows[1].disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-2}
+ for(const arrow of arrows)arrow.onclick=()=>track.scrollBy({left:Number(arrow.dataset.move)*(track.firstElementChild.offsetWidth+14),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ track.addEventListener('scroll',update,{passive:true});new ResizeObserver(update).observe(track);update();
+})();
+</script>
+</div><footer id="foot"></footer></main>
+<script>
+(()=>{
+const data=/*DATA*/;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=data.posts, tones=['Friction','Discussion','Praise'],colors=['#e79182','#8394e5','#9dc96c'];
+const total=(rows,key)=>rows.reduce((n,p)=>n+(p[key]??0),0);
+const sumLabel=(rows,key)=>rows.some(p=>p[key]!=null)?total(rows,key).toLocaleString():'—';
+const copies=new Map();for(const p of list){const t=p.body.trim().toLowerCase();copies.set(t,(copies.get(t)||0)+1)}
+function flags(p){const t=p.title+' '+p.body,r=[];if(/\b(?:promo code|use my code|affiliate link|paid partnership)\b|#sponsored\b/i.test(t))r.push('Promotional wording');if(p.body.trim().length>80&&copies.get(p.body.trim().toLowerCase())>1)r.push('Repeated body in this feed');return r}
+function value(p){return !flags(p).length&&p.body.trim().length>=80&&(p.replies>=5||(p.score??p.likes)>=10)}
+const entries=list.flatMap(p=>[p,...(p.related||[]).map(e=>({...p,topic:e.room,subtopic:e.feed,excerpt:e.excerpt,tone:'Friction'}))]);
+const titles={all:'Topic conversations',valuable:'Valuable posts',review:'Spam review'};
+let mode='all',page=0;
+function theme(dark){document.documentElement.classList.toggle('dark',dark);$('theme').textContent=dark?'☀　Light mode':'☾　Dark mode'}
+let saved;try{saved=localStorage.theme}catch{}theme(saved?saved==='dark':matchMedia('(prefers-color-scheme:dark)').matches);
+$('theme').onclick=()=>{const dark=!document.documentElement.classList.contains('dark');theme(dark);try{localStorage.theme=dark?'dark':'light'}catch{}};
+$('stamp').textContent='SOCIAL SNAPSHOT　/　'+data.captured;
+$('metrics').innerHTML=[[list.length,'Grounded posts'],[new Set(entries.map(p=>JSON.stringify([p.topic,p.subtopic]))).size,'Problem feeds'],[sumLabel(list,'replies'),'Comments & replies'],[list.filter(value).length,'Valuable posts']].map(([n,l])=>'<div class="box metric"><span>'+l+'</span><b>'+n+'</b></div>').join('');
+const end=new Date(data.captured.slice(0,10)+'T00:00:00Z');
+const monthKey=d=>d.toISOString().slice(0,7);
+const months=Array.from({length:13},(_,i)=>monthKey(new Date(Date.UTC(end.getUTCFullYear(),end.getUTCMonth()-12+i,1))));
+const totals=months.map(m=>list.filter(p=>monthKey(new Date(p.date*1000))===m).length);
+$('bars').innerHTML=months.map((m,i)=>'<span class="month" title="'+m+' · '+totals[i]+' posts"><i style="height:'+100*totals[i]/Math.max(1,...totals)+'%"></i></span>').join('');$('bars').setAttribute('aria-label',months.map((m,i)=>m+' '+totals[i]).join(', '));$('from').textContent=months[0];$('to').textContent=months.at(-1);
+tones.forEach((t,i)=>{const n=list.filter(p=>p.tone===t).length;$('stack').innerHTML+='<span style="flex:'+n+';background:'+colors[i]+'"></span>';$('legend').innerHTML+='<span><i style="background:'+colors[i]+'"></i>'+t+' '+n+'</span>'});
+for(const room of [...new Set(list.map(p=>p.topic))].sort()) $('room').add(new Option(room,room));
+const isX=p=>p.platform==='x';
+const byline=p=>isX(p)?'X · @'+esc(p.author):'Reddit · r/'+esc(p.sub)+' · u/'+esc(p.author);
+function post(p){
+ const reasons=flags(p);
+ return '<div class="source"><div class="byline"><b>'+byline(p)+'</b></div><small>'+new Date(p.date*1000).toISOString().slice(0,10)+'</small><details><summary>'+esc(p.title)+'</summary><p>'+esc(p.body||'Title-only post')+'</p></details><div class="meta"><span class="vote">↑ '+esc((isX(p)?p.likes:p.score)??'—')+(isX(p)?' likes':' score')+'</span> <span class="vote">'+esc(p.replies??'—')+(isX(p)?' replies':' comments')+'</span></div><div class="tags"><span class="pill '+p.tone+'">'+p.tone+'</span><span class="pill">'+(reasons.length?esc(reasons.join(', ')):'No spam flags')+'</span>'+(value(p)?'<span class="pill">Valuable</span>':'')+'</div><a href="'+esc(p.url)+'" target="_blank" rel="noreferrer">Open original post ↗</a></div>';
+}
+function render(){
+ Object.keys(titles).forEach(id=>$(id).setAttribute('aria-pressed',id===mode));
+ $('heading').textContent=titles[mode];const q=$('query').value.toLowerCase();
+ const groups=new Map();
+ for(const p of entries){
+  if($('platform').value && $('platform').value!==(p.platform||'reddit')) continue;
+  if($('room').value && $('room').value!==p.topic) continue;
+  if(mode==='valuable'&&!value(p)||mode==='review'&&!flags(p).length) continue;
+  if($('tone').value!=='All sentiments'&&$('tone').value!==p.tone) continue;
+  if(![p.title,p.body,p.topic,p.subtopic].join(' ').toLowerCase().includes(q)) continue;
+  const key=JSON.stringify([p.topic,p.subtopic]);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p);
+ }
+ $('count').textContent=groups.size+' FEEDS';$('feed').replaceChildren();
+ const pages=Math.ceil(groups.size/4);page=Math.min(page,Math.max(0,pages-1));
+ for(const items of [...groups.values()].slice(page*4,page*4+4)){
+  const p=items[0],card=document.createElement('article');
+  card.innerHTML='<div class="rowtop"><small>'+esc(p.topic.toUpperCase())+'</small>'+(items.some(value)?'<span class="val">◆ Valuable engagement</span>':'')+'</div><h3>'+esc(p.subtopic)+'</h3><div class="meta">'+sumLabel(items,'replies')+' comments &amp; replies'+(items.some(x=>!isX(x))?' · '+sumLabel(items,'score')+' Reddit score':'')+(items.some(isX)?' · '+sumLabel(items,'likes')+' X likes':'')+'</div><div class="preview"><small>'+byline(p)+'</small>“'+esc(p.excerpt||p.title)+'”</div><div class="tags">'+tones.map(t=>{const n=items.filter(p=>p.tone===t).length;return n?'<span class="pill '+t+'">'+t+' '+n+'</span>':''}).join('')+'</div><details><summary>'+items.length+' source post'+(items.length===1?'':'s')+'</summary><div class="batch"></div><button class="more">Show more posts</button></details>';
+  let shown=0;function append(){card.querySelector('.batch').insertAdjacentHTML('beforeend',items.slice(shown,shown+3).map(post).join(''));shown+=3;card.querySelector('.more').hidden=shown>=items.length}
+  card.querySelector('.more').onclick=append;append();$('feed').append(card);
+ }
+ $('pages').replaceChildren();if(pages>1){for(const [label,dir] of [['← Previous',-1],['Next →',1]]){const b=document.createElement('button');b.textContent=label;b.disabled=page+dir<0||page+dir>=pages;b.onclick=()=>{page+=dir;render()};$('pages').append(b);if(dir===-1)$('pages').append(' '+(page+1)+' / '+pages+' ')}}
+ if(!groups.size)$('feed').textContent='No matching feeds.';
+}
+const reset=()=>{page=0;render()};$('room').onchange=reset;$('platform').onchange=reset;
+Object.keys(titles).forEach(id=>$(id).onclick=()=>{mode=id;page=0;render()});$('tone').onchange=reset;$('query').oninput=reset;render();
+$('foot').innerHTML='Valuable posts have ≥80 characters of body text, ≥5 comments or replies, or ≥10 Reddit score or X likes, and no spam flags. Spam review flags promotional wording and duplicate text for inspection. Sentiment method: '+esc(data.method)+'. <a href="'+esc(data.source)+'">Retrieval record ↗</a>'+(data.xSource?' · <a href="'+esc(data.xSource)+'">X retrieval ↗</a>':'')+(data.failed_sources?.length?' · Unavailable: '+esc(data.failed_sources.join(', ')):'');
+})();
+</script></html>
