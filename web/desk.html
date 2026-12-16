@@ -38,8 +38,11 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:13px/1
 .post .aside{grid-column:2;grid-row:1/4;display:flex;flex-direction:column;gap:8px;align-items:flex-end;justify-content:flex-start}
 .pipe{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted)}.pipe span{padding:3px 8px;border-radius:6px;background:#F1F1EF}.pipe span.on{background:var(--ink);color:#fff}
 .detail>*{flex:none}
-.three{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(260px,.9fr) minmax(420px,1.5fr);gap:12px;align-items:start}
-.three .card{min-height:420px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 14px}.dgrid .logic:last-child,.dgrid .fact:last-child{margin-bottom:0}
+.none{padding:26px 18px;color:var(--muted);text-align:center;font-size:12.5px}.none b{display:block;color:var(--ink2);margin-bottom:4px;font-weight:600}
+.three{display:grid;grid-template-columns:minmax(260px,1fr) minmax(460px,1.45fr) minmax(260px,1fr);gap:12px;align-items:start}
+.three .card{min-height:300px}
+.three .vid{grid-template-columns:180px 1fr}.three .vid video{width:180px}
 .cb{padding:12px 14px}
 .lab{font-size:10.5px;color:var(--muted);font-weight:600;margin:0 0 6px;text-transform:uppercase;letter-spacing:.06em}
 .verd{display:flex;gap:6px;margin-bottom:12px}.verd span{flex:1;text-align:center;border:1px solid var(--line);border-radius:7px;padding:7px;font-weight:500;color:var(--muted)}.verd span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -109,15 +112,16 @@ function detail(){
     <div class="who"><span class="pl" style="background:${c}">${l}</span><b style="color:var(--ink)">${esc(p.author||'')}</b>${p.platform==='x'?'X':'r/'+esc(p.sub)} · ${new Date(p.date*1000).toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'})} · ${esc(p.topic)} · <span class="st ${p.tone==='Friction'?'fr':p.tone==='Praise'?'pr':'di'}">${esc(p.tone)}</span></div>
     ${p.body&&p.body!==p.title?`<div class="body2">${esc(p.body)}</div>`:'<div></div>'}
     <div class="aside"><div class="pipe"><span class="on">Listened</span>→<span class="on">Decided</span>→<span class="${made?'on':''}">Created</span>→<span class="${appr?'on':''}">Approved</span></div><a class="b" href="${esc(p.url)}" target="_blank">Open on ${p.platform==='x'?'X':'Reddit'} ↗</a></div></div>`;
-  const agent=`<div class="card"><div class="ph"><h2>Decision agent</h2><span class="sub" style="margin-left:auto">${esc(D.decisionSource||'')}</span></div><div class="cb">
-    <div class="verd"><span class="${os.length?'on':''}">${os.length?'Act':'Act'}</span><span class="${os.length?'':'on'}">Hold</span></div>
-    ${os.map(o=>`<div class="logic"><span class="tag ${T[o.type]}">${TL[o.type]}</span><span class="tag NONE">${esc(o.action_id)}</span>${o.deferred?'<span class="tag NONE">deferred</span>':''}<b>${esc(o.title)}</b><small>${esc(o.reason)}</small><br><small>Covers ${o.post_ids.length} post${o.post_ids.length>1?'s':''}${o.requirements?' · requirements '+esc(o.requirements):''}</small></div>`).join('')||`<div class="logic"><b>No action</b><small>${esc(p.noActionReason||'The decision layer held this post.')}</small></div>`}</div></div>`;
-  const facts=`<div class="card"><div class="ph"><h2>Fact-check</h2><span class="sub" style="margin-left:auto">vs official JEFIT docs</span></div><div class="cb">
-    ${os.filter(o=>o.gap).map(o=>`<div class="fact bad"><h4>Guardrail · ${esc(o.action_id)}</h4>${esc(o.gap)}</div>`).join('')}
-    ${p.noActionReason?`<div class="fact bad"><h4>Not actionable</h4>${esc(p.noActionReason)}</div>`:''}
-    ${claims.length?`<div class="fact good"><h4>Verified claims allowed</h4><ul>${claims.map(x=>`<li>${esc(x.text)} <a href="${esc(x.url)}" target="_blank">source ↗</a></li>`).join('')}</ul></div>`:`<div class="logic"><small>No product claim may be used here — respond without promoting features.</small></div>`}</div></div>`;
-  const content=`<div class="card"><div class="ph"><h2>Content</h2><span class="sub" style="margin-left:auto">Runware · human approval required</span></div>${os.length?os.map(creative).join(''):'<div class="empty">Nothing to create — this post is held.</div>'}</div>`;
-  $('#detail').innerHTML=post+`<div class="three">${agent}${facts}${content}</div>`;
+  const dec=`<div class="card"><div class="ph"><h2>Decision agent</h2><span class="tag ${os.length?'AD':'NONE'}" style="margin-left:6px">${os.length?'Act':'Hold'}</span><span class="sub" style="margin-left:auto">${esc(D.decisionSource||'')} · fact-checked vs official JEFIT docs</span></div>
+    <div class="dgrid"><div>${os.map(o=>`<div class="logic"><span class="tag ${T[o.type]}">${TL[o.type]}</span><span class="tag NONE">${esc(o.action_id)}</span>${o.deferred?'<span class="tag NONE">deferred</span>':''}<b>${esc(o.title)}</b><small>${esc(o.reason)}</small></div>`).join('')||`<div class="logic"><b>No action</b><small>${esc(p.noActionReason||'The decision layer held this post.')}</small></div>`}</div>
+    <div>${[...new Set(os.filter(o=>o.gap).map(o=>o.gap))].map(g=>`<div class="fact bad"><h4>Guardrail</h4>${esc(g)}</div>`).join('')}${p.noActionReason&&os.length?`<div class="fact bad"><h4>Not actionable</h4>${esc(p.noActionReason)}</div>`:''}
+    ${claims.length?`<div class="fact good"><h4>Verified claims allowed</h4><ul>${claims.map(x=>`<li>${esc(x.text)} <a href="${esc(x.url)}" target="_blank">source ↗</a></li>`).join('')}</ul></div>`:`<div class="logic"><small>No product claim may be used — respond without promoting features.</small></div>`}</div></div></div>`;
+  const box=(title,sub,types,why)=>{const mine=os.filter(o=>types.includes(o.type));
+    return `<div class="card"><div class="ph"><h2>${title}</h2><span class="sub" style="margin-left:auto">${sub}</span></div>${mine.length?mine.map(creative).join(''):`<div class="none"><b>Not selected</b>${why}</div>`}</div>`};
+  const tools=box('Reply','Reply or official post',['REPLY','POST'],'The decision agent chose not to reply publicly to this post.')
+    +box('Media','Ad · Runware video',['GENERATE_AD'],os.some(o=>o.type==='CREATE_JIRA')&&!os.some(o=>o.type==='GENERATE_AD')?'This is a product issue — ads are never used to answer complaints.':'No ad opportunity: no verified claim fits this post.')
+    +box('Jira ticket','Product / support',['CREATE_JIRA'],'No product issue or feature request found in this post.');
+  $('#detail').innerHTML=post+dec+`<div class="three">${tools}</div>`;
   bindActs($('#detail'));
   if(os.some(o=>o.artifact?.status==='generating')&&!polling)polling=setInterval(async()=>{await load();if(!Object.values(D.ops).some(o=>o.artifact?.status==='generating')){clearInterval(polling);polling=null}},2500);
 }
@@ -125,7 +129,7 @@ function creative(o){const a=o.artifact,busy=a?.status==='generating',st=a?.stat
   const head=`<div style="display:flex;gap:6px;align-items:center"><span class="tag ${T[o.type]}">${TL[o.type]}</span><span class="tag NONE">${esc(o.action_id)}</span><span style="margin-left:auto">${st}</span></div><h3>${esc(o.title)}</h3>`;
   if(o.type==='GENERATE_AD'){
     if(!a||(!a.video&&!busy))return `<div class="cr">${head}<p class="meta">Writes a script from this decision, voices it with Runware TTS, cuts real JEFIT screens over Runware footage, then runs the independent critic.</p>${a?.error?`<div class="fact bad">${esc(a.error)}</div>`:''}<button class="b bl" data-gen="${o.action_id}">✦ Generate ad</button></div>`;
-    const s=a.script;return `<div class="cr">${head}<div class="vid">${a.video?`<video src="${esc(a.video)}" controls playsinline preload="metadata"></video>`:'<div style="width:200px;aspect-ratio:9/16;border-radius:10px;background:#0B0B0C;display:grid;place-items:center;color:#fff"><span class="spin"></span></div>'}
+    const s=a.script;return `<div class="cr">${head}<div class="vid">${a.video?`<video src="${esc(a.video.split("?")[0])}#t=2.5" controls playsinline preload="metadata"></video>`:'<div style="width:200px;aspect-ratio:9/16;border-radius:10px;background:#0B0B0C;display:grid;place-items:center;color:#fff"><span class="spin"></span></div>'}
       <div>${s?`<span class="sl">Hook</span><input data-k="hook" value="${esc(s.hook)}">${s.beats.map((b,i)=>`<span class="sl">${esc(b.claim_id)}</span><input data-k="beat" data-i="${i}" value="${esc(b.line)}">`).join('')}<span class="sl">End</span><input data-k="end" value="${esc(s.end)}">`:''}
       <p class="meta">${esc(a.by||'')}${a.critique?` · critic <b>${esc(a.critique.verdict)}</b>`:''}</p>
       ${a.critique?.issues?.length?`<div class="logic"><small>${a.critique.issues.slice(0,3).map(i=>esc(i.severity+': '+i.finding)).join('<br>')}</small></div>`:''}</div></div>
