@@ -7,3 +7,10 @@ out/**/concat-*.txt
 .env
 out/
 data/listening/
+__pycache__/
+*.pyc
+.test-artifacts/
+data/
+handoffs/*.json
+supabase/.temp/
+supabase/.branches/

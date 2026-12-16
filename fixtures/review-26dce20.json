@@ -1,0 +1,343 @@
+{
+  "source_feed_run_id": "desk-1907bec4a0d0a36d",
+  "items": [
+    {
+      "candidate": {
+        "action_type": "CREATE_JIRA"
+      },
+      "opportunity": {
+        "title": "Watch session continues after phone workout ends",
+        "description": "A tracker comparison describes an unusually long Watch workout. Two other posts describe Watch sessions continuing after a phone workout ends. Check whether these symptoms share a cause.",
+        "gap": "Compare phone and watch end times and collect paired app and OS versions.",
+        "post_ids": [
+          "reddit:1tx2efd",
+          "reddit:1thhw2u",
+          "reddit:1snlsi3"
+        ],
+        "claim_ids": [],
+        "requirements_status": "unresolved",
+        "kind": "issue"
+      },
+      "additional_candidates": [
+        {
+          "action_type": "REPLY",
+          "target_post_id": "reddit:1thhw2u"
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "action_type": "CREATE_JIRA"
+      },
+      "opportunity": {
+        "title": "Starting JEFIT interrupts an active Apple workout",
+        "description": "Two reports describe Apple workout tracking stopping when JEFIT starts or a set is logged. This is distinct from a session running too long.",
+        "gap": "Check the supported concurrent workout behavior and the exact event that stops tracking.",
+        "post_ids": [
+          "reddit:1tdtzb7",
+          "reddit:1wt0rtv"
+        ],
+        "claim_ids": [],
+        "requirements_status": "unresolved",
+        "kind": "issue"
+      },
+      "additional_candidates": [
+        {
+          "action_type": "REPLY",
+          "target_post_id": "reddit:1tdtzb7"
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "action_type": "GENERATE_AD",
+        "audience": "Self-directed lifters organizing a weekly routine",
+        "pain_point": "Choosing exercises and keeping track of planned sets during a busy gym session.",
+        "concept": "Overhead view of a weekly training calendar beside a gym bag. Pair it with a close-up of a training log on the bench."
+      },
+      "opportunity": {
+        "title": "Plan the week before stepping into the gym",
+        "description": "A lifter describes creating a program and editing sets and reps. Focus on routine planning and recording sets during training.",
+        "gap": "Avoid claims about automated coaching, price or free-tier access. Do not use the author as an endorser.",
+        "post_ids": [
+          "x:2132882773463712192"
+        ],
+        "claim_ids": [
+          "CLAIM-PLAN",
+          "CLAIM-LOG"
+        ],
+        "requirements_status": "supported",
+        "kind": "strength"
+      },
+      "additional_candidates": [
+        {
+          "action_type": "POST",
+          "audience": "Lifters who write their own routines",
+          "goal": "Explain how planning a routine and recording actual sets fit together. Avoid claims about automatic programming."
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "action_type": "GENERATE_AD",
+        "audience": "Lifters returning after a break who want to keep a consistent training record",
+        "pain_point": "Remembering the weights and reps used in a previous workout.",
+        "concept": "Show two consecutive sessions with the same dumbbells and an open logbook. Highlight the prior entry without inventing performance figures."
+      },
+      "opportunity": {
+        "title": "Use the last session as a reference",
+        "description": "A returning lifter logs sets to review progress and a second member celebrates a year-end recap. Use this interest in progress to explain exercise history, without promising recap features.",
+        "gap": "Avoid claims about automated charts, exports, Gemini integration or guaranteed gains. Do not quote the source.",
+        "post_ids": [
+          "x:2131465339607388193",
+          "reddit:1q7d4ty"
+        ],
+        "claim_ids": [
+          "CLAIM-HISTORY",
+          "CLAIM-LOG"
+        ],
+        "requirements_status": "supported",
+        "kind": "strength"
+      },
+      "additional_candidates": [
+        {
+          "action_type": "POST",
+          "audience": "Lifters returning after a break",
+          "goal": "Show how to compare previous logged values with a new session. Avoid claims about automatic charts or guaranteed progress."
+        }
+      ]
+    },
+    {
+      "opportunity": {
+        "post_ids": [
+          "reddit:1r8h4az"
+        ],
+        "title": "Exercise detail screen crash",
+        "description": "A Pixel 7 Pro user reports a crash on opening an exercise inside a workout after repeated reinstall attempts.",
+        "gap": "Confirm the app and Android builds and reproduce the navigation path.",
+        "kind": "issue",
+        "claim_ids": [],
+        "requirements_status": "unresolved"
+      },
+      "candidate": {
+        "action_type": "CREATE_JIRA",
+        "target_post_id": null
+      }
+    },
+    {
+      "opportunity": {
+        "post_ids": [
+          "reddit:1qd05ob"
+        ],
+        "title": "Duration-only duplicate workout",
+        "description": "An iOS 26.2 user on JEFIT 16.1.2 build 5 reports a second record with duration but no exercises.",
+        "gap": "Determine whether a Watch workout was active before linking this to the other Watch issue.",
+        "kind": "issue",
+        "claim_ids": [],
+        "requirements_status": "unresolved"
+      },
+      "candidate": {
+        "action_type": "CREATE_JIRA",
+        "target_post_id": null
+      }
+    },
+    {
+      "opportunity": {
+        "post_ids": [
+          "reddit:1v9tkrz"
+        ],
+        "title": "Missing heart rate in Strava",
+        "description": "A member sees a synced workout without the heart rate visible in JEFIT. Acknowledge the mismatch without promising field support.",
+        "gap": "Ask about versions and connection settings through support. Do not request private health measurements.",
+        "kind": "issue",
+        "claim_ids": [],
+        "requirements_status": "unresolved"
+      },
+      "candidate": {
+        "action_type": "REPLY",
+        "target_post_id": "reddit:1v9tkrz"
+      }
+    },
+    {
+      "opportunity": {
+        "title": "What to check before switching workout trackers",
+        "description": "People comparing trackers need a way to evaluate their everyday logging workflow. Demonstrate the basics of logging a set and checking the prior session.",
+        "gap": "Avoid competitor or price comparisons. If discussing Watch access, state the three-session limit and nearby phone requirement.",
+        "post_ids": [
+          "reddit:1sh097f",
+          "reddit:1tx2g0g",
+          "reddit:1wtbyp4"
+        ],
+        "claim_ids": [
+          "CLAIM-LOG",
+          "CLAIM-HISTORY",
+          "CLAIM-WATCH"
+        ],
+        "kind": "demand",
+        "requirements_status": "unresolved"
+      },
+      "candidate": {
+        "action_type": "GENERATE_AD",
+        "audience": "Lifters comparing workout trackers",
+        "pain_point": "Deciding which workout details matter when changing apps.",
+        "concept": "A checklist beside a barbell highlights sets, reps, weight and previous lifts. Avoid competitor branding."
+      }
+    },
+    {
+      "opportunity": {
+        "title": "Refresh a familiar training week",
+        "description": "People seeking variety or structure can explore library filters or the weekly adjustments in the Elite Adaptive Plan.",
+        "gap": "Avoid affordability claims or guaranteed results. Distinguish the library from Elite personalization.",
+        "post_ids": [
+          "reddit:1s6366w",
+          "reddit:1q4dxst"
+        ],
+        "claim_ids": [
+          "CLAIM-LIBRARY",
+          "CLAIM-ADAPTIVE"
+        ],
+        "kind": "demand",
+        "requirements_status": "unresolved"
+      },
+      "candidate": {
+        "action_type": "GENERATE_AD",
+        "audience": "Lifters reconsidering a repetitive routine",
+        "pain_point": "Organizing a new week when a familiar routine feels stale.",
+        "concept": "A weekly calendar shows two ways to plan a routine. Identify the adaptive option as Elite."
+      }
+    },
+    {
+      "opportunity": {
+        "title": "Plan around the equipment at your gym",
+        "description": "Beginners and apartment gym users want routines that work with available equipment. Explain how to list available equipment before planning and log actual weights.",
+        "gap": "No guarantee of a particular substitution or weight increment.",
+        "post_ids": [
+          "reddit:1v1ue05",
+          "reddit:1wpaqnl"
+        ],
+        "claim_ids": [
+          "CLAIM-LIBRARY",
+          "CLAIM-SWAP",
+          "CLAIM-LOG"
+        ],
+        "kind": "demand",
+        "requirements_status": "unresolved"
+      },
+      "candidate": {
+        "action_type": "POST",
+        "audience": "People training with limited gym equipment",
+        "goal": "Explain how to filter plans by equipment and how Elite members can swap exercises. Distinguish these options from exact weight settings."
+      }
+    },
+    {
+      "opportunity": {
+        "title": "Workout history migration",
+        "description": "Two users want to move records to other trackers. Capture the need for a portable history format.",
+        "gap": "JEFIT documents web export. Check destination file compatibility before proposing import improvements.",
+        "post_ids": [
+          "reddit:1rtdhc8",
+          "reddit:1xl4h07"
+        ],
+        "claim_ids": [
+          "CLAIM-EXPORT"
+        ],
+        "kind": "feature_request",
+        "requirements_status": "unresolved"
+      },
+      "candidate": {
+        "action_type": "CREATE_JIRA"
+      }
+    },
+    {
+      "opportunity": {
+        "title": "Programmatic access to workout data",
+        "description": "A user explicitly requests an API for accessing training data.",
+        "gap": "Check existing API access and permission requirements.",
+        "post_ids": [
+          "reddit:1sn256e"
+        ],
+        "claim_ids": [],
+        "kind": "feature_request",
+        "requirements_status": "unresolved"
+      },
+      "candidate": {
+        "action_type": "CREATE_JIRA"
+      }
+    },
+    {
+      "opportunity": {
+        "title": "Clarify Strava sync coverage",
+        "description": "One person is choosing a tracker based on Strava sync. Another reports missing heart rate after sync. Capture demand for clear field-level sync information.",
+        "gap": "Check supported fields and permissions before proposing any integration changes.",
+        "post_ids": [
+          "reddit:1xoy0v4",
+          "reddit:1v9tkrz"
+        ],
+        "claim_ids": [
+          "CLAIM-STRAVA"
+        ],
+        "kind": "feature_request",
+        "requirements_status": "unresolved"
+      },
+      "candidate": {
+        "action_type": "CREATE_JIRA"
+      }
+    },
+    {
+      "opportunity": {
+        "title": "Equipment-aware weight increments",
+        "description": "A user wants recommendations constrained to the dumbbells available at their gym.",
+        "gap": "Check existing equipment and increment settings.",
+        "post_ids": [
+          "reddit:1wpaqnl"
+        ],
+        "claim_ids": [],
+        "kind": "feature_request",
+        "requirements_status": "unresolved"
+      },
+      "candidate": {
+        "action_type": "CREATE_JIRA"
+      }
+    },
+    {
+      "opportunity": {
+        "title": "Optional peer benchmarks in workout recaps",
+        "description": "A user requests more context for interpreting their training year.",
+        "gap": "Assess whether privacy-preserving aggregate comparisons are available and useful.",
+        "post_ids": [
+          "reddit:1ykf0cl"
+        ],
+        "claim_ids": [],
+        "kind": "feature_request",
+        "requirements_status": "unresolved"
+      },
+      "candidate": {
+        "action_type": "CREATE_JIRA"
+      }
+    },
+    {
+      "opportunity": {
+        "title": "Explain two-way Strava sync",
+        "description": "A lifter explicitly asks which tracker syncs lifting sessions with Strava. Explain the documented connection without ranking competitors.",
+        "post_ids": [
+          "reddit:1xoy0v4"
+        ],
+        "claim_ids": [
+          "CLAIM-STRAVA"
+        ],
+        "kind": "demand",
+        "requirements_status": "supported",
+        "gap": "Avoid claims about individual biometrics."
+      },
+      "candidate": {
+        "action_type": "REPLY",
+        "target_post_id": "reddit:1xoy0v4"
+      }
+    }
+  ],
+  "no_action_reasons": {
+    "reddit:1yf81cn": "General lag after a redesign lacks an affected screen, build or repeatable trigger.",
+    "reddit:1soem2x": "The weight entry complaint lacks the referenced screen and steps. A generic logging explanation would not resolve it.",
+    "reddit:1xd7n71": "The referenced screenshots and actual progression targets are missing. The post does not establish a calculation error."
+  }
+}

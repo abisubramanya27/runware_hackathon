@@ -1,0 +1,382 @@
+{
+  "run_id": "dashboard_synthetic_001",
+  "generated_at": "2026-12-16T03:00:00Z",
+  "brand_name": "JEFIT",
+  "synthetic": true,
+  "config_snapshot": {
+    "valuable_author_min_followers": 10000,
+    "platforms": [
+      "x",
+      "reddit",
+      "linkedin"
+    ],
+    "time_window_hours": 168
+  },
+  "summary": {
+    "total_posts_ingested": 10,
+    "total_topics": 5,
+    "topic_counts_by_sentiment": {
+      "positive": 1,
+      "negative": 1,
+      "neutral": 3
+    }
+  },
+  "feeds": [
+    {
+      "topic_id": "history",
+      "topic_title": "A better way to log lifting",
+      "topic_summary": "Lifters want a simple log with their previous workout values.",
+      "sentiment": "neutral",
+      "discovery_intent": "asking_questions",
+      "awareness_hook": "Lifters want a simple log with their previous workout values.",
+      "metrics": {
+        "post_count": 2,
+        "total_engagement": 285,
+        "weighted_engagement_score": 513.0,
+        "valuable_authors_count": 1,
+        "independent_authors": 2
+      },
+      "pr_campaign_assessment": {
+        "detected": false,
+        "status": "not_assessed",
+        "campaign_polarity": "none",
+        "confidence": 0,
+        "triggered_signals": [],
+        "reasoning": "Synthetic fixture; no PR inference performed."
+      },
+      "posts": [
+        {
+          "post_id": "demo-r1",
+          "platform": "reddit",
+          "text": "Looking for a workout tracker that remembers what I lifted last session. My notes app is getting out of hand. Any recommendations?",
+          "author": {
+            "handle": "demo_lifter_01",
+            "name": "Demo lifter",
+            "followers": null,
+            "is_valuable_author": false
+          },
+          "engagement": {
+            "likes": 128,
+            "replies": 34,
+            "reposts": null,
+            "views": null,
+            "bookmarks": null,
+            "post_total_engagement": 162,
+            "post_weighted_engagement": 230.0
+          },
+          "url": null,
+          "timestamp": "2026-12-15T22:00:00Z",
+          "post_pr_flags": []
+        },
+        {
+          "post_id": "demo-x1",
+          "platform": "x",
+          "text": "Need a simple gym log for sets, reps and weights. I already have a routine; I just want to keep track of it.",
+          "author": {
+            "handle": "demo_coach_02",
+            "name": "Demo coach",
+            "followers": 12400,
+            "is_valuable_author": true
+          },
+          "engagement": {
+            "likes": 86,
+            "replies": 17,
+            "reposts": 12,
+            "views": 8200,
+            "bookmarks": 8,
+            "post_total_engagement": 123,
+            "post_weighted_engagement": 283.0
+          },
+          "url": null,
+          "timestamp": "2026-12-15T22:00:00Z",
+          "post_pr_flags": []
+        }
+      ]
+    },
+    {
+      "topic_id": "progress",
+      "topic_title": "Workout history is a quiet win",
+      "topic_summary": "Members describe finding their previous weights useful.",
+      "sentiment": "positive",
+      "discovery_intent": null,
+      "awareness_hook": null,
+      "metrics": {
+        "post_count": 2,
+        "total_engagement": 211,
+        "weighted_engagement_score": 340.0,
+        "valuable_authors_count": 0,
+        "independent_authors": 2
+      },
+      "pr_campaign_assessment": {
+        "detected": false,
+        "status": "not_assessed",
+        "campaign_polarity": "none",
+        "confidence": 0,
+        "triggered_signals": [],
+        "reasoning": "Synthetic fixture; no PR inference performed."
+      },
+      "posts": [
+        {
+          "post_id": "demo-r2",
+          "platform": "reddit",
+          "text": "JEFIT exercise history makes it easy to see what I did last week. Finally keeping a consistent workout log.",
+          "author": {
+            "handle": "demo_lifter_03",
+            "name": "Demo member",
+            "followers": null,
+            "is_valuable_author": false
+          },
+          "engagement": {
+            "likes": 74,
+            "replies": 12,
+            "reposts": null,
+            "views": null,
+            "bookmarks": null,
+            "post_total_engagement": 86,
+            "post_weighted_engagement": 110.0
+          },
+          "url": null,
+          "timestamp": "2026-12-15T22:00:00Z",
+          "post_pr_flags": []
+        },
+        {
+          "post_id": "demo-x2",
+          "platform": "x",
+          "text": "My favorite part of JEFIT is having the previous weights right there. No more guessing what was on the bar last time.",
+          "author": {
+            "handle": "demo_lifter_04",
+            "name": "Demo athlete",
+            "followers": 3200,
+            "is_valuable_author": false
+          },
+          "engagement": {
+            "likes": 92,
+            "replies": 9,
+            "reposts": 8,
+            "views": 4700,
+            "bookmarks": 16,
+            "post_total_engagement": 125,
+            "post_weighted_engagement": 230.0
+          },
+          "url": null,
+          "timestamp": "2026-12-15T22:00:00Z",
+          "post_pr_flags": []
+        }
+      ]
+    },
+    {
+      "topic_id": "sync",
+      "topic_title": "Cross-device sync frustration",
+      "topic_summary": "Two synthetic members report out-of-date workout logs on another device.",
+      "sentiment": "negative",
+      "discovery_intent": null,
+      "awareness_hook": null,
+      "metrics": {
+        "post_count": 2,
+        "total_engagement": 106,
+        "weighted_engagement_score": 198.0,
+        "valuable_authors_count": 0,
+        "independent_authors": 2
+      },
+      "pr_campaign_assessment": {
+        "detected": false,
+        "status": "not_assessed",
+        "campaign_polarity": "none",
+        "confidence": 0,
+        "triggered_signals": [],
+        "reasoning": "Synthetic fixture; no PR inference performed."
+      },
+      "posts": [
+        {
+          "post_id": "demo-r3",
+          "platform": "reddit",
+          "text": "My workout did not sync across devices after today's session in JEFIT. Anyone else run into this? Don't want to lose my log.",
+          "author": {
+            "handle": "demo_lifter_05",
+            "name": "Demo member",
+            "followers": null,
+            "is_valuable_author": false
+          },
+          "engagement": {
+            "likes": 51,
+            "replies": 26,
+            "reposts": null,
+            "views": null,
+            "bookmarks": null,
+            "post_total_engagement": 77,
+            "post_weighted_engagement": 129.0
+          },
+          "url": null,
+          "timestamp": "2026-12-15T22:00:00Z",
+          "post_pr_flags": []
+        },
+        {
+          "post_id": "demo-x3",
+          "platform": "x",
+          "text": "JEFIT is showing an older workout on my second device. Retried once and still seeing it. Would love some help.",
+          "author": {
+            "handle": "demo_lifter_06",
+            "name": "Demo member",
+            "followers": 840,
+            "is_valuable_author": false
+          },
+          "engagement": {
+            "likes": 19,
+            "replies": 8,
+            "reposts": 2,
+            "views": 1800,
+            "bookmarks": 0,
+            "post_total_engagement": 29,
+            "post_weighted_engagement": 69.0
+          },
+          "url": null,
+          "timestamp": "2026-12-15T22:00:00Z",
+          "post_pr_flags": []
+        }
+      ]
+    },
+    {
+      "topic_id": "routine",
+      "topic_title": "Make the routine repeatable",
+      "topic_summary": "Coaches and lifters are looking for a way to organize gym routines.",
+      "sentiment": "neutral",
+      "discovery_intent": "asking_questions",
+      "awareness_hook": "Coaches and lifters are looking for a way to organize gym routines.",
+      "metrics": {
+        "post_count": 2,
+        "total_engagement": 208,
+        "weighted_engagement_score": 321.0,
+        "valuable_authors_count": 1,
+        "independent_authors": 2
+      },
+      "pr_campaign_assessment": {
+        "detected": false,
+        "status": "not_assessed",
+        "campaign_polarity": "none",
+        "confidence": 0,
+        "triggered_signals": [],
+        "reasoning": "Synthetic fixture; no PR inference performed."
+      },
+      "posts": [
+        {
+          "post_id": "demo-l1",
+          "platform": "linkedin",
+          "text": "Coaching new lifters and looking for a way to plan a repeatable gym routine. What are people using to organize their training days?",
+          "author": {
+            "handle": "demo_coach_07",
+            "name": "Demo trainer",
+            "followers": 18500,
+            "bio": "Strength coach and founder",
+            "is_valuable_author": true
+          },
+          "engagement": {
+            "likes": 112,
+            "replies": 28,
+            "reposts": 7,
+            "views": null,
+            "bookmarks": null,
+            "post_total_engagement": 147,
+            "post_weighted_engagement": 224.0
+          },
+          "url": null,
+          "timestamp": "2026-12-15T22:00:00Z",
+          "post_pr_flags": []
+        },
+        {
+          "post_id": "demo-r4",
+          "platform": "reddit",
+          "text": "Anyone use a workout planner to organize a three day routine? I don't need nutrition tracking, just something for my gym sessions.",
+          "author": {
+            "handle": "demo_lifter_08",
+            "name": "Demo lifter",
+            "followers": null,
+            "is_valuable_author": false
+          },
+          "engagement": {
+            "likes": 43,
+            "replies": 18,
+            "reposts": null,
+            "views": null,
+            "bookmarks": null,
+            "post_total_engagement": 61,
+            "post_weighted_engagement": 97.0
+          },
+          "url": null,
+          "timestamp": "2026-12-15T22:00:00Z",
+          "post_pr_flags": []
+        }
+      ]
+    },
+    {
+      "topic_id": "offline",
+      "topic_title": "Offline is a deal-breaker",
+      "topic_summary": "Prospective users require complete offline support; the supplied docs do not establish it.",
+      "sentiment": "neutral",
+      "discovery_intent": "asking_questions",
+      "awareness_hook": "Prospective users require complete offline support; the supplied docs do not establish it.",
+      "metrics": {
+        "post_count": 2,
+        "total_engagement": 85,
+        "weighted_engagement_score": 160.0,
+        "valuable_authors_count": 0,
+        "independent_authors": 2
+      },
+      "pr_campaign_assessment": {
+        "detected": false,
+        "status": "not_assessed",
+        "campaign_polarity": "none",
+        "confidence": 0,
+        "triggered_signals": [],
+        "reasoning": "Synthetic fixture; no PR inference performed."
+      },
+      "posts": [
+        {
+          "post_id": "demo-r5",
+          "platform": "reddit",
+          "text": "Does JEFIT work completely offline, including every feature? My gym has terrible reception and this is a must for me.",
+          "author": {
+            "handle": "demo_lifter_09",
+            "name": "Demo lifter",
+            "followers": null,
+            "is_valuable_author": false
+          },
+          "engagement": {
+            "likes": 36,
+            "replies": 14,
+            "reposts": null,
+            "views": null,
+            "bookmarks": null,
+            "post_total_engagement": 50,
+            "post_weighted_engagement": 78.0
+          },
+          "url": null,
+          "timestamp": "2026-12-15T22:00:00Z",
+          "post_pr_flags": []
+        },
+        {
+          "post_id": "demo-x4",
+          "platform": "x",
+          "text": "Would switch gym apps for guaranteed offline support. Is that something JEFIT can do?",
+          "author": {
+            "handle": "demo_lifter_10",
+            "name": "Demo athlete",
+            "followers": 9600,
+            "is_valuable_author": false
+          },
+          "engagement": {
+            "likes": 24,
+            "replies": 6,
+            "reposts": 3,
+            "views": 2400,
+            "bookmarks": 2,
+            "post_total_engagement": 35,
+            "post_weighted_engagement": 82.0
+          },
+          "url": null,
+          "timestamp": "2026-12-15T22:00:00Z",
+          "post_pr_flags": []
+        }
+      ]
+    }
+  ]
+}

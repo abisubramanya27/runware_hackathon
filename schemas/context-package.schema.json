@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JEFIT post decisions",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "created_at", "synthetic", "decision_source", "source_feed_run_id", "posts"],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "run_id": {"type": "string"},
+    "created_at": {"type": "string"},
+    "synthetic": {"type": "boolean"},
+    "decision_source": {"type": "string"},
+    "source_feed_run_id": {"type": "string"},
+    "posts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["post_id", "platform", "author", "url", "topic_id", "sentiment", "selected", "deferred", "outcome"],
+        "additionalProperties": false,
+        "properties": {
+          "post_id": {"type": "string"},
+          "platform": {"type": "string"},
+          "author": {"type": ["string", "null"]},
+          "url": {"type": ["string", "null"]},
+          "topic_id": {"type": "string"},
+          "sentiment": {"enum": ["positive", "negative", "neutral"]},
+          "outcome": {"enum": ["selected", "deferred_only", "no_action"]},
+          "selected": {"$ref": "#/$defs/actions"},
+          "deferred": {"$ref": "#/$defs/actions"},
+          "reason": {"type": "string"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["action_id", "action_type", "reason"],
+        "properties": {
+          "action_id": {"type": "string"},
+          "action_type": {"enum": ["REPLY", "POST", "GENERATE_AD", "CREATE_JIRA"]},
+          "reason": {"type": "string"}
+        }
+      }
+    }
+  }
+}
