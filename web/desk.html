@@ -1,0 +1,251 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal → Ad · JEFIT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#F7F7F6;--card:#FFF;--line:#EBEBEA;--line2:#F2F2F1;--ink:#0B0B0C;--ink2:#3A3A3D;--muted:#7A7A80;--green:#1A7F55;--green2:#2BA36E;--greenbg:#EAF6EF;--red:#C2362B;--redbg:#FDEDEB;--amber:#B26A00;--amberbg:#FFF5E1;--blue:#3179FF;--bluebg:#EEF3FF;--violet:#6941C6;--violetbg:#F4F0FF}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 Inter,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.app{display:grid;grid-template-columns:236px 1fr 340px;min-height:100vh}
+/* sidebar */
+.side{background:#FBFBFA;border-right:1px solid var(--line);padding:16px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:10px;padding:2px 6px 14px;font-weight:700;font-size:14.5px}.logo i{width:26px;height:26px;background:var(--ink);border-radius:6px;display:grid;place-items:center;color:#fff;font:700 12px Inter;font-style:normal}
+.ws{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;margin-bottom:10px}.ws img{width:28px;height:28px;border-radius:6px;background:var(--blue)}.ws b{display:block;font-size:12.5px}.ws span{font-size:11.5px;color:var(--muted)}
+.cta{all:unset;cursor:pointer;background:var(--ink);color:#fff;border-radius:7px;padding:9px 12px;display:flex;align-items:center;gap:8px;font-weight:500;margin-bottom:14px}.cta kbd{margin-left:auto;font:11px Inter;background:#2A2A2D;border-radius:4px;padding:1px 6px;color:#BDBDC2}
+.nav{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:7px;color:var(--ink2)}.nav:hover{background:#F0F0EE}.nav.on{background:#EEEEEC;color:var(--ink);font-weight:500}
+.nav svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.6}.nav em{margin-left:auto;font-style:normal;font-size:11.5px;color:var(--muted)}.nav em.g{color:var(--green);font-weight:600}
+.grp{font-size:11.5px;color:var(--muted);padding:16px 10px 6px;display:flex}.grp span{margin-left:auto}
+.ch{display:flex;align-items:center;gap:10px;padding:6px 10px;color:var(--ink2)}.ch i{width:16px;height:16px;border-radius:4px;display:grid;place-items:center;color:#fff;font:700 9px Inter;font-style:normal}.ch em{margin-left:auto;font-style:normal;font-size:11.5px;color:var(--muted)}
+.usage{margin-top:auto;border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 12px}.usage div{display:flex;font-size:12px}.usage div span{margin-left:auto;color:var(--muted)}.ticks{display:flex;gap:2px;margin:8px 0 6px}.ticks b{flex:1;height:12px;border-radius:1px;background:#E3E3E1}.ticks b.on{background:var(--ink)}.usage small{color:var(--muted);font-size:11px}
+.me{display:flex;gap:10px;align-items:center;padding:12px 6px 0}.me i{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#3179FF,#83AFFF);display:grid;place-items:center;color:#fff;font:600 11px Inter;font-style:normal}.me b{display:block;font-size:12.5px}.me span{font-size:11.5px;color:var(--muted)}
+/* main */
+.main{padding:18px 22px 40px;min-width:0}
+.hdr{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}.hdr h1{font-size:19px;margin:0;font-weight:600;letter-spacing:-.01em}.hdr p{margin:2px 0 0;color:var(--muted)}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;width:300px;color:var(--muted)}.search input{all:unset;flex:1;color:var(--ink)}.search kbd{font:11px Inter;border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:14px}.kpi{padding:16px 18px;border-right:1px solid var(--line)}.kpi:last-child{border:0}
+.kpi .t{display:flex;color:var(--ink2)}.kpi .t span{margin-left:auto}
+.delta{font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;background:var(--greenbg);color:var(--green)}.delta.dn{background:var(--redbg);color:var(--red)}.delta.nt{background:#F1F1EF;color:var(--ink2)}
+.kpi .v{display:flex;align-items:flex-end;margin-top:10px}.kpi .v b{font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.mini{margin-left:auto;display:flex;align-items:flex-end;gap:2px;height:30px}.mini i{width:4px;background:#DADAD7;border-radius:1px}.mini i:last-child{background:var(--green)}.mini.r i:last-child{background:var(--red)}
+.kpi small{display:block;color:var(--muted);margin-top:8px;font-size:11.5px}
+.row{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-bottom:14px}
+.ph{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line)}.ph h2{font-size:13.5px;margin:0;font-weight:600}.ph .sub{color:var(--muted);font-size:12px}
+.seg{margin-left:auto;display:flex;background:#F3F3F1;border-radius:7px;padding:2px}.seg button{all:unset;cursor:pointer;padding:4px 10px;border-radius:5px;font-size:12px;color:var(--ink2)}.seg button.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08);color:var(--ink);font-weight:500}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.stats{display:flex;gap:28px;padding:12px 16px 0}.stats div{font-size:11.5px;color:var(--muted)}.stats b{display:block;font-size:17px;color:var(--ink);font-weight:600}.stats b small{font-size:11px;color:var(--green);margin-left:4px}
+#chart{display:block;width:100%;height:210px;padding:6px 16px 10px}
+table{width:100%;border-collapse:collapse}th{font-weight:500;color:var(--muted);text-align:left;font-size:11.5px;padding:9px 16px;border-bottom:1px solid var(--line)}td{padding:10px 16px;border-bottom:1px solid var(--line2);vertical-align:middle}tr:last-child td{border:0}
+.bars{display:inline-flex;gap:1px;vertical-align:middle;margin-right:6px}.bars i{width:3px;height:13px;background:#E3E3E1}.bars i.on{background:var(--green)}
+.mrow{cursor:pointer}.mrow:hover td{background:#FAFAF9}.mrow.sel td{background:#F4F8FF}
+.who{display:flex;gap:9px;align-items:flex-start}.pl{width:18px;height:18px;border-radius:4px;display:grid;place-items:center;color:#fff;font:700 9.5px Inter;flex:none;margin-top:1px}
+.who b{font-weight:500}.who .tx{color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:520px}.who small{color:var(--muted)}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:12px;white-space:nowrap}.st:before{content:"";width:7px;height:7px;border-radius:2px;background:currentColor}
+.st.fr{color:var(--red)}.st.di{color:var(--ink2)}.st.pr{color:var(--green)}
+.tag{display:inline-block;font-size:11px;font-weight:500;padding:2px 7px;border-radius:5px;margin:1px 3px 1px 0;white-space:nowrap}
+.AD{background:var(--bluebg);color:#1D4ED8}.REPLY{background:var(--violetbg);color:var(--violet)}.POST{background:#E8F6FB;color:#0E6C8C}.JIRA{background:var(--amberbg);color:var(--amber)}.NONE{background:#F1F1EF;color:var(--muted)}
+.filters{display:flex;gap:6px;padding:10px 16px;border-bottom:1px solid var(--line)}
+/* right rail */
+.rail{border-left:1px solid var(--line);background:#fff;padding:18px 18px 30px;position:sticky;top:0;height:100vh;overflow:auto}
+.rh{display:flex;align-items:baseline;margin:0 0 12px}.rh h3{font-size:13.5px;margin:0;font-weight:600}.rh span{margin-left:auto;color:var(--muted);font-size:12px}
+.tl{display:grid;grid-template-columns:64px 1fr;gap:6px 10px;margin-bottom:20px;font-size:12.5px}.tl .tm{color:var(--muted)}.tl .ev{display:flex;gap:7px}.tl .ev:before{content:"";flex:none;width:7px;height:7px;margin-top:5px;border-radius:2px;background:var(--green)}.tl .ev.o:before{background:#fff;border:1.5px solid var(--ink)}
+.tl small{display:block;color:var(--muted)}
+.ap{border-top:1px solid var(--line);padding:14px 0}.ap .h{display:flex;gap:9px;align-items:center}.ap .h b{font-weight:500;display:block}.ap .h small{color:var(--muted)}.ap .h time{margin-left:auto;color:var(--muted);font-size:11.5px}
+.ap .box{border:1px solid var(--line);border-radius:8px;padding:9px 10px;margin:9px 0;color:var(--ink2);font-size:12.5px;display:flex;gap:10px;align-items:center}
+.ap .box video{width:54px;height:96px;object-fit:cover;border-radius:6px;background:#000;flex:none}
+.ap .box p{margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.btns{display:flex;gap:6px;align-items:center}
+.b{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:7px;padding:6px 11px;font-size:12.5px;font-weight:500;background:#fff}.b:hover{border-color:#CFCFCC}
+.b.dk{background:var(--ink);color:#fff;border-color:var(--ink)}.b.gr{background:var(--green);border-color:var(--green);color:#fff}.b.bl{background:var(--blue);border-color:var(--blue);color:#fff}.b[disabled]{opacity:.5;pointer-events:none}
+.hero{background:var(--ink);color:#fff;border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:12px;margin-top:8px}.hero b{display:block;font-size:13.5px}.hero small{color:#A8A8AE}.hero .b{margin-left:auto}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(10,10,12,.28);opacity:0;pointer-events:none;transition:.2s}.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(980px,92vw);background:var(--bg);box-shadow:-20px 0 60px rgba(0,0,0,.18);transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;z-index:5}.drawer.on{transform:none}
+.dh{display:flex;align-items:center;gap:10px;padding:14px 20px;background:#fff;border-bottom:1px solid var(--line)}.dh h2{font-size:15px;margin:0;font-weight:600}.dh .x{margin-left:auto}
+.db{flex:1;overflow:auto;padding:16px 20px;display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-content:start}
+.pad{padding:14px 16px}.lab{font-size:11px;color:var(--muted);font-weight:500;margin:0 0 6px;text-transform:uppercase;letter-spacing:.05em}
+.quote{color:var(--ink2);white-space:pre-wrap;max-height:220px;overflow:auto;border-left:2px solid var(--line);padding-left:10px}
+.verd{display:flex;gap:6px;margin-bottom:12px}.verd span{flex:1;text-align:center;border:1px solid var(--line);border-radius:7px;padding:7px;font-weight:500;color:var(--muted)}.verd span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fact{border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:12.5px}.fact.bad{background:var(--redbg);border:1px solid #F6CFCA}.fact.good{background:var(--greenbg);border:1px solid #C6E8D4}
+.fact h4{margin:0 0 4px;font-size:11px;letter-spacing:.05em;text-transform:uppercase}.fact.bad h4{color:var(--red)}.fact.good h4{color:var(--green)}.fact ul{margin:0;padding-left:16px}.fact a{color:inherit}
+.logic{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:#fff}.logic b{display:block;margin:4px 0 2px}.logic small{color:var(--muted)}
+.cr{padding:14px 16px;border-bottom:1px solid var(--line)}.cr:last-child{border:0}.cr h3{font-size:13.5px;margin:6px 0 10px;font-weight:600}
+.vid{display:grid;grid-template-columns:200px 1fr;gap:14px}.vid video{width:200px;border-radius:10px;background:#000;display:block}
+.sl{font-size:10.5px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.05em}.vid input{width:100%;font:inherit;border:1px solid var(--line);border-radius:7px;padding:6px 9px;margin:3px 0 8px;background:#fff}
+textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:140px;resize:vertical;background:#fff}
+.meta{color:var(--muted);font-size:11.5px;margin:4px 0 10px}.meta b{color:var(--ink)}
+.logbox{font:11px/1.5 "JetBrains Mono",monospace;color:var(--muted);background:#F5F5F3;border-radius:7px;padding:8px 10px;margin-top:8px;white-space:pre-wrap}
+.spin{width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s .8s linear infinite;display:inline-block}@keyframes s{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:9px;font-size:12.5px;display:none;z-index:9;max-width:560px}
+.empty{color:var(--muted);text-align:center;padding:30px}
+.badge{font-size:11px;font-weight:500;padding:2px 8px;border-radius:999px;background:var(--amberbg);color:var(--amber)}
+</style>
+<div class="app">
+<aside class="side">
+  <div class="logo"><i>S</i>Signal → Ad</div>
+  <div class="ws"><img alt=""><div><b>JEFIT</b><span>Growth agent · 2 channels</span></div></div>
+  <button class="cta" id="refresh"><span>↻</span><span id="rlabel">Refresh feed</span><kbd>R</kbd></button>
+  <button class="nav on" data-f="all"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Overview</button>
+  <button class="nav" data-f="ad"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>Ad opportunities<em id="nAd"></em></button>
+  <button class="nav" data-f="reply"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>Replies &amp; posts<em id="nRp"></em></button>
+  <button class="nav" data-f="jira"><svg viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>Product tickets<em id="nJi"></em></button>
+  <button class="nav" data-f="none"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12h8"/></svg>No action<em id="nNo"></em></button>
+  <button class="nav" data-f="approval"><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>Needs approval<em class="g" id="nAp"></em></button>
+  <a class="nav" href="/legacy" target="_blank"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg>Content library</a>
+  <div class="grp">Channels</div>
+  <div class="ch"><i style="background:#FF4500">r</i>Reddit<em id="cR"></em></div>
+  <div class="ch"><i style="background:#000">X</i>X<em id="cX"></em></div>
+  <div class="usage"><div>Decision budget<span id="budget"></span></div><div class="ticks" id="ticks"></div><small>Up to 21 contexts per run · decision layer</small></div>
+  <div class="me"><i>JT</i><div><b>JEFIT growth team</b><span>Approver</span></div></div>
+</aside>
+
+<main class="main">
+  <div class="hdr"><div><h1 id="greet">Good evening</h1><p id="sub"></p></div>
+    <label class="search">⌕<input id="q" placeholder="Search mentions, topics, decisions…"><kbd>⌘K</kbd></label>
+    <span class="chip" id="snap"></span></div>
+  <div class="card kpis" id="kpis"></div>
+  <div class="row">
+    <div class="card"><div class="ph"><h2>Mention activity</h2><div class="legend"><span><i style="background:var(--red)"></i>Friction</span><span><i style="background:#C9C9C5"></i>Discussion</span><span><i style="background:var(--green)"></i>Praise</span></div>
+      <div class="seg" id="chseg"><button data-c="all" class="on">All</button><button data-c="reddit">Reddit</button><button data-c="x">X</button></div></div>
+      <div class="stats" id="cstats"></div><svg id="chart"></svg></div>
+    <div class="card"><div class="ph"><h2>Topics → decisions</h2></div><table id="topics"></table></div>
+  </div>
+  <div class="card"><div class="ph"><h2>Live mentions</h2><span class="sub" id="lcount"></span>
+    <div class="seg" id="tone"><button data-t="all" class="on">All</button><button data-t="Friction">Friction</button><button data-t="Discussion">Discussion</button><button data-t="Praise">Praise</button></div></div>
+    <table><thead><tr><th>Mention</th><th>Topic</th><th>Tone</th><th>Decision</th><th>Creative</th></tr></thead><tbody id="list"></tbody></table></div>
+</main>
+
+<aside class="rail">
+  <div class="rh"><h3>Today</h3><span id="today"></span></div><div class="tl" id="tl"></div>
+  <div class="rh"><h3>Needs approval</h3><span id="apn"></span></div><div id="queue"></div>
+  <div class="hero" id="hero"></div>
+</aside>
+</div>
+<div class="scrim" id="scrim"></div>
+<section class="drawer" id="drawer"><div class="dh"><span class="pl" id="dpl"></span><h2 id="dt"></h2><span class="badge" id="dbadge"></span><button class="b x" id="dx">Close ✕</button></div><div class="db" id="db"></div></section>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T={GENERATE_AD:'AD',REPLY:'REPLY',POST:'POST',CREATE_JIRA:'JIRA'},TL={GENERATE_AD:'Ad',REPLY:'Reply',POST:'Official post',CREATE_JIRA:'Jira ticket'};
+let D,sel=null,filter='all',tone='all',chan='all',q='',polling=null;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',4500)};
+const api=(u,o={})=>fetch(u,{headers:{'Content-Type':'application/json'},...o,body:o.body?JSON.stringify(o.body):undefined}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.statusText);return j});
+const plat=p=>p.platform==='x'?['X','#000']:['r','#FF4500'];
+const ago=ts=>{const d=(Date.now()/1000-ts)/86400;return d<1?'today':d<2?'yesterday':d<30?Math.floor(d)+'d ago':new Date(ts*1000).toLocaleDateString('en',{month:'short',day:'numeric'})};
+async function load(){D=await api(window.STATIC?'/api/desk.json':'/api/desk');render();if(sel)openDrawer(sel,true)}
+const opsOf=p=>p.actions.map(a=>D.ops[a]).filter(Boolean);
+const cat=p=>{const t=opsOf(p).map(o=>o.type);return{ad:t.includes('GENERATE_AD'),reply:t.includes('REPLY')||t.includes('POST'),jira:t.includes('CREATE_JIRA'),none:!t.length,approval:opsOf(p).some(o=>o.artifact?.status==='ready')}};
+const mini=(vals,cls='')=>{const m=Math.max(...vals,1);return `<span class="mini ${cls}">${vals.map(v=>`<i style="height:${4+v/m*26}px"></i>`).join('')}</span>`};
+function months(ps){const by={};ps.forEach(p=>{const d=new Date(p.date*1000),k=d.getUTCFullYear()*12+d.getUTCMonth();(by[k]??={Friction:0,Discussion:0,Praise:0})[p.tone]++});const ks=Object.keys(by).map(Number);const lo=Math.min(...ks),hi=Math.max(...ks),out=[];for(let k=lo;k<=hi;k++)out.push({k,...(by[k]||{Friction:0,Discussion:0,Praise:0})});return out}
+const mname=k=>new Date(Date.UTC(Math.floor(k/12),k%12)).toLocaleString('en',{month:'short'});
+function render(){
+  const ps=D.posts,ops=Object.values(D.ops),ready=ops.filter(o=>o.artifact?.status==='ready'),appr=ops.filter(o=>o.artifact?.status==='approved');
+  const h=new Date().getHours();$('#greet').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', JEFIT team';
+  $('#sub').textContent=`${ps.length} conversations tracked · ${ready.length} creatives waiting for your approval`;
+  $('#snap').innerHTML=`<span>◷</span>${esc(D.captured)}${window.STATIC?' · hosted snapshot':''}`;
+  $('#nAd').textContent=ops.filter(o=>o.type==='GENERATE_AD').length;$('#nRp').textContent=ops.filter(o=>o.type==='REPLY'||o.type==='POST').length;$('#nJi').textContent=ops.filter(o=>o.type==='CREATE_JIRA').length;$('#nNo').textContent=ps.filter(p=>!p.actions.length).length;$('#nAp').textContent=ready.length||'';
+  $('#cR').textContent=ps.filter(p=>p.platform!=='x').length;$('#cX').textContent=ps.filter(p=>p.platform==='x').length;
+  $('#budget').textContent=`${ops.length} / 21`;$('#ticks').innerHTML=Array.from({length:21},(_,i)=>`<b class="${i<ops.length?'on':''}"></b>`).join('');
+  const ms=months(ps),tot=ms.map(m=>m.Friction+m.Discussion+m.Praise),fr=ms.map(m=>m.Friction),last=tot.at(-1),prev=tot.at(-2)||1;
+  const dl=(a,b)=>{const d=Math.round((a-b)/Math.max(b,1)*100);return `<span class="delta ${d<0?'dn':''}">${d<0?'↘':'↗'} ${Math.abs(d)}%</span>`};
+  const frShare=Math.round(ps.filter(p=>p.tone==='Friction').length/ps.length*100);
+  $('#kpis').innerHTML=[
+    ['Mentions tracked',ps.length,dl(last,prev),mini(tot.slice(-10)),`${last} this month · Reddit + X`],
+    ['Friction share',frShare+'%',`<span class="delta dn">${ps.filter(p=>p.tone==='Friction').length} posts</span>`,mini(fr.slice(-10),'r'),'Complaints routed to tickets, never ads'],
+    ['Decisions',ops.length,`<span class="delta nt">${ops.filter(o=>o.type==='GENERATE_AD').length} ads</span>`,mini(['GENERATE_AD','REPLY','POST','CREATE_JIRA'].map(t=>ops.filter(o=>o.type===t).length)),`${ops.filter(o=>o.type==='CREATE_JIRA').length} tickets · ${ops.filter(o=>o.type==='REPLY').length} replies · ${ops.filter(o=>o.type==='POST').length} posts`],
+    ['Creatives ready',ready.length+appr.length,`<span class="delta">${appr.length} approved</span>`,mini(ops.map(o=>o.artifact?1+(o.artifact.status==='approved'):0).slice(-10)),`${ops.filter(o=>o.artifact?.critique?.verdict==='pass').length} ads passed the critic`]
+  ].map(([t,v,d,m,s])=>`<div class="kpi"><div class="t">${t}<span>${d}</span></div><div class="v"><b>${v}</b>${m}</div><small>${s}</small></div>`).join('');
+  drawChart();
+  // topics table
+  const tp={};ps.forEach(p=>{const t=(tp[p.topic]??={n:0,fr:0,acts:new Set()});t.n++;if(p.tone==='Friction')t.fr++;opsOf(p).forEach(o=>t.acts.add(T[o.type]))});
+  const tmax=Math.max(...Object.values(tp).map(t=>t.n));
+  $('#topics').innerHTML='<thead><tr><th>Topic</th><th>Mentions</th><th>Decided</th></tr></thead><tbody>'+Object.entries(tp).sort((a,b)=>b[1].n-a[1].n).slice(0,7).map(([k,t])=>`<tr><td>${esc(k)}</td><td><span class="bars">${Array.from({length:12},(_,i)=>`<i class="${i<Math.ceil(t.n/tmax*12)?'on':''}" ${t.fr/t.n>.5&&i<Math.ceil(t.n/tmax*12)?'style="background:var(--red)"':''}></i>`).join('')}</span>${t.n}</td><td>${[...t.acts].map(a=>`<span class="tag ${a}">${a}</span>`).join('')||'<span class="tag NONE">—</span>'}</td></tr>`).join('')+'</tbody>';
+  // list
+  const vis=ps.filter(p=>(tone==='all'||p.tone===tone)&&(filter==='all'||cat(p)[filter])&&(!q||(p.title+' '+p.body+' '+p.topic+' '+p.author).toLowerCase().includes(q)));
+  $('#lcount').textContent=`${vis.length} of ${ps.length}`;
+  $('#list').innerHTML=vis.map(p=>{const [l,c]=plat(p),os=opsOf(p),arts=os.filter(o=>o.artifact);
+    const cr=arts.length?arts.map(o=>o.artifact.status==='approved'?'<span class="st pr">Approved</span>':o.artifact.status==='generating'?'<span class="st di">Generating…</span>':o.artifact.status==='ready'?'<span class="st" style="color:var(--amber)">Needs approval</span>':'<span class="st di">'+esc(o.artifact.status)+'</span>')[0]:os.length?'<span class="st di" style="color:var(--muted)">Not generated</span>':'<span style="color:var(--muted)">—</span>';
+    return `<tr class="mrow ${p.pid===sel?'sel':''}" data-p="${esc(p.pid)}"><td><div class="who"><span class="pl" style="background:${c}">${l}</span><div><b>${esc(p.author||'')}</b> <small>${p.platform==='x'?'':'r/'+esc(p.sub)+' · '}${ago(p.date)}</small><div class="tx">${esc(p.title)}${p.body&&p.body!==p.title?' — '+esc(p.body.slice(0,180)):''}</div></div></div></td>
+      <td style="color:var(--ink2)">${esc(p.topic)}</td><td><span class="st ${p.tone==='Friction'?'fr':p.tone==='Praise'?'pr':'di'}">${esc(p.tone)}</span></td>
+      <td>${os.map(o=>`<span class="tag ${T[o.type]}">${TL[o.type]}</span>`).join('')||'<span class="tag NONE">Hold</span>'}</td><td>${cr}</td></tr>`}).join('')||'<tr><td colspan=5 class="empty">No mentions match</td></tr>';
+  document.querySelectorAll('.mrow').forEach(e=>e.onclick=()=>openDrawer(e.dataset.p));
+  rail(ready);
+}
+function drawChart(){
+  const ps=D.posts.filter(p=>chan==='all'||(chan==='x'?p.platform==='x':p.platform!=='x')),ms=months(D.posts).map(m=>({k:m.k,Friction:0,Discussion:0,Praise:0}));
+  ps.forEach(p=>{const d=new Date(p.date*1000),k=d.getUTCFullYear()*12+d.getUTCMonth(),m=ms.find(x=>x.k===k);if(m)m[p.tone]++});
+  const svg=$('#chart'),W=svg.clientWidth||700,H=210,pl=30,pb=22,n=ms.length,mx=Math.max(4,...ms.map(m=>m.Friction+m.Discussion+m.Praise)),bw=Math.min(34,(W-pl-10)/n*.62),y=v=>H-pb-v/mx*(H-pb-14);
+  let g='';for(let i=0;i<=4;i++){const v=Math.round(mx/4*i);g+=`<line x1="${pl}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#F0F0EE"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="10.5" fill="#9A9AA0">${v}</text>`}
+  const avg=ps.length/n;g+=`<line x1="${pl}" x2="${W}" y1="${y(avg)}" y2="${y(avg)}" stroke="#0B0B0C" stroke-dasharray="3 3" opacity=".5"/><text x="${W-4}" y="${y(avg)-5}" text-anchor="end" font-size="10.5" fill="#3A3A3D">avg ${avg.toFixed(1)}/mo</text>`;
+  ms.forEach((m,i)=>{const cx=pl+(i+.5)*(W-pl)/n,x=cx-bw/2;let b=0;[['Praise','#2BA36E'],['Discussion','#D4D4D0'],['Friction','#D9483B']].forEach(([k,c])=>{const v=m[k];if(v){g+=`<rect x="${x}" y="${y(b+v)+1}" width="${bw}" height="${y(b)-y(b+v)-1}" rx="2" fill="${c}"/>`;b+=v}});
+    if(i%Math.ceil(n/8)===0||i===n-1)g+=`<text x="${cx}" y="${H-5}" text-anchor="middle" font-size="10.5" fill="#9A9AA0">${mname(m.k)} ${String(Math.floor(m.k/12)).slice(2)}</text>`});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+  const best=ms.reduce((a,m)=>m.Friction+m.Discussion+m.Praise>a.Friction+a.Discussion+a.Praise?m:a,ms[0]);
+  $('#cstats').innerHTML=`<div>Avg monthly mentions<b>${avg.toFixed(1)}</b></div><div>Engagement (replies)<b>${ps.reduce((a,p)=>a+(+p.replies||0),0)}</b></div><div>Peak month<b>${mname(best.k)} ${String(Math.floor(best.k/12)).slice(2)} <small>${best.Friction+best.Discussion+best.Praise} posts</small></b></div><div>Praise<b>${ps.filter(p=>p.tone==='Praise').length}</b></div>`;
+}
+function rail(ready){
+  $('#today').textContent=new Date().toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short'});
+  const recent=[...D.posts].sort((a,b)=>b.date-a.date).slice(0,3);
+  $('#tl').innerHTML=recent.map((p,i)=>`<span class="tm">${ago(p.date)}</span><div class="ev ${i?'o':''}"><div>${esc(p.title.slice(0,70))}<small>${p.platform==='x'?'X':'r/'+esc(p.sub)} · ${esc(p.tone)} · ${opsOf(p).map(o=>TL[o.type]).join(', ')||'held'}</small></div></div>`).join('');
+  $('#apn').textContent=ready.length;
+  const order={GENERATE_AD:0,REPLY:1,POST:2,CREATE_JIRA:3};$('#queue').innerHTML=[...ready].sort((a,b)=>order[a.type]-order[b.type]).slice(0,6).map(o=>{const a=o.artifact,post=D.posts.find(p=>p.pid===o.post_ids[0]),[l,c]=post?plat(post):['·','#999'];
+    return `<div class="ap"><div class="h"><span class="pl" style="background:${c}">${l}</span><div><b>${esc(TL[o.type])} · ${esc(o.action_id)}</b><small>${esc(o.title.slice(0,46))}</small></div><time>${post?ago(post.date):''}</time></div>
+      <div class="box">${a.video?`<video src="${esc(a.video)}#t=2" muted preload="metadata"></video><p>${esc(a.script?.hook||'')}<br><small style="color:var(--muted)">critic: ${esc(a.critique?.verdict||'—')}</small></p>`:`<p>${esc((a.text||'').slice(0,220))}</p>`}</div>
+      <div class="btns"><button class="b dk" data-ok="${o.action_id}">✓ Approve</button><button class="b" data-open="${esc(o.post_ids[0])}">Review</button><span style="margin-left:auto;color:var(--muted);font-size:11.5px">${o.post_ids.length} post${o.post_ids.length>1?'s':''}</span></div></div>`}).join('')||'<div class="empty">All caught up</div>';
+  const nextAd=Object.values(D.ops).find(o=>o.type==='GENERATE_AD'&&!o.artifact);
+  $('#hero').innerHTML=nextAd?`<div><b>Next ad: ${esc(nextAd.title.slice(0,36))}</b><small>${nextAd.post_ids.length} mentions · ${nextAd.claim_ids.length} verified claims</small></div><button class="b" data-open="${esc(nextAd.post_ids[0])}">Open</button>`:`<div><b>${Object.values(D.ops).filter(o=>o.type==='GENERATE_AD').length} ads generated</b><small>Script → Runware voice → real UI → critic</small></div><button class="b" data-f2="ad">View</button>`;
+  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openDrawer(b.dataset.open));
+  document.querySelectorAll('[data-f2]').forEach(b=>b.onclick=()=>document.querySelector(`.nav[data-f="${b.dataset.f2}"]`).click());
+  bindActs(document.querySelector('.rail'));
+}
+function openDrawer(pid,refresh){
+  sel=pid;const p=D.posts.find(x=>x.pid===pid);if(!p)return;const os=opsOf(p),[l,c]=plat(p);
+  $('#dpl').style.background=c;$('#dpl').textContent=l;$('#dpl').className='pl';$('#dt').textContent=p.title.slice(0,90);$('#dbadge').textContent=p.topic;
+  const ids=[...new Set(os.flatMap(o=>o.claim_ids||[]))],claims=D.claims.filter(x=>ids.includes(x.id));
+  const left=`<div class="card pad"><p class="lab">Decision</p><div class="verd"><span class="${os.length?'on':''}">${os.length?'Act · '+os.map(o=>TL[o.type]).join(' + '):'Act'}</span><span class="${os.length?'':'on'}">Hold</span></div>
+    <p class="lab">Mention · ${p.platform==='x'?'X':'r/'+esc(p.sub)} · ${esc(p.author||'')} · ${ago(p.date)}</p><div class="quote">${esc(p.title)}${p.body&&p.body!==p.title?'\n\n'+esc(p.body.slice(0,1200)):''}</div>
+    <p style="margin:10px 0 0"><a href="${esc(p.url)}" target="_blank" style="color:var(--blue)">Open source conversation ↗</a></p></div>
+    <div class="card pad"><p class="lab">Claim vs verified brand truth</p>
+    ${os.filter(o=>o.gap).map(o=>`<div class="fact bad"><h4>Guardrail · ${esc(o.action_id)}</h4>${esc(o.gap)}</div>`).join('')}
+    ${p.noActionReason?`<div class="fact bad"><h4>Not actionable</h4>${esc(p.noActionReason)}</div>`:''}
+    ${claims.length?`<div class="fact good"><h4>Verified brand facts</h4><ul>${claims.map(x=>`<li>${esc(x.text)} <a href="${esc(x.url)}" target="_blank">source ↗</a></li>`).join('')}</ul></div>`:'<div class="logic"><small>No product claim may be used — respond without promoting features.</small></div>'}
+    <p class="lab" style="margin-top:12px">Decision logic</p>${os.map(o=>`<div class="logic"><span class="tag ${T[o.type]}">${TL[o.type]}</span><span class="tag NONE">${esc(o.action_id)}</span>${o.deferred?'<span class="tag NONE">deferred</span>':''}<b>${esc(o.title)}</b><small>${esc(o.reason)}</small><br><small>Covers ${o.post_ids.length} mention${o.post_ids.length>1?'s':''}${o.requirements?' · requirements '+esc(o.requirements):''}</small></div>`).join('')||'<div class="logic"><small>The decision layer held this mention.</small></div>'}</div>`;
+  const right=`<div class="card"><div class="ph"><h2>Creative studio</h2><span class="sub" style="margin-left:auto">Runware · human approval required</span></div>${os.length?os.map(creative).join(''):'<div class="empty">No creative needed for this mention.</div>'}</div>`;
+  $('#db').innerHTML=`<div style="display:grid;gap:14px;align-content:start">${left}</div><div>${right}</div>`;
+  if(!refresh){$('#drawer').classList.add('on');$('#scrim').classList.add('on')}
+  bindActs($('#db'));render.noop;document.querySelectorAll('.mrow').forEach(e=>e.classList.toggle('sel',e.dataset.p===pid));
+  if(os.some(o=>o.artifact?.status==='generating')&&!polling)polling=setInterval(async()=>{await load();if(!Object.values(D.ops).some(o=>o.artifact?.status==='generating')){clearInterval(polling);polling=null}},2500);
+}
+function creative(o){const a=o.artifact,busy=a?.status==='generating',st=a?.status==='approved'?'<span class="st pr">Approved</span>':a?.status==='rejected'?'<span class="st fr">Rejected</span>':a?.status==='ready'?'<span class="st" style="color:var(--amber)">Needs approval</span>':'';
+  const head=`<div style="display:flex;gap:6px;align-items:center"><span class="tag ${T[o.type]}">${TL[o.type]}</span><span class="tag NONE">${esc(o.action_id)}</span><span style="margin-left:auto">${st}</span></div><h3>${esc(o.title)}</h3>`;
+  if(o.type==='GENERATE_AD'){
+    if(!a||(!a.video&&!busy))return `<div class="cr">${head}<p class="meta">Writes a script from this decision, voices it with Runware TTS, cuts real JEFIT screens over Runware footage, then runs the independent critic.</p>${a?.error?`<div class="fact bad">${esc(a.error)}</div>`:''}<button class="b bl" data-gen="${o.action_id}">✦ Generate ad</button></div>`;
+    const s=a.script;return `<div class="cr">${head}<div class="vid">${a.video?`<video src="${esc(a.video)}" controls playsinline preload="metadata"></video>`:'<div style="width:200px;aspect-ratio:9/16;border-radius:10px;background:#0B0B0C;display:grid;place-items:center;color:#fff"><span class="spin"></span></div>'}
+      <div>${s?`<span class="sl">Hook</span><input data-k="hook" value="${esc(s.hook)}">${s.beats.map((b,i)=>`<span class="sl">${esc(b.claim_id)}</span><input data-k="beat" data-i="${i}" value="${esc(b.line)}">`).join('')}<span class="sl">End</span><input data-k="end" value="${esc(s.end)}">`:''}
+      <p class="meta">${esc(a.by||'')}${a.critique?` · critic <b>${esc(a.critique.verdict)}</b>`:''}</p>
+      ${a.critique?.issues?.length?`<div class="logic"><small>${a.critique.issues.slice(0,3).map(i=>esc(i.severity+': '+i.finding)).join('<br>')}</small></div>`:''}</div></div>
+      ${busy?`<div class="logbox">${esc((a.log||[]).slice(-5).join('\n'))}</div>`:''}
+      <div class="btns" style="margin-top:10px"><button class="b gr" data-ok="${o.action_id}" ${busy?'disabled':''}>✓ Approve &amp; launch</button><button class="b" data-edit="${o.action_id}" ${busy?'disabled':''}>✎ Re-render edited lines</button><button class="b" data-no="${o.action_id}" ${busy?'disabled':''}>Reject</button></div></div>`}
+  if(!a)return `<div class="cr">${head}<button class="b bl" data-gen="${o.action_id}">✦ Draft ${o.type==='CREATE_JIRA'?'ticket':o.type==='POST'?'post':'reply'}</button></div>`;
+  return `<div class="cr">${head}${busy?'<span class="spin"></span>':`<textarea data-txt="${o.action_id}">${esc(a.text)}</textarea><p class="meta">${esc(a.by||'')}</p>
+    <div class="btns"><button class="b gr" data-ok="${o.action_id}">✓ ${o.type==='CREATE_JIRA'?'Create ticket':'Approve &amp; post'}</button><button class="b" data-gen="${o.action_id}">↻ Redraft</button><button class="b" data-no="${o.action_id}">Reject</button></div>`}</div>`}
+function bindActs(root){
+  root.querySelectorAll('[data-gen]').forEach(b=>b.onclick=async()=>{if(window.STATIC)return ro();b.disabled=true;b.innerHTML='<span class="spin"></span> Working…';try{await api(`/api/actions/${b.dataset.gen}/generate`,{method:'POST'})}catch(e){toast(e.message)}load()});
+  root.querySelectorAll('[data-ok],[data-no]').forEach(b=>b.onclick=async()=>{if(window.STATIC)return ro();const id=b.dataset.ok||b.dataset.no;try{const t=document.querySelector(`[data-txt="${id}"]`);if(t)await api(`/api/actions/${id}/text`,{method:'PUT',body:{text:t.value}});await api(`/api/actions/${id}/${b.dataset.ok?'approve':'reject'}`,{method:'POST',body:{}});toast(b.dataset.ok?'Approved — logged to the learning ledger':'Rejected — logged as feedback')}catch(e){toast(e.message)}load()});
+  root.querySelectorAll('[data-edit]').forEach(b=>b.onclick=async()=>{if(window.STATIC)return ro();const card=b.closest('.cr'),o=D.ops[b.dataset.edit],s=o.artifact.script;const body={hook:card.querySelector('[data-k=hook]').value,end:card.querySelector('[data-k=end]').value,beats:s.beats.map((x,i)=>({...x,line:card.querySelector(`[data-k=beat][data-i="${i}"]`).value}))};try{await api(`/api/actions/${o.action_id}/script`,{method:'PUT',body})}catch(e){toast(e.message)}load()});
+}
+const ro=()=>toast('Hosted snapshot is read-only. Live refresh, generation and approvals run on the local server (npx tsx src/server.ts).');
+const closeD=()=>{$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');sel=null;document.querySelectorAll('.mrow').forEach(e=>e.classList.remove('sel'))};
+$('#dx').onclick=closeD;$('#scrim').onclick=closeD;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD();if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();$('#q').focus()}if(e.key==='r'&&document.activeElement.tagName==='BODY')$('#refresh').click()});
+document.querySelectorAll('.nav[data-f]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.remove('on'));b.classList.add('on');filter=b.dataset.f;render()});
+document.querySelectorAll('#tone button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tone button').forEach(x=>x.classList.remove('on'));b.classList.add('on');tone=b.dataset.t;render()});
+document.querySelectorAll('#chseg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#chseg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');chan=b.dataset.c;drawChart()});
+$('#q').oninput=e=>{q=e.target.value.toLowerCase();render()};
+window.onresize=()=>D&&drawChart();
+$('#refresh').onclick=async()=>{if(window.STATIC)return ro();const b=$('#refresh'),lab=$('#rlabel');b.disabled=true;lab.innerHTML='<span class="spin"></span> Refreshing…';
+  try{await api('/api/refresh',{method:'POST',body:{query:'JEFIT',decideOnly:!D.glasser}})}catch(e){toast(e.message)}
+  const t=setInterval(async()=>{const r=await api('/api/refresh');const last=r.lines[r.lines.length-1];if(last)lab.textContent=last.stage+'…';
+    if(!r.running){clearInterval(t);b.disabled=false;lab.textContent='Refresh feed';const err=r.lines.find(l=>l.stage==='error'||l.error);const m=r.lines.find(l=>l.stage==='merge');
+      toast(err?(err.message||err.error):(D.glasser?`Glasser: ${m?.fetched??0} fetched, ${m?.new??0} new · decisions updated`:'Decisions re-run on the current feed. Sign in to Glasser to pull new posts.'));load()}},1500)};
+load();if(!window.STATIC)setInterval(()=>{if(!polling)load()},20000);
+</script></html>

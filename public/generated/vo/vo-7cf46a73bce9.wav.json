@@ -1,0 +1,8 @@
+{
+  "text": "Find tab filters training plans by equipment, goals, training days, muscle, and experience level.",
+  "voice": "Abby",
+  "model": "inworld:tts@2",
+  "cost": 0.003395,
+  "aiGenerated": true,
+  "provider": "runware"
+}

@@ -20,7 +20,7 @@ def request_json(url, key, payload=None, extra_headers=None):
         headers.pop("Authorization", None)
     req = Request(url, data=json.dumps(payload).encode() if payload is not None else None, headers=headers)
     try:
-        with urlopen(req, timeout=55) as response:
+        with urlopen(req, timeout=150) as response:
             return json.load(response)
     except HTTPError as exc:
         # Provider bodies can contain request data. Keep errors and credentials out of the UI/logs.

@@ -13,14 +13,16 @@ import { loadSpec, saveSpec, renderVideo } from "./video/pipeline";
 import { critique } from "./agents/critic";
 import { generateConcepts } from "./agents/strategy";
 import { log, read, exportDataset } from "./lib/ledger";
+import { mountDesk } from "./desk";
 import type { Format, VideoSpec } from "./video/types";
 
-const app = express();
+export const app = express();
 app.use(express.json({ limit: "2mb" }));
 app.use("/showcase", express.static(path.join(ROOT, "showcase")));
 app.use("/out", express.static(OUT_DIR));
 app.use("/public", express.static(PUBLIC_DIR));
-app.get("/", (_q, r) => r.sendFile(path.join(ROOT, "web", "dashboard.html")));
+app.get("/", (_q, r) => r.sendFile(path.join(ROOT, "web", "desk.html")));
+app.get("/legacy", (_q, r) => r.sendFile(path.join(ROOT, "web", "dashboard.html")));
 
 const brandFile = (slug: string, f: string) => path.join(DATA_DIR, "brands", slug, f);
 const readJson = (f: string) => JSON.parse(fs.readFileSync(f, "utf8"));
@@ -218,5 +220,6 @@ app.post("/api/listen/:id/decision", async (q, r) => {
   saveSignals(); r.json(s);
 });
 
-const PORT = +(process.env.PORT ?? 8777);
+mountDesk(app);
+const PORT = +(process.env.DESK_PORT ?? 8777);
 app.listen(PORT, "127.0.0.1", () => console.log(`Growth Studio → http://127.0.0.1:${PORT}`));

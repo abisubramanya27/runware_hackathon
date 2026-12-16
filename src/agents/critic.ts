@@ -39,6 +39,10 @@ const BRAND_FONTS = ["Barlow", "Barlow Condensed", "Inter", "JetBrains Mono"];
 
 const words = (t: string) => t.split(/\s+/).filter(Boolean).length;
 function sceneLines(s: Scene): Line[] {
+  const cap: Line[] = s.captions?.length ? [{ text: s.captions.map((c) => c.w).join(" "), at: s.captions[0].t } as Line] : [];
+  return [...cap, ...ownLines(s)];
+}
+function ownLines(s: Scene): Line[] {
   switch (s.type) {
     case "kinetic": return s.lines;
     case "uiFocus": return s.caption ?? [];
@@ -111,8 +115,9 @@ export function critique(spec: VideoSpec, profile: any, format: Format, videoFil
   const offFonts = [...fonts].filter((f) => !BRAND_FONTS.includes(f));
   if (offFonts.length) add({ dimension: "brandConsistency", severity: "major", finding: `Non-brand fonts: ${offFonts.join(", ")}`, recommendation: "Use Barlow / Inter." });
   const end = spec.scenes[spec.scenes.length - 1];
-  if (end.type !== "endCard") add({ dimension: "brandConsistency", severity: "blocker", finding: "No end card with logo.", recommendation: "Close on the wordmark + CTA." });
-  const brandFirstSeen = (() => { let t = 0; for (const s of spec.scenes) { if (s.type === "uiFocus" || s.type === "endCard") return t; t += s.durationSec; } return total; })();
+  const isEnd = (x: Scene) => x.type === "endCard" || (x.type === "footage" && !!(x as any).wordmark);
+  if (!isEnd(end)) add({ dimension: "brandConsistency", severity: "blocker", finding: "No end card with logo.", recommendation: "Close on the wordmark + CTA." });
+  const brandFirstSeen = (() => { let t = 0; for (const s of spec.scenes) { if (s.type === "uiFocus" || s.type === "phoneDemo" || isEnd(s)) return t; t += s.durationSec; } return total; })();
   notes.brandConsistency.push(`Product/brand first visible at ${brandFirstSeen.toFixed(1)}s of ${total.toFixed(1)}s.`);
   if (brandFirstSeen > total * 0.5) add({ dimension: "brandConsistency", severity: "minor", finding: `Brand/product first appears at ${brandFirstSeen.toFixed(1)}s — viewers who drop early never see Jefit.`, recommendation: "Show the product UI or wordmark before the midpoint." });
 

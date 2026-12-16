@@ -1,0 +1,8 @@
+{
+  "text": "That last session shows what you actually did.",
+  "voice": "Abby",
+  "model": "inworld:tts@2",
+  "cost": 0.00161,
+  "aiGenerated": true,
+  "provider": "runware"
+}
